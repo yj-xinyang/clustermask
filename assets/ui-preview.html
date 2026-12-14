@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<title>星越L工具箱 · UI 预览（与 App 实际 UI 同步 2026-12-08）</title>
+<title>星越L工具箱 · UI 设计稿</title>
 <style>
   :root{
     /* ===== 深色主题（=App AppThemeDark，themes.xml 实值） ===== */
@@ -10,7 +10,7 @@
     --line:#202c3e; --line2:#26344a; --tx:#dfe7f0; --tx2:#5c7a94; --tx3:#6d8aa5;
     --hover:#1c2736; --primary:#46a0c8; --primaryDark:#2d6a8f; --accent:#e8b84a;
     --ok:#46c88c; --danger:#d88a80; --dangerPanel:#2a1a18; --dangerLine:#4a2a28;
-    --sel:rgba(70,160,200,.14);
+    --sel:rgba(70,160,200,.14); --bodyBg:#0b0e14;
     /* 按钮实色（btn_primary_bg 渐变两端） */
     --btnPrimaryA:#2d6a8f; --btnPrimaryB:#46a0c8;
     --appIconA:#1e2840; --appIconB:#46a0c8;
@@ -21,17 +21,18 @@
     --line:#dde6ef; --line2:#ccd9e6; --tx:#233242; --tx2:#7a93aa; --tx3:#8fa6ba;
     --hover:#eef3f9; --primary:#2d6a8f; --primaryDark:#225270; --accent:#b8860b;
     --ok:#1e9a68; --danger:#c05a50; --dangerPanel:#f7eded; --dangerLine:#e8c8c5;
+    --bodyBg:#e9eef5;
     --sel:rgba(45,106,143,.14);
     --btnPrimaryA:#2d6a8f; --btnPrimaryB:#46a0c8;
     --appIconA:#d8e6f2; --appIconB:#7ab0d0;
   }
-  body { margin:0; background:#0b0e14; color:var(--tx); font-family:"Microsoft YaHei",sans-serif; }
+  body { margin:0; background:var(--bodyBg); color:var(--tx); font-family:"Microsoft YaHei",sans-serif; }
   .phone { max-width:1100px; margin:0 auto; padding:14px; }
   /* 字号换算：1sp = 0.72px（分区标题 25sp=18px 基准），相对比例与 App 布局一致 */
-  .app { background:var(--bg); border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .app { background:var(--bg); border-radius:10px; overflow:hidden; border:1px solid var(--line); position:relative; aspect-ratio:1920/1080; display:flex; flex-direction:column; }   /* 壳固定 16:9：内容超出在 .scroll 内下滑，弹窗/toast 锚壳内 */
 
   /* ===== 悬浮顶区（stickyTop） ===== */
-  .top { background:var(--bgTop); padding:14px 14px 12px; border-bottom:1px solid var(--line); }
+  .top { background:var(--bgTop); padding:14px 14px 12px; border-bottom:1px solid var(--line); flex-shrink:0; }
   .toprow { display:flex; align-items:center; }
   .appicon { width:36px; height:36px; border-radius:9px; background:linear-gradient(135deg,var(--appIconA),var(--appIconB)); display:flex; align-items:center; justify-content:center; font-size:24px; margin-right:10px; }
   .titles { display:flex; align-items:center; }
@@ -45,8 +46,8 @@
   .mbtn.primary { background:linear-gradient(180deg,var(--btnPrimaryA),var(--btnPrimaryB)); border-color:var(--btnPrimaryB); color:#fff; }
   .mbtn.danger { background:var(--dangerPanel); border-color:var(--dangerLine); color:var(--danger); }
 
-  /* ===== 顶部页签栏（七分区，滚动时吸顶） ===== */
-  .tabs { display:flex; background:var(--bgTop); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  /* ===== 顶部页签栏（六分区，滚动时吸顶） ===== */
+  .tabs { display:flex; background:var(--bgTop); border-bottom:1px solid var(--line); flex-shrink:0; z-index:20; }
   .tab { flex:1; text-align:center; padding:11px 0 9px; font-size:17px; color:var(--tx2); cursor:pointer; border-bottom:2.5px solid transparent; letter-spacing:.05em; }
   .tab.sel { color:var(--primary); border-bottom-color:var(--primary); font-weight:bold; }
   .tab .ico { font-size:19px; margin-right:5px; }
@@ -54,7 +55,7 @@
   .page.on { display:block; }
 
   /* 页内悬浮操作条（仅仪表页：应用/恢复双按钮，滚动时吸顶在页签下方） */
-  .pageBtns { display:flex; gap:6px; padding:8px 0 4px; margin-top:4px; background:var(--bg); position:sticky; top:44px; z-index:15; }
+  .pageBtns { display:flex; gap:6px; padding:8px 0 4px; margin-top:4px; background:var(--bg); position:sticky; top:0; z-index:15; }
 
   /* 占位页（车况：功能后续版本接入） */
   .ph { border:1.5px dashed var(--line2); border-radius:10px; padding:36px 20px; text-align:center; margin-top:16px; background:var(--panel2); }
@@ -64,98 +65,174 @@
   .ph .tags { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px; }
   .ph .tag { font-size:13px; padding:4px 10px; border-radius:12px; background:var(--sel); color:var(--tx2); border:1px solid var(--line2); }
 
-  /* ===== HUD 页（布局编辑器：总开关+编辑器按钮条+预览画布+组件列表+属性面板） ===== */
+  /* ===== HUD 页（布局编辑器：总开关+编辑器按钮条+预览画布+组件列表+右侧属性面板） ===== */
   .hudBar { display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:11px; margin-top:6px; }
   .hudBar .t { font-size:18px; font-weight:bold; color:var(--tx); }
   .hudBar .s { font-size:14px; color:var(--tx2); margin-top:3px; }
   .hudBtns { display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .hudBtns .tgl { width:32px; height:18px; border-radius:9px; }
+  .hudBtns .tgl::after { top:2px; left:2px; width:14px; height:14px; }
+  .hudBtns .tgl.on::after { left:16px; }
+  .hudBtns .hudTab { padding:2px 7px; font-size:11px; line-height:1; }
   .hbtn { padding:7px 13px; border-radius:6px; font-size:15px; border:1px solid var(--line2); background:var(--panel); color:var(--tx); cursor:pointer; white-space:nowrap; }
+  .hudTab { background:transparent; color:#9E9E9E; }
+  .hudTabSel { background:#0A84FF; color:#fff; border-color:#0A84FF; }
   .hbtn.hl { background:linear-gradient(180deg,var(--btnPrimaryA),var(--btnPrimaryB)); border-color:var(--btnPrimaryB); color:#fff; }
   .hudMode { display:flex; margin-left:auto; }
   .hudMode .hbtn.sel { background:var(--sel); border-color:var(--primary); color:var(--primary); font-weight:bold; }
-  .hudMain { display:flex; gap:8px; margin-top:8px; align-items:stretch; }
-  .hudCanvasWrap { flex:17; min-width:0; }
-  .hudCanvas { background:#000; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:40px 40px; border-radius:6px; border:1px solid var(--line); aspect-ratio:1546/450; position:relative; overflow:hidden; }
-  /* 组件基础：统一文字风格=FakeBold 伪粗体+组件色（默认白），字号公式 24×scale（CSS 按 1546 预览宽换算 ×0.57） */
-  .hcomp { position:absolute; color:#fff; font-size:27px; font-weight:bold; border:1px dashed transparent; border-radius:4px; padding:2px 8px; white-space:nowrap; cursor:move; user-select:none; touch-action:none; line-height:1.2; }
-  .hcomp.sel { border-color:var(--accent); background:rgba(232,184,74,.14); }
+  .hudMain { display:flex; gap:8px; margin-top:8px; align-items:stretch; position:relative; }   /* relative=右侧属性面板 absolute 锚定基准 */
+  .hudCanvasWrap { width:calc((100% - 8px)*0.85); min-width:0; }   /* 原 flex:17——属性面板改 absolute 后不再占 flex 位，画布区显式锁宽（17/20 扣 gap） */
+  .hudCanvas { background:#000; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:40px 40px; border-radius:6px; border:1px solid var(--line); aspect-ratio:773/225; position:relative; overflow:hidden; }
+  /* 组件基础：统一文字风格=FakeBold 伪粗体+组件色（默认白），字号公式 24×scale；画布 773×225 1 倍系（App 端同款），演示字号按典型显示宽校准 */
+  .hcomp { position:absolute; color:#fff; font-size:24px; font-weight:bold; border:1px dashed transparent; border-radius:4px; padding:2px 8px; white-space:nowrap; cursor:move; user-select:none; touch-action:none; line-height:1.2; }
+  .hcomp.sel { border:2px solid transparent; outline:1px dashed rgba(255,255,255,.7); outline-offset:-1px; background:none; }   /* 选中框=纯白虚线（2026-12-12 青色实线砍除；border 透明 2px 占位防盒尺寸跳） */
   .hcomp.bare { padding:0; }
-  .hcomp .rz { position:absolute; right:-6px; bottom:-6px; width:11px; height:11px; background:var(--accent); border-radius:2px; cursor:nwse-resize; touch-action:none; }
+  /* 选中缩放手柄：24×24 白色圆角实心小方块（12×12 rx2.5），中心对齐组件右下角；与 App 同款逻辑=选中组件才显示（.sel 挂出手柄） */
+  .hcomp .rz { position:absolute; right:-12px; bottom:-12px; width:24px; height:24px; cursor:nwse-resize; touch-action:none; display:none; }
+  .hcomp.sel .rz { display:block; }
+  .hcomp .rz svg { width:24px; height:24px; display:block; }
+  /* 组件右上角删除 ×（选中才显，纯 ✕ 无底圈，点击移除组件并同步弹窗开关状态） */
+  .hcomp .cxDel { display:none; position:absolute; right:-8px; top:-8px; width:14px; height:14px; color:#fff; font-size:13px; line-height:14px; text-align:center; font-style:normal; font-weight:normal; cursor:pointer; }
+  .hcomp.sel .cxDel { display:block; }
+  .hcomp .cxDel:hover { color:#e5484d; }
   .hcomp svg { display:inline-block; vertical-align:middle; }
-  .hcomp .naviRow { display:inline-flex; align-items:center; gap:7px; }
-  /* 红绿灯（胶囊白描边 2.5 圆角全、圆灯 21 间距 6、绿 1BB547/红 D00E16/黄 FFFF44/灭 888888、倒计时 24 白粗体） */
-  .hcomp .tlCap { display:inline-flex; align-items:center; gap:7px; border:3px solid #fff; border-radius:20px; padding:5px 9px; margin-right:6px; }
-  .hcomp .tlCap i { width:24px; height:24px; border-radius:50%; background:#888888; }
-  .hcomp .tlCap i.on { background:#1BB547; box-shadow:0 0 10px 3px rgba(27,181,71,.5); }
+  .hcomp .naviRow { display:inline-flex; align-items:center; gap:6px; }
+  /* 红绿灯（逐参数实值；预览数据 30/25/15）：
+     胶囊白描边 2.5 圆角全(外缘=高/2)=「显示外框线」属性样式（setShowCapsuleOutline，引擎快照默认关=画布 mock 默认无框，外框开启态见 .tlFramed/形态参考区）；左右内边距 6 灯间距 6；组件高 30.5=描边2.5+圆字gap4+max(圆21,字24)，创建参数 setShowLanes(false)=预览无车道区；
+     灯圆 21 实心无辉光（glow paint 是死代码 onDraw 未用）；绿 1BB547/红 D00E16/黄 FFFF44/灭 888888；
+     倒计时 24 白粗体 数字盒宽=位数×13.3（FakeBold "8"宽 0.555em）；箭头=ic_direction_arrow 描边5 F8F8FA round，框 15=圆半径×1.5(int截断)，绕圆心旋转 左-90/直0/右+90；
+     属性面板五件（2026-12-12 接）：加粗/显示外框线/导航时显示/居中显示/文字颜色=App Schema put 序，默认值 TL_DFT（App 端 outline/nav/center 全局键存取）；
+     车道信息两件（2026-12-12 接）：颜色（车道图标 fill+分隔线 30% alpha，默认白=图标原图直出）/背景框（#2196F3 圆角 8 默认关，全局键 hud_lane_background_frame）=App Schema put 序，默认值 LANE_DFT；
+     导航组件轮（2026-12-12 接）：下一步动作/剩余里程=加粗+单位（中文/英文下拉，切档 1000 米阈值，英文档大写 M/KM）+文字颜色；当前/下条路名=加粗+最大宽度（60~400 默认 250）+居中显示（红绿灯 B 方案同构恒宽框内居中）+文字颜色；到达时间=加粗+显示到达字样（label 定稿）+文字颜色；区间测速=单位（剩余标签同 1000 阈值切档） */
+  .hcomp .tlCap { display:inline-flex; align-items:center; gap:6px; box-sizing:border-box; height:30.5px; padding:0 6px; border-radius:15.25px; }
+  /* 胶囊白描边 2.5=「显示外框线」属性（TrafficLightView setShowCapsuleOutline，引擎快照默认关=默认无框）；画布 mock 挂 tlFramed 类联动，形态参考区恒示外框开启态 */
+  /* 居中显示 B 方案（2026-12-12 定稿）：组件框恒为三灯排布宽 178.8（=2×内边距6+3×(圆21+gap4+数字2位)+2×灯间距6，不管车道区），灯组默认左排、居中开=框内水平居中——单灯(63.6)/双灯(121.2)才可见，三灯=满框无差（真车三灯态同款如实） */
+  .hcomp[data-type="traffic_light"] { width:178.8px; }
+  .hcomp[data-type="traffic_light"] .tlCap { width:100%; }
+  .hcomp .tlU { position:relative; display:block; width:51.6px; height:100%; }
+  .hcomp .tlBall { position:absolute; left:0; top:50%; transform:translateY(-50%); width:21px; height:21px; border-radius:50%; }
+  .hcomp .tlBall.r { background:#D00E16; }
+  .hcomp .tlBall.g { background:#1BB547; }
+  .hcomp .tlArr { position:absolute; left:10.5px; top:50%; width:15px; height:15px; transform:translate(-50%,-50%); }
+  .hcomp .tlArr.lft { transform:translate(-50%,-50%) rotate(-90deg); }
+  .hcomp .tlArr.rgt { transform:translate(-50%,-50%) rotate(90deg); }
+  .hcomp .tlNum { position:absolute; left:25px; top:50%; transform:translateY(-50%); width:26.6px; text-align:center; font-size:24px; line-height:1; color:#fff; }
   /* 车道信息（图标 30 间距 1 分隔线白 30% 高 0.15~0.85，推荐道 #E5E5E5 非推荐白 15%） */
+  /* 车道信息（图标 30×30 恒定（LARGE，64 viewport 正方形）间距=分隔线宽 1 恰好占满、分隔线高 0.7×30=21 白 30%（0x4DFFFFFF）、组件高 36、默认组件色白=图标原图直出无 tint 无亮暗（巡航 tint 组件色/雪地换橙色资产，预览均不启用）） */
   .hcomp .laneRow { display:inline-flex; align-items:center; }
-  .hcomp .laneRow svg { width:27px; height:36px; }
-  .hcomp .laneDiv { width:1px; height:26px; background:rgba(255,255,255,.3); margin:0 1px; }
-  /* 播放进度（ProgressBar 宽 95×f 高 6×f 圆角 4×f，轨道白 3% 进度=组件色，时间行 14×f 两端对齐） */
+  .hcomp .laneRow svg { width:30px; height:30px; }
+  .hcomp .laneDiv { width:1px; height:21px; background:rgba(255,255,255,.3); }
+  /* 「背景框」属性开=车道蓝底圆角框（#2196F3 圆角 8×scale，组件宽高各 +8=padding 4 两侧，默认关）：画布 mock 挂 laneFramed 类联动 */
+  .hcomp .laneRow.laneFramed { background:#2196F3; border-radius:8px; padding:4px; }
+  /* 播放进度：条宽默认 80×scale 高 6 轨道 0x40ffffff(25%白) 圆角4 时间 14×scale 时间行 topMargin 1px */
   .hcomp .pgCol { display:inline-flex; flex-direction:column; }
-  .hcomp .pgTrack { width:100px; height:6px; background:rgba(255,255,255,.04); border-radius:4px; overflow:hidden; }
+  .hcomp .pgTrack { width:80px; height:6px; background:rgba(255,255,255,.25); border-radius:4px; overflow:hidden; }
   .hcomp .pgTrack i { display:block; height:100%; background:#fff; border-radius:4px; }
-  .hcomp .pgTime { display:flex; justify-content:space-between; margin-top:4px; font-size:15px; }
-  /* 油量（油泵图标 18×f tint 组件色 + 数值 23×f + FuelColumn 竖排含 1×f 宽进度细条，轨道=组件色 alpha80） */
-  .hcomp .fuelRow { display:inline-flex; align-items:center; gap:5px; }
-  .hcomp .fuelCol { display:inline-flex; flex-direction:column; gap:3px; }
-  .hcomp .fuelBar { width:1.5px; height:9px; background:rgba(255,255,255,.31); position:relative; }
-  .hcomp .fuelBar i { position:absolute; left:0; bottom:0; width:100%; height:50%; background:#fff; }
-  /* 盲区（弓形贴边光斑 quadTo，浅 FFCC00 深 FF3B30，BlurMaskFilter 模糊，呼吸 1200/600ms alpha min~1） */
-  .hcomp .bsArc { width:41px; height:70px; filter:blur(2px); animation:bsBreathe 1.2s ease-in-out infinite alternate; }
-  .hcomp .bsArc.lft { background:linear-gradient(90deg,rgba(255,204,0,.55),rgba(255,204,0,.08)); border-radius:0 100% 100% 0/0 50% 50% 0; }
-  .hcomp .bsArc.rgt { background:linear-gradient(270deg,rgba(255,204,0,.55),rgba(255,204,0,.08)); border-radius:100% 0 0 100%/50% 0 0 50%; }
-  @keyframes bsBreathe { from{opacity:.55} to{opacity:1} }
+  .hcomp .pgTime { display:flex; justify-content:space-between; margin-top:1px; font-size:14px; }
+  /* 油量：图标 18 tint组件色 marginEnd 6 + 文本列[两值横排 23×scale 间距8 + 进度横条(宽=文本行宽 高4 全圆角 track=组件色31%)];进度条按百分比显示:mock 41% → 填充 41% 组件色全值+轨道组件色31%(按 mock 百分比段解析,2026-12-12 进度不再恒 0) */
+  .hcomp .fuelRow { display:inline-flex; align-items:center; gap:6px; }
+  .hcomp .fuelCol { display:inline-flex; flex-direction:column; }
+  .hcomp .fuelTxt { display:inline-flex; align-items:baseline; }
+  .hcomp .fuelBar { width:100%; height:4px; background:rgba(255,255,255,.31); border-radius:2px; overflow:hidden; }
+  .hcomp .fuelBar i { display:block; height:100%; border-radius:2px; background:#fff; }
   /* 路口放大图（200×116 圆角=min×0.2=23，预览=白 80% "路口放大图" 居中 字号 max(14,h×0.16)） */
   .hcomp .jdBox { display:flex; align-items:center; justify-content:center; width:227px; height:132px; border-radius:26px; font-size:21px; font-weight:normal; color:rgba(255,255,255,.8); }
-  /* 区间测速/绿波卡片（bg 0A0E14 70% 白描边 12% 圆角 12，文本 F8F8F8，标签白 90%，限速环 FF453A 内字 111111，绿波速度 48B5A5 灯体 3C3C43 红灯 ED372D） */
-  .hcomp .cardBox { display:inline-flex; align-items:center; gap:10px; background:rgba(10,14,20,.7); border:1.5px solid rgba(255,255,255,.12); border-radius:14px; padding:10px 14px; }
-  .hcomp .cardBox .lab { font-size:15px; color:rgba(255,255,255,.9); font-weight:normal; }
-  .hcomp .cardBox .big { font-size:37px; }
-  .hcomp .limitRing { width:40px; height:40px; border-radius:50%; border:4px solid #FF453A; display:flex; align-items:center; justify-content:center; font-size:19px; color:#111; background:#fff; font-weight:normal; }
-  .hcomp .gwLamp { display:inline-flex; flex-direction:column; gap:3px; }
-  .hcomp .gwLamp i { width:18px; height:14px; border-radius:5px; background:#3C3C43; }
-  .hcomp .gwLamp i.on { background:#ED372D; }
-  .hcomp .gwSpeed { font-size:37px; color:#48B5A5; }
-  /* 全程路况条（barWidth16×barHeight205 竖向，已过 ADB2B6/通行 00C340/缓行 FFEA00/拥堵 FD3021/严重 C1005A，车标=白圆+蓝 427BFF 车形箭头，预览分段灰56%+绿44% 车56%处） */
-  .hcomp .rtb { position:relative; width:18px; height:233px; border-radius:9px; background:linear-gradient(180deg,#00C340 0 44%,#ADB2B6 44%); }
+  /* 区间测速（54×136 基准×scale，预览按 1 倍）：胶囊底 inset1px 圆角=宽/2=27 rgba(20,24,28,.2)（蒙版模式 maskStyle=1 时=maskColor 默认 E62979FF）；限速环外径 32 白底 红圈 FF3B30 描边 2.4px（圆心 27,22 r14.8 外缘 r16）数字黑 bold 15.5px(≥3位)/17.5px；均速 20px bold 白 baseline62；"平均车速" 9px 加粗 baseline75 跟数字同色；剩距 20px bold 白 baseline104；"剩余公里" 9px baseline117（文字 top=baseline−0.93×字号 后整组 +6.5px 视觉校正：line-height:1 行盒半行距为负，不校正文字渲染偏高红圈贴字；+3.5 用户仍觉近，终值实测 top=50/73/92/115）；进度条右缘内嵌 x48.5~50.8 宽2.3 top38 高72 底白20% 圆角1.2 进度白从底起 37.5%（=(12000-7500)/12000）；超速态：均速数字+标签 FF3B30 呼吸闪烁（alpha 0.4~1.0 500ms 往复 infinite）+进度条红；默认色=组件色白（-1），#00E676 绿仅在自定义色开启或组件色为 0 时出现；预览数据 avg120/总12000m/剩7500m→"7.5 剩余公里"（原 112/3800） */
+  .hcomp .icv { display:block; position:relative; width:54px; height:136px; }
+  .hcomp .icv .cap { position:absolute; inset:1px; border-radius:27px; background:rgba(20,24,28,.2); }
+  .hcomp .icv .ring { position:absolute; left:11px; top:6px; width:32px; height:32px; border-radius:50%; border:2.4px solid #FF3B30; background:#fff; color:#000; font-size:15.5px; font-weight:bold; line-height:1; display:flex; align-items:center; justify-content:center; }
+  .hcomp .icv .num { position:absolute; left:0; right:0; text-align:center; color:#fff; font-size:20px; font-weight:bold; line-height:1; }
+  .hcomp .icv .lab9 { position:absolute; left:0; right:0; text-align:center; color:#fff; font-size:9px; font-weight:bold; line-height:1; }
+  .hcomp .icv .pbar { position:absolute; left:48.5px; top:38px; width:2.3px; height:72px; border-radius:1.2px; background:rgba(255,255,255,.2); }
+  .hcomp .icv .pbar i { position:absolute; left:0; right:0; bottom:0; height:37.5%; border-radius:1.2px; background:#fff; }
+  /* 全程路况条（16×205 竖向，已过 ADB2B6/通行 00C340/缓行 FFEA00/拥堵 FD3021/严重 C1005A，车标=白圆+蓝 427BFF 车形箭头，预览分段灰56%+绿44% 车56%处） */
+  .hcomp .rtb { display:block; position:relative; width:18px; height:233px; border-radius:9px; background:linear-gradient(180deg,#00C340 0 44%,#ADB2B6 44%); }
   .hcomp .rtb .car { position:absolute; left:50%; top:56%; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; }
-  /* 辅助线（竖=青 00FFFF 50×225 / 横=洋红 FF00FF 773×50，Dash 5,5 宽 2，预览带 X:0/Y:0 角标 9px 同色） */
+  /* 辅助线：竖 50×225 / 横 773×50，线=白(-1) 宽 2 Dash 5,5（repeating-gradient 精确 5/5 间隔）；角标 X:0/Y:0 白字 9px 纯黑底 padding 2,1 居中 */
   .hcomp .glLine { position:absolute; }
-  .hcomp .glLine.v { left:50%; top:0; height:100%; border-left:2px dashed #00FFFF; }
-  .hcomp .glLine.h { left:0; top:50%; width:100%; border-top:2px dashed #FF00FF; }
-  .hcomp .glTag { position:absolute; font-size:10px; font-weight:normal; padding:1px 3px; background:rgba(0,0,0,.55); }
-  /* 原车遮挡（编辑模式=placeholder_dashed_box 白 70% 虚线 dash 5/4 圆角 4） */
-  .hcomp .oemDash { display:block; border:2px dashed rgba(255,255,255,.7); border-radius:4px; height:100%; }
+  .hcomp .glLine.v { left:50%; top:0; height:100%; width:2px; background:repeating-linear-gradient(180deg,#fff 0,#fff 5px,transparent 5px,transparent 10px); }
+  .hcomp .glLine.h { left:0; top:50%; width:100%; height:2px; background:repeating-linear-gradient(90deg,#fff 0,#fff 5px,transparent 5px,transparent 10px); }
+  .hcomp .glTag { position:absolute; font-size:9px; font-weight:normal; padding:1px 2px; background:#000; color:#fff; }
+  /* 原车遮挡：描边 1.5dp #b3ffffff dash 5/4 圆角4 */
+  .hcomp .oemDash { display:block; border:1.5px dashed rgba(255,255,255,.7); border-radius:4px; height:100%; }
   /* 转向灯（左右 ic_turn_signal 绿 00FF00 箭头 24×scale 右转180 + 中间青 00FFFF Dash 8,4 引导线 + gap 200 逻辑） */
   .hcomp .tsWrap { display:inline-flex; align-items:center; }
-  .hcomp .tsWrap svg { width:27px; height:27px; }
+  .hcomp .tsWrap svg { width:24px; height:24px; }
   .hcomp .tsWrap svg.rgt { transform:rotate(180deg); }
-  .hcomp .tsGap { width:228px; border-top:1.5px dashed #00FFFF; margin:0 0 0 8px; align-self:flex-start; height:27px; }
+  /* 转向灯：箭头24×24 gap200（总宽248）引导线=画布中央垂直青虚线 Dash 8,4 stroke1 贯穿全高 */
+  .hcomp .tsGap { width:200px; height:24px; position:relative; }
+  .hcomp .tsGap::before { content:''; position:absolute; left:50%; top:0; width:0; height:100%; border-left:1px dashed #00FFFF; }   /* 中轴虚线=两箭头正中（getWidth()/2 中心语义，gap 变化时跟随 tsGap 中心） */
   /* 地图类（原车地图高 148 aspect1；编辑器 SurfaceView 黑底） */
   .hcomp .mapBox { display:flex; align-items:center; justify-content:center; width:168px; height:168px; background:#05080d; border:1px solid #26344a; border-radius:6px; font-size:15px; font-weight:normal; color:#5c7a94; }
+  /* 矢量小地图（240×140×scale 工厂直出 @504.25,54.25，非导航态/无纹理=占位图 view 自显） */
+  .hcomp .vmapBox { display:flex; align-items:center; justify-content:center; width:240px; height:140px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.25); border-radius:8px; font-size:20px; font-weight:normal; color:rgba(255,255,255,.8); }
   /* 歌曲封面（ImageView 80×80 圆角 8 CENTER_CROP） */
-  .hcomp .cv { display:flex; align-items:center; justify-content:center; width:91px; height:91px; background:linear-gradient(135deg,#2a3a52,#46a0c8); border-radius:9px; font-size:38px; }
+  /* 歌曲封面：80×80 CENTER_CROP 圆角8 */
+  .hcomp .cv { display:flex; align-items:center; justify-content:center; width:80px; height:80px; background:linear-gradient(135deg,#2a3a52,#46a0c8); border-radius:8px; font-size:32px; }
   /* 歌词跑马灯（song_1line 单行 Marquee 无限循环 lineSpacing 0.85；song_2line 第二行 22×f） */
-  .hcomp .lyr2 { font-size:25px; }
+  /* 歌词第二行 22×scale（createSongComponent：24-2×scale） */
+  .hcomp .lyr2 { font-size:22px; }
   .hudCanvas .corner { position:absolute; top:5px; left:8px; font-size:11px; color:#40566e; z-index:1; }
-  .hudHint { font-size:13px; color:var(--tx2); text-align:center; margin-top:6px; }
-  .cmpSide { flex:3; min-width:172px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 6px 10px; overflow-y:auto; max-height:430px; }
+  .hudHint { font-size:13px; color:var(--tx2); text-align:center; margin-top:6px; height:18px; line-height:18px; white-space:nowrap; overflow:hidden; }
+  /* 组件分类弹窗（点 hudBtns 分类按钮弹出，开关即时上画布；点空白/右上角 ✕ 关闭） */
+  #cmpPopModal .modalCard { width:300px; max-height:72vh; overflow-y:auto; box-sizing:border-box; position:relative; }
+  .cmpPopX { position:absolute; top:10px; right:12px; font-size:13px; color:var(--tx3); cursor:pointer; }
+  .cmpPopX:hover { color:var(--tx); }
+  /* 画布右侧属性面板容器（组件开关已改弹窗；12-12 起此区域接组件属性=选中组件显示属性；与画布框等高=stretch 高度扣掉提示行占位 24px） */
+  .cmpSide { position:absolute; top:0; bottom:24px; left:calc((100% - 8px)*0.85 + 8px); right:0; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 6px 10px; overflow:hidden; }   /* absolute=不参与行高计算（2026-12-12：面板内容多时曾把画布行撑高溢出）：高度恒=画布行高-24（bottom 24=原 margin-bottom 扣提示行占位） */
+  .cmpScroll { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; }   /* 属性主体滚动区（标题固定在外）：属性项装不下往下滑；滚动条隐藏（与 App 端 scrollbars=none 同构） */
+  .cmpScroll::-webkit-scrollbar { display:none; }   /* WebKit 内核隐藏滚动条（滚动功能保留） */
   .cmpG { font-size:13px; color:var(--tx3); margin:8px 4px 4px; letter-spacing:.06em; }
-  .cmpCard { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:3px 5px; }
+  #cmpPopList .cmpRow { padding:7px 6px; }
+  /* 组件属性面板：预览框选中组件→右侧显示当前组件属性；时间/挡位/车速=加粗+文字颜色，转向灯=宽度
+     形态=头部(组件名+恢复默认)·分割线·属性项上下两行(label左+控件右)：加粗=开关 / 文字颜色=23px色块+hex 点击弹色盘
+     加粗语义=App 端 Typeface.DEFAULT↔DEFAULT_BOLD 且恒 FakeBold（关≠无粗：关=常规字重描粗、开=真粗字重） */
+  .propHead { display:flex; align-items:baseline; margin:9px 5px 0; }
+  .propHead .pname { font-size:14px; font-weight:bold; color:var(--tx); }
+  .propHead .preset { font-size:12px; color:var(--primary); margin-left:auto; cursor:pointer; }   /* preset 用 margin-left:auto 右贴 */
+  .propHead .preset:hover { filter:brightness(1.2); }
+  .propLine { height:1px; background:var(--line); margin:8px 0 0; }
+  /* 属性项上下两行排（面板窄，横排四列会重叠已弃）：每行=label 左+控件右 */
+  .propList { margin:5px 2px 0; display:flex; flex-direction:column; }
+  /* 油量续航行序（加粗放到文字颜色上面）=显示内容→加粗→文字颜色；时间/挡位/车速/车内温度/车外温度/转速保持原序（加粗→文字颜色）——同组行 DOM 复用，油量模式挂 fuelOrder 用 order 调序 */
+  .propList.fuelOrder #rowBold { order:1; }
+  .propList.fuelOrder #rowClr { order:2; }
+  .propRow { display:flex; align-items:center; height:44px; }
+  .propRow .plab { font-size:13px; color:var(--tx); flex:none; }
+  .propRow .tgl { margin-left:auto; transform:scale(.8); transform-origin:right center; margin-right:-6px; }
+  .propClr { margin-left:auto; display:flex; align-items:center; cursor:pointer; gap:8px; }
+  .propSw { display:block; width:23px; height:23px; border-radius:5px; background:#FFFFFF; border:1px solid var(--line2); flex:none; box-sizing:border-box; }
+  .propClr .phex { font-size:13px; color:var(--tx); font-family:Consolas,monospace; }
+  /* 宽度行（转向灯专属）：label 左+slider 占中+数值右贴（SeekBar weight1+右对齐数值，拖动实时生效） */
+  .propSlider { flex:1; margin-left:10px; min-width:0; height:4px; -webkit-appearance:none; appearance:none; background:var(--line2); border-radius:2px; outline:none; cursor:pointer; }
+  .propSlider::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background:var(--primary); cursor:pointer; }
+  .pval { font-size:13px; color:var(--tx); font-family:Consolas,monospace; min-width:34px; text-align:right; }
+  .propDrop { margin-left:auto; position:relative; }
+  .propDropBtn { font-size:11px; padding:2px 7px; border-radius:5px; background:var(--panel2); color:var(--tx); cursor:pointer; border:1px solid var(--line2); user-select:none; display:flex; align-items:center; gap:4px; }
+  .propDropBtn i { font-style:normal; font-size:9px; color:var(--tx3); }
+  .propDropMenu { display:none; position:absolute; right:0; top:calc(100% + 4px); background:var(--panel2); border:1px solid var(--line2); border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:60; min-width:112px; padding:4px; }
+  .propDrop.show .propDropMenu { display:block; }
+  .propDropOpt { font-size:12px; padding:6px 10px; border-radius:5px; color:var(--tx); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; white-space:nowrap; }
+  .propDropOpt:hover { background:var(--hover); }
+  .propDropOpt .ck { font-size:11px; color:var(--primary); visibility:hidden; }
+  .propDropOpt.on .ck { visibility:visible; }
+  /* 色盘弹窗（点属性面板色块弹出）：顶部=当前选中组件样式预览(黑底=画布底色·组件 mock 文本居中·实时跟随色卡与加粗态) / 220px HSV色卡(横=色相0~360·纵=上白中纯色下黑) / 右下默认色 / 取消·确定 */
+  .clrPrevStage { height:54px; background:#000; border:1px solid var(--line2); border-radius:8px; margin-top:12px; display:flex; align-items:center; justify-content:center; }
+  #clrPrevTxt { font-size:24px; font-weight:bold; color:#fff; line-height:1; }
+  .clrCard { height:220px; border-radius:8px; margin-top:12px; cursor:crosshair; border:1px solid var(--line2);
+    background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,0) 50%,#000 100%),linear-gradient(to right,#f00 0%,#ff0 16.6%,#0f0 33.3%,#0ff 50%,#00f 66.6%,#f0f 83.3%,#f00 100%); }
+  .clrDef { text-align:right; font-size:13px; color:var(--primary); margin-top:10px; cursor:pointer; }
+  .clrDef:hover { filter:brightness(1.2); }
+  .hbtnPlus { font-style:normal; color:var(--primary); font-weight:700; font-size:16px; margin-right:4px; }
   .cmpRow { display:flex; align-items:center; padding:4px 3px; border-radius:5px; cursor:pointer; }
+  /* 一列六项超出右起第二列（列优先）：grid-auto-flow=column 按行序竖向填充，超过 6 行另起一列（App XML 同构） */
+  .cmpPopGrp.two { display:grid; grid-auto-flow:column; grid-template-rows:repeat(6,auto); column-gap:14px; }
   .cmpRow:hover { background:var(--hover); }
   .cmpRow .n { flex:1; font-size:14px; color:var(--tx); }
-  .cmpRow .mini { font-size:11px; color:var(--accent); border:1px solid var(--line2); border-radius:8px; padding:0 5px; margin-right:4px; white-space:nowrap; }
   .cmpRow .tgl { transform:scale(.7); transform-origin:right center; margin-right:-5px; flex-shrink:0; }
-  .clrGrid { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
-  .clrCell { width:36px; height:36px; border-radius:8px; border:2px solid transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; color:#000; }
-  .clrCell.sel { border-color:var(--primary); box-shadow:0 0 0 2px var(--sel); }
-  .clrCustom { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:15px; color:var(--tx2); }
-  .clrCustom input[type=color] { width:44px; height:30px; border:none; background:none; cursor:pointer; padding:0; }
 
   /* ===== 滚动区 ===== */
-  .scroll { padding:6px 14px 18px; }
+  .scroll { padding:6px 14px 18px; flex:1; min-height:0; overflow-y:auto; }
 
   /* 状态带 */
   .status { display:flex; gap:5px; margin-top:6px; }
@@ -194,8 +271,6 @@
   .slot .lab { font-size:16px; color:var(--tx2); margin-top:7px; }
   .slot .st { font-size:16px; color:#7a93aa; margin:3px 0 7px; }
   .sbtn { display:inline-block; padding:5px 12px; border-radius:6px; font-size:14px; border:1px solid var(--line2); background:var(--panel2); color:var(--tx2); cursor:pointer; }
-  .simbar { display:flex; gap:8px; padding-top:8px; overflow-x:auto; }
-  .simbar .sbtn { white-space:nowrap; }
   .sbtn.hl { background:var(--sel); border-color:var(--primary); color:var(--primary); }
   .slotInfo { font-size:16px; color:var(--tx2); margin-top:8px; }
   .slotBtns { display:flex; gap:8px; margin-top:8px; }
@@ -210,13 +285,17 @@
   /* 仪表卡片双开关（Android Switch 风格） */
   .swrow { display:flex; align-items:center; padding:7px 5px; cursor:pointer; }
   .swrow .lab { flex:1; }
-  .swrow .lab .t { font-size:18px; color:var(--tx); }
+  .swrow .lab .t { font-size:18px; color:var(--tx); font-weight:bold; }
   .swrow .lab .s { font-size:16px; color:var(--tx2); margin-top:2px; line-height:1.5; }
   .tgl { width:48px; height:28px; border-radius:14px; background:var(--line2); position:relative; flex-shrink:0; transition:background .2s; }
   .tgl::after { content:''; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#8fa3bd; transition:all .2s; }
   body.light .tgl::after { background:#fff; }
   .swrow.on .tgl { background:var(--primary); }
   .swrow.on .tgl::after { left:23px; background:#fff; }
+  .tgl.on { background:var(--primary); }
+  .tgl.on::after { left:23px; background:#fff; }
+  .cmpRow.on .tgl { background:var(--primary); }
+  .cmpRow.on .tgl::after { left:23px; background:#fff; }
 
   /* 遮罩选项（RadioButton + 描述行） */
   .opt { padding:8px 10px; border-radius:6px; color:var(--tx); font-size:18px; cursor:pointer; border:1px solid transparent; background:transparent; }
@@ -249,11 +328,11 @@
   .log .l-warn { color:var(--accent); }
 
   /* Toast 演示 */
-  #toast { position:fixed; left:50%; bottom:48px; transform:translateX(-50%); background:rgba(40,50,70,.95); color:#e8eef7; padding:10px 22px; border-radius:22px; font-size:15px; opacity:0; transition:opacity .25s; pointer-events:none; border:1px solid var(--line2); }
+  #toast { position:absolute; left:50%; bottom:48px; transform:translateX(-50%); background:rgba(40,50,70,.95); color:#e8eef7; padding:10px 22px; border-radius:22px; font-size:15px; opacity:0; transition:opacity .25s; pointer-events:none; border:1px solid var(--line2); }
   #toast.show { opacity:1; }
 
   /* 未保存修改确认弹窗（App AlertDialog 风格：切离「仪表」页且有暂存修改时弹出） */
-  .modalWrap { display:none; position:fixed; inset:0; background:rgba(8,12,20,.55); z-index:100; align-items:center; justify-content:center; }
+  .modalWrap { display:none; position:absolute; inset:0; background:rgba(8,12,20,.55); z-index:100; align-items:center; justify-content:center; }   /* 锚壳内居中：最近 positioned 祖先=.app（saveModal/wp 弹窗 DOM 在壳外，向上取 .app 的 positioned 祖先前需确认——见下） */
   .modalWrap.show { display:flex; }
   .modalCard { width:360px; background:var(--panel); border:1px solid var(--line2); border-radius:12px; padding:20px 18px 16px; box-shadow:0 12px 40px rgba(0,0,0,.45); }
   .modalCard .mTitle { font-size:19px; font-weight:bold; color:var(--tx); }
@@ -301,6 +380,23 @@
   /* 中控页·车机显示模式三态按钮组（同副驾屏按钮组样式） */
   .dnSegs { display:flex; flex-shrink:0; }
   .dnSegs .seg.dn { font-size:15px; padding:9px 16px; text-align:center; }
+  /* 中控页·亮屏自动打开网络（设置项右侧三个子开关组，无总开关） */
+  .naSwitches { display:flex; align-items:center; gap:16px; flex-shrink:0; margin-right:2px; }
+  .naSwitches .naIt { display:flex; align-items:center; gap:8px; font-size:15px; color:var(--tx2); cursor:pointer; user-select:none; }
+  .naSwitches .naIt.on { color:var(--tx); }
+  .naSwitches .naIt .tgl { transform:scale(.85); }
+  .naSwitches .naIt.on .tgl { background:var(--primary); }
+  .naSwitches .naIt.on .tgl::after { left:23px; background:#fff; }
+  /* 中控页·状态栏隐藏（总开关+按应用列表，总开关关=列表置灰） */
+  .naList { margin-top:4px; }
+  .naList.off { opacity:.4; }
+  .sbGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .sbCell { position:relative; text-align:center; padding:12px 6px 8px; border:1px solid var(--line2); border-radius:8px; background:var(--panel2); }
+  .sbCell .ic { font-size:26px; }
+  .sbCell .nm { font-size:14px; color:var(--tx); font-weight:bold; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sbCell .pk { font-size:11px; color:var(--tx2); margin-top:2px; word-break:break-all; }
+  .sbCell .sbDel { position:absolute; top:2px; right:4px; font-size:14px; color:var(--tx2); cursor:pointer; padding:2px 4px; }
+  .sbCell .sbDel:hover { color:#ff6b6b; }
   .asDelay { display:flex; align-items:center; gap:2px; flex-shrink:0; width:88px; justify-content:center; }
   .asDelay .step { width:26px; height:26px; border-radius:6px; border:1px solid var(--line2); background:var(--panel2); color:var(--tx2); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; user-select:none; }
   .asDelay .step:active { background:var(--sel); border-color:var(--primary); }
@@ -314,13 +410,19 @@
   .fkRow:last-child { border-bottom:none; }
   .fkLab { width:44px; text-align:center; font-size:16px; color:var(--tx2); flex-shrink:0; }
   .fkSel { flex:none; width:116px; height:44px; padding:0 10px; border-radius:6px; border:1px solid var(--line2); background:var(--panel2); color:var(--tx); font-size:15px; cursor:pointer; }
+  /* 失败后重新启动（跟动作下拉同行；仅动作=启动应用/双应用切换显示，默认开） */
+  .fkRelaunch { display:none; align-items:center; gap:6px; flex-shrink:0; font-size:14px; color:var(--tx2); white-space:nowrap; }
+  .fkRelaunch.show { display:inline-flex; }
+  .fkRelaunch .tgl { width:32px; height:18px; border-radius:9px; }
+  .fkRelaunch .tgl::after { top:2px; left:2px; width:14px; height:14px; }
+  .fkRelaunch .tgl.on::after { left:16px; }
   .fkApp { flex:1; min-width:0; height:44px; display:flex; align-items:center; gap:8px; padding:0 10px; border:1px solid var(--line2); border-radius:6px; background:var(--panel2); color:var(--tx); cursor:pointer; overflow:hidden; }
   .fkApp.empty { border-style:dashed; color:var(--tx3); }
   .fkAppIcon { width:32px; height:32px; border-radius:7px; background:var(--panel); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
-  .fkAppInfo { min-width:0; display:flex; flex-direction:column; line-height:1.35; }
-  .fkAppInfo .t { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .fkAppInfo .s { font-size:11px; color:var(--tx3); font-family:Consolas,monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  /* 媒体播放信息卡：封面 + 歌曲信息列 + 右侧歌词三行滚动区（当前句放大） + 进度 + 三按钮 + kv 元信息 */
+  .fkAppInfo { min-width:0; display:flex; flex-direction:row; align-items:center; gap:6px; }
+  .fkAppInfo .t { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
+  .fkAppInfo .s { font-size:11px; color:var(--tx3); font-family:Consolas,monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; }
+  /* 媒体播放信息卡：封面 + 歌曲信息列 + 右侧歌词两行滚动区（当前句放大） + 进度 + 三按钮 + kv 元信息 */
   .fkCover { width:92px; height:92px; border-radius:10px; background:#222; display:flex; align-items:center; justify-content:center; font-size:38px; color:#555; flex-shrink:0; }
   .fkTitle { font-size:16px; font-weight:600; color:var(--tx); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .fkSub { font-size:13px; color:var(--tx2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -354,16 +456,103 @@
   .pickCell .pk { font-size:12px; color:var(--tx3); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .pickCell.used { opacity:.35; pointer-events:none; }
   .pickNone { grid-column:1/-1; text-align:center; font-size:15px; color:var(--tx2); padding:22px 0; }
+  /* =====「壁纸」页（中控/副驾屏壁纸本地导入版；静态=1920×720 PNG 同图适配深浅，动态=H.264 MP4 ≤512MB 原文件直换，即时生效免重启） ===== */
+  .wpSegs { display:flex; flex-shrink:0; }
+  .wpSegs .seg.wp { font-size:15px; padding:9px 16px; text-align:center; }
+  .wpGrid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:4px; }
+  .wpCard { border:1px solid var(--line2); border-radius:10px; background:var(--panel2); padding:8px; cursor:pointer; }
+  .wpCard:hover { border-color:var(--primary); }
+  .wpCard .th { position:relative; width:100%; aspect-ratio:8/3; border-radius:6px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:26px; overflow:hidden; }
+  .wpCard .th .dur { position:absolute; right:6px; bottom:5px; font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.62); color:#fff; }
+  .wpCard .th .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .wpBadge { display:inline-block; margin-top:7px; font-size:12px; padding:2px 8px; border-radius:4px; border:1px solid var(--primary); color:var(--primary); }
+  .wpBadge.none { border-color:var(--line2); color:var(--tx3); }
+  .wpPreview { width:100%; aspect-ratio:8/3; border-radius:8px; border:1px solid var(--line); position:relative; display:flex; align-items:center; justify-content:center; font-size:40px; overflow:hidden; margin-top:12px; }
+  .wpPreview .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  /* ===== 手机适配（<760px）：壳改内容自适应高（16:9 在窄屏只剩 ~200px 高没法看），内容全展开随外层页面滚动 ===== */
+  @media (max-width: 760px) {
+    .phone { padding:8px; }
+    .app { aspect-ratio:auto; }
+    .toprow { flex-wrap: wrap; }
 
-  .note { font-size:13px; color:#6b7f99; line-height:1.7; margin-top:12px; }
-  .note b { color:#9fc3e8; }
+    /* 字号整体下调：窄屏换空间 */
+    .title { font-size:15px; }
+    .conn { font-size:12px; }
+    .mbtn { font-size:14px; padding:8px 0; }
+    .ph .ico { font-size:30px; }
+    .ph .t { font-size:14.5px; }
+    .ph .s { font-size:12px; }
+    .hudBar .t { font-size:14px; }
+    .hudBar .s { font-size:11.5px; }
+    .swrow .lab .t { font-size:14px; }
+    .swrow .lab .s { font-size:11.5px; }
+    .sect { font-size:13.5px; }
+    .sysrow .t { font-size:14px; }
+    .sysrow .s { font-size:11.5px; }
+    .sysrow .v { font-size:13px; }
+    .scard .k { font-size:12px; }
+    .scard .v { font-size:14px; }
+    .dyncell .k { font-size:11px; }
+    .dyncell .v { font-size:14px; }
+    .hint { font-size:11.5px; }
+    .slot .lab, .slot .st { font-size:12px; }
+    .slotInfo { font-size:12px; }
+    .sbtn { font-size:11.5px; }
+    .hbtn { font-size:12px; }
+    .seg { font-size:11.5px; }
+    .asHead { font-size:11px; }
+    .psdSegs .seg.psd, .dnSegs .seg.dn { font-size:12px; padding:7px 10px; }
+    .naSwitches .naIt { font-size:12px; }
+    .opt { font-size:13.5px; }
+    .opt .sub { font-size:11.5px; }
+    .sidebtn { font-size:13px; }
+    .qbtn { font-size:13.5px; }
+    .modalCard .mTitle { font-size:15.5px; }
+    .modalCard .mText { font-size:12.5px; }
+    .asSummary { font-size:11.5px; }
+    .asInfo .t { font-size:13px; }
+    .asInfo .s { font-size:11px; }
+    .pickCell .nm { font-size:12px; }
+    .pickCell .pk { font-size:10.5px; }
+
+    /* 行式设置项：标题占整行防逐字竖排，按钮/开关换行 */
+    .hudBar, .swrow { flex-wrap: wrap; }
+    .hudBar > div:first-child { flex:1 1 100%; }
+    .hudBar .spacer { display:none; }
+    .swrow .lab { flex:1 1 100%; }
+    .swrow .tgl { margin-left:auto; }
+    .sect { flex-wrap: wrap; }
+    .sect > span:first-child { flex:1 1 100%; }
+    .asSwitches { flex-direction:column; }
+    .asSwitches .swrow { flex:none; }
+    #page1 > div:first-child { flex-direction:column; }   /* HUD 页双开关并排卡改竖排 */
+
+    /* 自动化列表：固定列宽窄屏放不下→容器横向滚动看全列 */
+    #asList { overflow-x:auto; }
+    .asHead, .asrow { min-width:500px; }
+
+    /* MODE 键行：击型+下拉+失败重启放第一行（宽度收紧到 ~267px），应用槽（flex:1 也放不下）换行占整行 */
+    .fkRow { flex-wrap: wrap; }
+    .fkRow .fkApp { flex: 1 1 100%; }
+    .fkLab { width:36px; font-size:13px; }
+    .fkSel { width:104px; height:40px; }
+    .fkRelaunch { font-size:12px; }
+    .fkRelaunch .tgl { transform:scale(.8); }
+
+    .pageBtns { position:static; }
+    .tab { padding:8px 0 6px; font-size:12px; letter-spacing:0; }
+    .tab .ico { font-size:14px; margin-right:2px; }
+    .modalWrap { position:fixed; }   /* 壳变高后 absolute 锚壳内会把弹窗落在内容中部，改贴视口 */
+    #toast { position:fixed; bottom:24px; }
+    .modalCard { max-width:calc(100% - 32px) !important; box-sizing:border-box; }   /* 只钳不缩：宽屏 320/360/400 原值不动，窄屏兜住 inline width 不溢出 */
+  }
 </style>
 </head>
 <body class="light">
 <div class="phone">
   <div class="app" id="app">
 
-    <!-- ===== 悬浮顶区：图标+标题（右侧紧跟连接状态）+模拟按钮条（与检查更新同行，占余宽可横滚）+最右深浅色切换+检查更新；应用/恢复双按钮已移入「仪表」页内悬浮（滚动时吸顶） ===== -->
+    <!-- ===== 悬浮顶区：图标+标题（右侧紧跟连接状态）+最右深浅色切换+检查更新；应用/恢复双按钮已移入「仪表」页内悬浮（滚动时吸顶） ===== -->
     <div class="top">
       <div class="toprow">
         <div class="appicon">🛠</div>
@@ -372,14 +561,6 @@
         </div>
         <div class="conn" id="conn">● 连接中</div>
         <div class="spacer"></div>
-        <!-- 模拟验证按钮条（5 按钮，仅调试包显示） -->
-        <div class="simbar" id="simBar" style="display:flex;flex:1;overflow-x:auto;">
-          <span class="sbtn" onclick="simulateEngineStart()">模拟发动机启动</span>
-          <span class="sbtn" onclick="simulateNotWired('转向灯模拟暂未接入')">模拟转向灯</span>
-          <span class="sbtn" onclick="simulateNotWired('模拟档位暂未接入')">模拟档位(关)</span>
-          <span class="sbtn" id="simSpeedBtn" onclick="toggleSimSpeed()">模拟车速(关)</span>
-          <span class="sbtn" id="simRpmBtn" onclick="toggleSimRpm()">模拟转速(关)</span>
-        </div>
         <div class="themeBtn" onclick="toggleTheme()" title="深色→浅色→跟随系统循环">🌗</div>
         <span class="sbtn" onclick="checkUpdate()">检查更新</span>
       </div>
@@ -388,11 +569,11 @@
     <!-- ===== 顶部页签栏（滚动时吸顶） ===== -->
     <div class="tabs">
       <div class="tab sel" id="tab0" onclick="switchTab(0)"><span class="ico">🛠</span>仪表</div>
+      <div class="tab" id="tab7" onclick="switchTab(7)"><span class="ico">🖼</span>壁纸</div>
       <div class="tab" id="tab1" onclick="switchTab(1)"><span class="ico">📊</span>HUD</div>
       <div class="tab" id="tab2" onclick="switchTab(2)"><span class="ico">🖥</span>中控</div>
       <div class="tab" id="tab3" onclick="switchTab(3)"><span class="ico">⚡</span>自动化</div>
       <div class="tab" id="tab4" onclick="switchTab(4)"><span class="ico">🎛</span>方控</div>
-      <div class="tab" id="tab5" onclick="switchTab(5)"><span class="ico">🚗</span>车况</div>
       <div class="tab" id="tab6" onclick="switchTab(6)"><span class="ico">⚙️</span>权限</div>
     </div>
 
@@ -520,6 +701,61 @@
 [12:00:02] SSH 通道建立 ●</div>
     </div>
 
+    <!-- =====「壁纸」页：中控屏/副驾屏壁纸本地导入版 =====
+         功能=本地导入静态/动态壁纸管理，即时生效免重启：
+         静态=PNG 1920×720（深浅自动适配） 动态=H.264 MP4 ≤512MB（不转码原文件直换）；
+         主驾屏/副驾屏独立应用可单侧可两侧；与「仪表」页仪表壁纸相互独立 -->
+    <div class="page" id="page7">
+      <div class="hudBar" style="margin-top:16px">
+        <div>
+          <div class="t">主屏幕 / 副屏幕壁纸</div>
+          <div class="s">本地导入 · 即换即生效（免重启） · 与「仪表」页仪表壁纸相互独立</div>
+        </div>
+        <div class="spacer"></div>
+        <span class="sbtn" onclick="wpRestoreAsk(0)">恢复主屏幕壁纸</span>
+        <span class="sbtn" onclick="wpRestoreAsk(1)" style="margin-left:8px">恢复副屏幕壁纸</span>
+      </div>
+
+      <!-- 当前生效（主/副屏幕并排两块） -->
+      <div class="panel" style="margin-top:12px">
+        <div style="font-size:17px;font-weight:bold;color:var(--tx)">当前生效</div>
+        <div style="display:flex;gap:14px;margin-top:10px">
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:bold;color:var(--tx)">🖥 主屏幕</div>
+            <div id="wpNowCsd" style="font-size:14px;color:var(--tx2);margin-top:4px">原车壁纸</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:bold;color:var(--tx)">📺 副屏幕</div>
+            <div id="wpNowPsd" style="font-size:14px;color:var(--tx2);margin-top:4px">原车壁纸</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 类型切换+我的壁纸（同卡融合，中间不断开）：类型行+导入行+网格+空态+提示 -->
+      <div class="panel" style="margin-top:12px">
+        <div class="hudBar" style="margin-top:0;padding:0;border:none;background:none">
+          <div>
+            <div class="t">壁纸类型</div>
+            <div class="s" id="wpTypeDesc">静态壁纸：PNG 图片 · 自动适配深浅色模式</div>
+          </div>
+          <div class="spacer"></div>
+          <div class="wpSegs">
+            <span class="seg wp sel" id="wpSeg0" onclick="setWpType(0)">🖼 静态壁纸</span><span class="seg wp" id="wpSeg1" onclick="setWpType(1)">🎞 动态壁纸</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+          <span style="font-size:17px;font-weight:bold;color:var(--tx)">我的壁纸</span>
+          <span class="sbtn hl" id="wpImportBtn" onclick="wpImport()" style="padding:8px 16px">＋ 导入静态壁纸</span>
+        </div>
+        <div class="wpGrid" id="wpGrid"></div>
+        <div id="wpEmpty" style="display:none;text-align:center;padding:16px">
+          <div style="font-size:16px;font-weight:bold;color:var(--tx)">还没有壁纸</div>
+          <div class="hint">点右上「＋ 导入」选择本地图（PNG/JPG ≤16MB）或视频（H.264 MP4 ≤512MB）</div>
+        </div>
+        <div class="hint" id="wpFoot">💡 点卡片打开预览，可分别应用到主驾中控屏 / 副驾屏；应用瞬间生效，深浅色自动适配</div>
+      </div>
+    </div>
+
     <!-- =====「HUD」页：HUD 布局编辑器（双开关并排+编辑器+组件列表+属性面板） ===== -->
     <div class="page" id="page1">
       <!-- 自定义HUD布局在左 + 点火自动巡航在右，同排两卡 -->
@@ -544,69 +780,67 @@
       </div>
 
       <div id="hudBody" style="display:none">
+        <div style="font-size:12px; color:var(--tx3); margin:8px 0">点击按钮添加HUD组件</div>
         <div class="hudBtns">
-          <div class="hbtn" onclick="toast('已重置为默认布局')">重置</div>
-          <div class="hbtn" onclick="toast('雪地模式：关')">雪地:关</div>
+          <div class="hbtn" onclick="openCmpPop(0)"><i class="hbtnPlus">＋</i>基础信息</div>
+          <div class="hbtn" onclick="openCmpPop(1)"><i class="hbtnPlus">＋</i>导航信息</div>
+          <div class="hbtn" onclick="openCmpPop(2)"><i class="hbtnPlus">＋</i>媒体信息</div>
+          <div class="hbtn" onclick="openCmpPop(3)"><i class="hbtnPlus">＋</i>其他</div>
+          <div class="hbtn" style="display:flex; align-items:center; gap:7px">
+            <span onclick="toggleDualUI(this.nextElementSibling)">导航时切换布局</span>
+            <div class="tgl" id="swDualLayout" onclick="toggleDualUI(this)"></div>
+            <div id="hudTabGroup" style="display:none; align-items:center; gap:3px; margin-left:2px; padding-left:8px; border-left:1px solid var(--line2)">
+              <div class="hbtn hudTab hudTabSel" onclick="selHudTab(0)">普通</div>
+              <div class="hbtn hudTab" onclick="selHudTab(1)">导航</div>
+            </div>
+          </div>
+          <div class="hbtn" onclick="confirmReset()">重置</div>
+          <div class="hbtn" style="display:flex; align-items:center; gap:7px" onclick="toggleSnowUI(this.querySelector('.tgl'))">雪地模式<div class="tgl"></div></div>
         </div>
 
         <div class="hudMain">
           <div class="hudCanvasWrap">
             <div class="hudCanvas" id="hudCanvas">
-              <div class="corner">773×225 · 预览（组件=默认样式与默认位置）</div>
+              <div class="corner">773×225 · 预览（组件=真实样式与默认位置，wrapper 等比放大）</div>
             </div>
-            <div class="hudHint">直接编辑：拖拽组件调整位置 · 点组件调属性 · 组件开关在右侧列表</div>
+            <div class="hudHint">直接编辑：拖拽组件调整位置 · 点组件选中后拖右下角小方块进行放大缩小</div>
           </div>
-          <div class="cmpSide" id="cmpSide">
-            <div class="cmpG">基础信息</div>
-            <div class="cmpCard">
-              <div class="cmpRow on" data-t="time" onclick="cmpItem(this)"><span class="n">时间</span><div class="tgl"></div></div>
-              <div class="cmpRow on" data-t="gear" onclick="cmpItem(this)"><span class="n">挡位</span><div class="tgl"></div></div>
-              <div class="cmpRow on" data-t="turn_signal" onclick="cmpItem(this)"><span class="n">转向灯</span><div class="tgl"></div></div>
+          <div class="cmpSide" id="cmpProps">
+            <div class="cmpG">组件属性</div>
+            <div class="cmpScroll">
+            <!-- 预览框选中组件→右侧显示该组件属性（时间/挡位/车速=加粗+文字颜色；转向灯=宽度 slider 0~400 默认 200 拖动实时生效；其他组件显示占位） -->
+            <div id="propIdle" style="font-size:12px; color:var(--tx3); margin:10px 6px; line-height:1.6">选中画布组件后在此显示属性</div>
+            <div id="propBody" style="display:none">
+              <div class="propHead"><span class="pname" id="propName">时间</span><span class="preset" onclick="resetProps()">恢复默认</span></div>
+              <div class="propLine"></div>
+              <div class="propList">
+                <!-- 油量续航三属性：显示内容 multi(百分比1/升数2/续航4 默认5 最多2项) → 文字颜色 → 加粗（文字颜色在加粗前） -->
+                <div class="propRow" id="rowFuelShow" style="display:none"><span class="plab">显示内容</span><div class="propDrop" id="fuelDrop"><div class="propDropBtn" id="fuelDropBtn" onclick="toggleFuelDrop(event)"><span id="fuelDropVal">百分比+续航</span><i>▾</i></div><div class="propDropMenu"><div class="propDropOpt" data-v="1" onclick="tgFuelShow(1,event)">百分比<i class="ck">✓</i></div><div class="propDropOpt" data-v="2" onclick="tgFuelShow(2,event)">升数<i class="ck">✓</i></div><div class="propDropOpt" data-v="4" onclick="tgFuelShow(4,event)">续航<i class="ck">✓</i></div></div></div></div>
+                <div class="propRow" id="rowBold"><span class="plab">加粗</span><div class="tgl" id="propBoldTgl" onclick="tgPropBold()"></div></div>
+                <div class="propRow" id="rowTlOutline" style="display:none"><span class="plab">显示外框线</span><div class="tgl" id="propTlOutlineTgl" onclick="tgTlProp('outline')"></div></div>
+                <div class="propRow" id="rowTlNav" style="display:none"><span class="plab">导航时显示</span><div class="tgl" id="propTlNavTgl" onclick="tgTlProp('nav')"></div></div>
+                <div class="propRow" id="rowTlCenter" style="display:none"><span class="plab">居中显示</span><div class="tgl" id="propTlCenterTgl" onclick="tgTlProp('center')"></div></div>
+                <div class="propRow" id="rowClr"><span class="plab" id="rowClrLab">文字颜色</span><div class="propClr" id="propClrCell" onclick="openClrPick('color')"><i class="propSw" id="propSw"></i><span class="phex" id="propHex">#FFFFFF</span></div></div>
+                <div class="propRow" id="rowBgFrame" style="display:none"><span class="plab">背景框</span><div class="tgl" id="propBgFrameTgl" onclick="tgLaneBg()"></div></div>
+                <div class="propRow" id="rowWidth" style="display:none"><span class="plab">宽度</span><input type="range" class="propSlider" id="propWidth" min="0" max="400" step="1" value="200" oninput="onPropWidth(this.value)"><span class="pval" id="propWidthVal">200</span></div>
+                <div class="propRow" id="rowUnit" style="display:none"><span class="plab">单位</span><div class="propDrop" id="unitDrop"><div class="propDropBtn" onclick="toggleUnitDrop(event)"><span id="unitDropVal">中文</span><i>▾</i></div><div class="propDropMenu"><div class="propDropOpt" data-v="1" onclick="tgNaviUnit(1,event)">中文<i class="ck">✓</i></div><div class="propDropOpt" data-v="0" onclick="tgNaviUnit(0,event)">英文<i class="ck">✓</i></div></div></div></div>
+                <div class="propRow" id="rowRoadWidth" style="display:none"><span class="plab">最大宽度</span><input type="range" class="propSlider" id="propRoadWidth" min="60" max="400" step="1" value="250" oninput="onPropRoadWidth(this.value)"><span class="pval" id="propRoadWidthVal">250</span></div>
+                <div class="propRow" id="rowRoadCenter" style="display:none"><span class="plab">居中显示</span><div class="tgl" id="propRoadCenterTgl" onclick="tgRoadCenter()"></div></div>
+                <div class="propRow" id="rowArrive" style="display:none"><span class="plab">显示到达字样</span><div class="tgl" id="propArriveTgl" onclick="tgEtaArrive()"></div></div>
+                <div class="propRow" id="rowAlign" style="display:none"><span class="plab">文字对齐</span><div class="propDrop" id="alignDrop"><div class="propDropBtn" onclick="toggleAlignDrop(event)"><span id="alignDropVal">居右</span><i>▾</i></div><div class="propDropMenu"><div class="propDropOpt" data-v="0" onclick="tgSongAlign(0,event)">居左<i class="ck">✓</i></div><div class="propDropOpt" data-v="1" onclick="tgSongAlign(1,event)">居中<i class="ck">✓</i></div><div class="propDropOpt" data-v="2" onclick="tgSongAlign(2,event)">居右<i class="ck">✓</i></div></div></div></div>
+                <div class="propRow" id="rowLyricWidth" style="display:none"><span class="plab">最大宽度</span><input type="range" class="propSlider" id="propLyricWidth" min="100" max="500" step="1" value="300" oninput="tgLyricWidth(this.value)"><span class="pval" id="propLyricWidthVal">300</span></div>
+                <div class="propRow" id="rowProgressWidth" style="display:none"><span class="plab">宽度</span><input type="range" class="propSlider" id="propProgressWidth" min="40" max="200" step="1" value="80" oninput="tgProgressWidth(this.value)"><span class="pval" id="propProgressWidthVal">80</span></div>
+                <div class="propRow" id="rowCoverW" style="display:none"><span class="plab">宽度</span><input type="range" class="propSlider" id="propCoverW" min="10" max="773" step="1" value="120" oninput="tgCoverW(this.value)"><span class="pval" id="propCoverWVal">120</span></div>
+                <div class="propRow" id="rowCoverH" style="display:none"><span class="plab">高度</span><input type="range" class="propSlider" id="propCoverH" min="5" max="225" step="1" value="50" oninput="tgCoverH(this.value)"><span class="pval" id="propCoverHVal">50</span></div>
+                <div class="propRow" id="rowLyricOffset" style="display:none"><span class="plab">歌词偏移</span><input type="range" class="propSlider" id="propLyricOffset" min="-2000" max="2000" step="100" value="0" oninput="tgLyricOffset(this.value)"><span class="pval" id="propLyricOffsetVal">0ms</span></div>
+                <div class="propRow" id="rowPause" style="display:none"><span class="plab">暂停时显示</span><div class="tgl" id="propPauseTgl" onclick="tgMediaPause()"></div></div>
+              </div>
             </div>
-            <div class="cmpG">驾驶数据</div>
-            <div class="cmpCard">
-              <div class="cmpRow" data-t="hud_blind_spot_left" onclick="cmpItem(this)"><span class="n">盲区(左)</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_blind_spot_right" onclick="cmpItem(this)"><span class="n">盲区(右)</span><div class="tgl"></div></div>
-              <div class="cmpRow on" data-t="fuel_range" onclick="cmpItem(this)"><span class="n">油量续航</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="temp_in" onclick="cmpItem(this)"><span class="n">车内温度</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="temp_out" onclick="cmpItem(this)"><span class="n">车外温度</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_rpm" onclick="cmpItem(this)"><span class="n">转速</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_park_brake" onclick="cmpItem(this)"><span class="n">手刹</span><div class="tgl"></div></div>
-            </div>
-            <div class="cmpG">导航信息</div>
-            <div class="cmpCard">
-              <div class="cmpRow" data-t="junction_card" onclick="cmpItem(this)"><span class="n">路口放大图</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="traffic_light" onclick="cmpItem(this)"><span class="n">红绿灯</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="lane_info" onclick="cmpItem(this)"><span class="n">车道信息</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_next_action" onclick="cmpItem(this)"><span class="n">下一步动作</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_road_name" onclick="cmpItem(this)"><span class="n">当前路名</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_next_road_name" onclick="cmpItem(this)"><span class="n">下条路名</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_remain_distance" onclick="cmpItem(this)"><span class="n">剩余里程</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_eta" onclick="cmpItem(this)"><span class="n">到达时间</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_interval_camera" onclick="cmpItem(this)"><span class="n">区间测速</span><span class="mini">待数据</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_green_wave" onclick="cmpItem(this)"><span class="n">绿波车速</span><span class="mini">待数据</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="hud_route_traffic_bar" onclick="cmpItem(this)"><span class="n">全程路况条</span><span class="mini">待数据</span><div class="tgl"></div></div>
-            </div>
-            <div class="cmpG">媒体信息</div>
-            <div class="cmpCard">
-              <div class="cmpRow" data-t="cover" onclick="cmpItem(this)"><span class="n">歌曲封面</span><div class="tgl"></div></div>
-              <div class="cmpRow on" data-t="song_title" onclick="cmpItem(this)"><span class="n">歌曲信息</span><div class="tgl"></div></div>
-              <div class="cmpRow on" data-t="song_1line" onclick="cmpItem(this)"><span class="n">歌词 1 行</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="song_2line" onclick="cmpItem(this)"><span class="n">歌词 2 行</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="media_progress" onclick="cmpItem(this)"><span class="n">播放进度</span><div class="tgl"></div></div>
-            </div>
-            <div class="cmpG">辅助工具</div>
-            <div class="cmpCard">
-              <div class="cmpRow" data-t="guide_line" onclick="cmpItem(this)"><span class="n">辅助线(竖)</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="guide_line_horizontal" onclick="cmpItem(this)"><span class="n">辅助线(横)</span><div class="tgl"></div></div>
-            </div>
-            <div class="cmpG">原车遮挡</div>
-            <div class="cmpCard">
-              <div class="cmpRow" data-t="cover_oem_1" onclick="cmpItem(this)"><span class="n">遮挡区1</span><div class="tgl"></div></div>
-              <div class="cmpRow" data-t="cover_oem_2" onclick="cmpItem(this)"><span class="n">遮挡区2</span><div class="tgl"></div></div>
             </div>
           </div>
         </div>
+
+        
 
       </div>
     </div>
@@ -633,6 +867,43 @@
         <div class="spacer"></div>
         <div class="dnSegs">
           <span class="seg dn sel" id="dnSeg0" onclick="setDnMode(0)">原车默认</span><span class="seg dn" id="dnSeg1" onclick="setDnMode(1)">跟随光线</span><span class="seg dn" id="dnSeg2" onclick="setDnMode(2)">跟随大灯</span>
+        </div>
+      </div>
+
+      <!-- 亮屏自动打开原生WiFi/热点/蓝牙（设置项标题保留，右侧原总开关位=三个子开关组，无总开关默认全关） -->
+      <div class="panel" style="margin-top:12px">
+        <div class="swrow">
+          <div class="lab">
+            <div class="t">亮屏自动打开原生WiFi/原生热点/蓝牙</div>
+            <div class="s">自动打开WiFi/热点/蓝牙，方便用户连接CarPlay</div>
+          </div>
+          <div class="naSwitches">
+            <span class="naIt" id="naRow0" onclick="tgNaItem(0)">WiFi<div class="tgl"></div></span>
+            <span class="naIt" id="naRow1" onclick="tgNaItem(1)">热点<div class="tgl"></div></span>
+            <span class="naIt" id="naRow2" onclick="tgNaItem(2)">蓝牙<div class="tgl"></div></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 状态栏隐藏（总开关+按应用列表；实现原理=无障碍监听前台应用，切入选中应用写全局沉浸策略隐藏状态栏、切出写回恢复显示，切换有百毫秒级闪烁；总开关关闭=立即恢复显示；选中列表为空=全局隐藏所有界面；无障碍服务被杀兜底恢复显示） -->
+      <div class="panel" style="margin-top:12px">
+        <div class="swrow on" id="sbMaster" onclick="tgSbMaster()">
+          <div class="lab">
+            <div class="t">状态栏隐藏</div>
+            <div class="s" id="sbDesc">仅在 1 个选中应用内隐藏 · 切换时状态栏短暂闪烁</div>
+          </div>
+          <div class="tgl"></div>
+        </div>
+        <div class="naList" id="sbListWrap">
+          <div style="display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:12px 14px 4px">
+            <span style="font-size:16px;font-weight:bold;color:var(--tx)">隐藏状态栏的应用</span>
+            <span class="sbtn hl" onclick="openSbPicker()">＋ 添加应用</span>
+          </div>
+          <div id="sbList" style="padding:0 14px 8px"></div>
+          <div id="sbEmpty" style="display:none;text-align:center;padding:14px">
+            <div style="font-size:16px;color:var(--tx);font-weight:bold">未添加应用</div>
+            <div class="hint">点「＋ 添加应用」选择应用，进入该应用时隐藏状态栏</div>
+          </div>
         </div>
       </div>
     </div>
@@ -673,7 +944,6 @@
       <div class="panel" id="asEmpty" style="display:none;text-align:center">
         <div style="font-size:18px;color:var(--tx);font-weight:bold;margin-top:6px">还没有添加应用</div>
         <div class="hint">从已安装应用里挑几个，启动车辆后按顺序自动打开</div>
-        <span class="sbtn hl" style="margin:10px 0 4px;display:inline-block" onclick="openPicker()">＋ 添加应用</span>
       </div>
     </div>
 
@@ -686,10 +956,82 @@
         </div>
         <input id="pickSearch" class="pickSearch" placeholder="搜索应用名或包名" oninput="renderPicker()">
         <div class="pickGrid" id="pickGrid"></div>
-        <div class="hint">置灰的应用已在自启动列表中 · 点击可选</div>
+        <div class="hint" id="pickHint">置灰的应用已在自启动列表中 · 点击可选</div>
       </div>
     </div>
 
+    <div class="modalWrap" id="resetModal">
+      <div class="modalCard">
+        <div class="mTitle">重置布局</div>
+        <div class="mText">确认关闭当前布局所有小组件吗？</div>
+        <div class="mBtns">
+          <span class="sbtn" style="flex:1;text-align:center;padding:9px 0" onclick="closeResetModal()">取消</span>
+          <span class="sbtn hl" style="flex:1;text-align:center;padding:9px 0" onclick="doResetAll()">确定</span>
+        </div>
+      </div>
+    </div>
+    <!-- 色盘弹窗（点组件属性面板「文字颜色」弹出；顶部=当前选中组件样式预览（画布 mock 文本居中，实时跟随色卡点选与加粗态），HSV 色卡点选取色，「默认色」一键回 #FFFFFF，确定后画布组件即时换色演示；取消/✕/点空白关闭不改值） -->
+    <div class="modalWrap" id="clrPickModal" onclick="if(event.target===this)closeClrPick()">
+      <div class="modalCard" style="width:320px">
+        <span class="cmpPopX" onclick="closeClrPick()">✕ 关闭</span>
+        <div class="mTitle">选择颜色</div>
+        <div class="clrPrevStage"><span id="clrPrevTxt">14:35</span></div>
+        <div class="clrCard" id="clrCard" onclick="pickClr(event)"></div>
+        <div class="clrDef" onclick="useDefaultClr()">默认色</div>
+        <div class="mBtns">
+          <span class="sbtn" style="flex:1;text-align:center;padding:9px 0" onclick="closeClrPick()">取消</span>
+          <span class="sbtn hl" style="flex:1;text-align:center;padding:9px 0" onclick="applyClr()">确定</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD 组件分类弹窗（点 hudBtns 分类按钮弹出，开关即时上画布；点空白/✕ 关闭） -->
+    <div class="modalWrap" id="cmpPopModal" onclick="if(event.target===this)closeCmpPop()">
+      <div class="modalCard">
+        <span class="cmpPopX" onclick="closeCmpPop()">✕ 关闭</span>
+        <div class="mTitle" id="cmpPopTitle">基础信息</div>
+        <div id="cmpPopList" style="margin-top:8px">
+          <div class="cmpPopGrp">
+            <div class="cmpRow" data-t="time" onclick="cmpItem(this)"><span class="n">时间</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="gear" onclick="cmpItem(this)"><span class="n">挡位</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="turn_signal" onclick="cmpItem(this)"><span class="n">转向灯</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="speed" onclick="cmpItem(this)"><span class="n">车速</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="fuel_range" onclick="cmpItem(this)"><span class="n">油量续航</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="temp_in" onclick="cmpItem(this)"><span class="n">车内温度</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="temp_out" onclick="cmpItem(this)"><span class="n">车外温度</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_rpm" onclick="cmpItem(this)"><span class="n">转速</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_park_brake" onclick="cmpItem(this)"><span class="n">手刹</span><div class="tgl"></div></div>
+          </div>
+          <div class="cmpPopGrp">
+            <div class="cmpRow" data-t="navi_vector_map" onclick="cmpItem(this)"><span class="n">HUD小地图</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="junction_card" onclick="cmpItem(this)"><span class="n">路口放大图</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="traffic_light" onclick="cmpItem(this)"><span class="n">红绿灯</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="lane_info" onclick="cmpItem(this)"><span class="n">车道信息</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_next_action" onclick="cmpItem(this)"><span class="n">下一步动作</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_road_name" onclick="cmpItem(this)"><span class="n">当前路名</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_next_road_name" onclick="cmpItem(this)"><span class="n">下条路名</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_remain_distance" onclick="cmpItem(this)"><span class="n">剩余里程</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_eta" onclick="cmpItem(this)"><span class="n">到达时间</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_interval_camera" onclick="cmpItem(this)"><span class="n">区间测速</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="hud_route_traffic_bar" onclick="cmpItem(this)"><span class="n">全程路况条</span><div class="tgl"></div></div>
+          </div>
+          <div class="cmpPopGrp">
+            <div class="cmpRow" data-t="cover" onclick="cmpItem(this)"><span class="n">歌曲封面</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="song_title" onclick="cmpItem(this)"><span class="n">歌曲信息</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="song_1line" onclick="cmpItem(this)"><span class="n">歌词 1 行</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="song_2line" onclick="cmpItem(this)"><span class="n">歌词 2 行</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="media_progress" onclick="cmpItem(this)"><span class="n">播放进度</span><div class="tgl"></div></div>
+          </div>
+          <div class="cmpPopGrp">
+            <div class="cmpRow" data-t="guide_line" onclick="cmpItem(this)"><span class="n">辅助线(竖)</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="guide_line_horizontal" onclick="cmpItem(this)"><span class="n">辅助线(横)</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="white_backdrop" onclick="cmpItem(this)"><span class="n">白色衬底</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="cover_oem_1" onclick="cmpItem(this)"><span class="n">遮挡区1</span><div class="tgl"></div></div>
+            <div class="cmpRow" data-t="cover_oem_2" onclick="cmpItem(this)"><span class="n">遮挡区2</span><div class="tgl"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- =====「方控」页：方控设置页 ===== -->
     <div class="page" id="page4">
       <!-- 方控媒体键开关（独立开关一：媒体键接管） -->
@@ -722,8 +1064,9 @@
               <option>双应用切换</option>
               <option>开关后备箱</option>
             </select>
-            <span class="fkApp" data-slot="1" onclick="toast('应用选择器复用自动化页弹窗（演示）')"><span class="fkAppIcon">🎵</span><span class="fkAppInfo"><span class="t">酷狗音乐车机版</span><span class="s">com.kugou.android.auto</span></span></span>
-            <span class="fkApp empty" data-slot="2" style="display:none" onclick="toast('第二应用槽（双应用切换轮换位，演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkRelaunch show">失败后重新启动<i class="tgl on" onclick="tgRelaunch(this)"></i></span>
+            <span class="fkApp empty" data-slot="1" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkApp empty" data-slot="2" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
           </div>
           <div class="fkRow">
             <span class="fkLab">长按</span>
@@ -733,8 +1076,9 @@
               <option>双应用切换</option>
               <option selected>开关后备箱</option>
             </select>
-            <span class="fkApp empty" data-slot="1" onclick="toast('应用选择器复用自动化页弹窗（演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
-            <span class="fkApp empty" data-slot="2" style="display:none" onclick="toast('第二应用槽（双应用切换轮换位，演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkRelaunch">失败后重新启动<i class="tgl on" onclick="tgRelaunch(this)"></i></span>
+            <span class="fkApp empty" data-slot="1" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkApp empty" data-slot="2" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
           </div>
           <div class="fkRow">
             <span class="fkLab">双击</span>
@@ -744,8 +1088,9 @@
               <option>双应用切换</option>
               <option>开关后备箱</option>
             </select>
-            <span class="fkApp" data-slot="1" onclick="toast('应用选择器复用自动化页弹窗（演示）')"><span class="fkAppIcon">🎵</span><span class="fkAppInfo"><span class="t">酷狗音乐车机版</span><span class="s">com.kugou.android.auto</span></span></span>
-            <span class="fkApp empty" data-slot="2" style="display:none" onclick="toast('第二应用槽（双应用切换轮换位，演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkRelaunch show">失败后重新启动<i class="tgl on" onclick="tgRelaunch(this)"></i></span>
+            <span class="fkApp empty" data-slot="1" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkApp empty" data-slot="2" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
           </div>
           <div class="fkRow">
             <span class="fkLab">三击</span>
@@ -755,8 +1100,9 @@
               <option>双应用切换</option>
               <option>开关后备箱</option>
             </select>
-            <span class="fkApp empty" data-slot="1" onclick="toast('应用选择器复用自动化页弹窗（演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
-            <span class="fkApp empty" data-slot="2" style="display:none" onclick="toast('第二应用槽（双应用切换轮换位，演示）')"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkRelaunch">失败后重新启动<i class="tgl on" onclick="tgRelaunch(this)"></i></span>
+            <span class="fkApp empty" data-slot="1" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
+            <span class="fkApp empty" data-slot="2" style="display:none" onclick="openFkModePicker(this)"><span class="fkAppIcon">＋</span><span class="fkAppInfo"><span class="t">未选择应用</span></span></span>
           </div>
         </div>
       </div>
@@ -771,7 +1117,6 @@
             <span class="fkBadge">▶ 播放中</span>
           </div>
           <div class="fkLrcBox">
-            <div class="l">我曾将青春翻涌成她</div>
             <div class="l cur">也曾指尖弹出盛夏</div>
             <div class="l">心之所动 且就随缘去吧</div>
           </div>
@@ -789,20 +1134,18 @@
       </div>
     </div>
 
-    <!-- =====「车况」页：车况功能（后续版本接入） ===== -->
-    <div class="page" id="page5">
-      <div class="ph">
-        <div class="ico">🚗</div>
-        <div class="t">车况与车控</div>
-        <div class="s">实时车况数据 · 诊断信息 · 车辆控制</div>
-        <div class="tags">
-          <span class="tag">车况状态页</span><span class="tag">权限控制</span><span class="tag">ADB 服务</span><span class="tag">OneOS API</span><span class="tag">保活管理</span>
-        </div>
-      </div>
-    </div>
-
     <!-- =====「权限」页：基础设施状态卡 ===== -->
     <div class="page" id="page6">
+      <!-- 车机ADB常开（默认打开；写 persist.service.adb.button.visible，persist 属性跨重启保持） -->
+      <div class="panel" style="margin-top:12px">
+        <div class="swrow on" id="swCarAdb" onclick="tgCarAdb()">
+          <div class="lab">
+            <div class="t">车机ADB常开</div>
+            <div class="s">车机重启后保持 ADB 调试开启</div>
+          </div>
+          <div class="tgl"></div>
+        </div>
+      </div>
       <div style="display:flex;gap:12px;margin-top:12px">
         <span class="sbtn" style="flex:1;text-align:center;padding:12px 0;font-size:15px">📦 打开工程模式</span>
         <span class="sbtn" style="flex:1;text-align:center;padding:12px 0;font-size:15px">⌨ 打开开发者模式</span>
@@ -899,10 +1242,6 @@
     </div>
 
     </div><!-- /scroll -->
-  </div>
-
-
-</div>
 
 <!-- 未保存修改确认弹窗（切离「仪表」页且有暂存修改时弹出） -->
 <div class="modalWrap" id="saveModal">
@@ -916,33 +1255,53 @@
   </div>
 </div>
 
-<!-- HUD 组件颜色弹窗（点击预览组件弹出） -->
-<div class="modalWrap" id="colorModal">
-  <div class="modalCard">
-    <div class="mTitle">组件颜色</div>
-    <div class="mText" id="colorTarget">歌词 1 行</div>
-    <div class="clrGrid" id="clrGrid">
-      <div class="clrCell sel" style="background:#dfe7f0" onclick="colorPick(this,'#dfe7f0')">白</div>
-      <div class="clrCell" style="background:#e8b84a" onclick="colorPick(this,'#e8b84a')">金</div>
-      <div class="clrCell" style="background:#46a0c8" onclick="colorPick(this,'#46a0c8')">青</div>
-      <div class="clrCell" style="background:#46c88c" onclick="colorPick(this,'#46c88c')">绿</div>
-      <div class="clrCell" style="background:#d88a80" onclick="colorPick(this,'#d88a80')">红</div>
-      <div class="clrCell" style="background:#e89a5a" onclick="colorPick(this,'#e89a5a')">橙</div>
-      <div class="clrCell" style="background:#8fa3bd" onclick="colorPick(this,'#8fa3bd')">灰</div>
-      <div class="clrCell" style="background:#ffffff" onclick="colorPick(this,'#ffffff')">纯白</div>
-    </div>
-    <div class="clrCustom">自定义颜色 <input type="color" id="clrPicker" value="#e8b84a" oninput="colorPick(null,this.value)"></div>
+<div class="modalWrap" id="wpSheetModal">
+  <div class="modalCard" style="width:400px">
+    <div class="mTitle" id="wpSheetName">壁纸名</div>
+    <div class="wpPreview" id="wpSheetPrev"><span id="wpSheetEmoji"></span><div class="play" id="wpSheetPlay" style="display:none">▶</div></div>
+    <div class="mText" id="wpSheetMeta"></div>
     <div class="mBtns">
-      <div class="mbtn" onclick="closeColorModal()">取消</div>
-      <div class="mbtn primary" onclick="applyColor()">应用</div>
+      <div class="mbtn primary" onclick="wpApplySeat(0)">应用主驾屏</div>
+      <div class="mbtn primary" onclick="wpApplySeat(1)">应用副驾屏</div>
+      <div class="mbtn primary" onclick="wpApplySeat(2)">两侧</div>
+    </div>
+    <div class="mBtns">
+      <div class="mbtn danger" onclick="wpDelAsk()">删除此壁纸</div>
+      <div class="mbtn" onclick="wpCloseSheet()">关闭</div>
     </div>
   </div>
 </div>
 
+<!-- 恢复原车壁纸确认（按屏恢复：该屏静态+动态一起还原，另一屏不受影响；备份回拷或自建文件删除+广播刷新） -->
+<div class="modalWrap" id="wpRestoreModal">
+  <div class="modalCard">
+    <div class="mTitle" id="wpRestoreTitle">恢复主屏幕原车壁纸</div>
+    <div class="mText" id="wpRestoreText">将还原主屏幕替换前的原车壁纸文件（静态+动态一起），恢复后该屏显示原车静态壁纸。</div>
+    <div class="mBtns">
+      <div class="mbtn primary" onclick="wpRestore()">恢复</div>
+      <div class="mbtn" onclick="wpCloseRestore()">取消</div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除壁纸确认（正在使用的壁纸不会自动换回） -->
+<div class="modalWrap" id="wpDelModal">
+  <div class="modalCard">
+    <div class="mTitle">删除壁纸</div>
+    <div class="mText" id="wpDelText">从「我的壁纸」删除该项？</div>
+    <div class="mBtns">
+      <div class="mbtn" onclick="wpCloseDel()">取消</div>
+      <div class="mbtn danger" onclick="wpDel()">删除</div>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
+  </div>
+
+</div>
 
 <script>
-/* ===== 页签切换（仪表/HUD/中控/自动化/方控/车况/权限 七分区） =====
+/* ===== 页签切换（仪表/壁纸/HUD/中控/自动化/方控/权限 七分区） =====
    拦截：从「仪表」页切走且有未应用修改时弹确认框——保存=应用更改后切换，不保存=暂存保留直接切 */
 let curTab=0, dirty=false, pendingTab=-1;
 function switchTab(i){
@@ -950,7 +1309,8 @@ function switchTab(i){
   doSwitch(i);
 }
 function doSwitch(i){
-  for(let k=0;k<7;k++){
+  for(let k=0;k<8;k++){
+    if(!$('tab'+k)||!$('page'+k)) continue;
     $('tab'+k).classList.toggle('sel', k===i);
     $('page'+k).classList.toggle('on', k===i);
   }
@@ -959,7 +1319,7 @@ function doSwitch(i){
 function saveAndGo(){ applyChanges(); $('saveModal').classList.remove('show'); doSwitch(pendingTab); }
 function discardAndGo(){ $('saveModal').classList.remove('show'); doSwitch(pendingTab); toast('修改保留在暂存区，回「仪表」页可继续应用'); }
 
-/* =====「自动化」页：启动车辆自启动（假数据演示）
+/* =====「自动化」页：启动车辆自启动（假数据演示） =====
    交互全集：总开关联动灰态 / 回桌面开关 / 行拖拽排序 / 主副屏切换 / 延时步进(单击±1·长按±5·上限60s) / 删除 /
    空态切换 / 汇总文案 / 应用选择器(搜索过滤+已添加置灰+点击加行) / 测试启动演示 */
 /* m:1=音乐/音频类（行内显示“自动播放”开关），按包名关键词判定 */
@@ -1087,17 +1447,30 @@ function dropRow(e,i){
 }
 function dragEnd(){ dragIdx=-1; renderAsList(); }
 /* 应用选择器 */
+/* MODE 应用槽选择模式：fkPickSlot 非空=正在为方控 MODE 槽选应用（全应用可点·不置灰） */
+let fkPickSlot=null;
+function openFkModePicker(el){
+  fkPickSlot=el;
+  $('pickSearch').value='';
+  renderPicker();
+  $('pickHint').textContent='点击应用填入 MODE 应用槽';
+  $('pickerModal').classList.add('show');
+}
+function fillFkSlot(el,a){
+  el.classList.remove('empty');
+  el.innerHTML=`<span class="fkAppIcon">${a.ic}</span><span class="fkAppInfo"><span class="t">${a.n}</span><span class="s">${a.p}</span></span>`;
+}
 function openPicker(edit, rowIdx){
   pickerRowIdx = (edit===true) ? rowIdx : -1;   // 编辑已有行(更换应用) / 新增
   $('pickSearch').value='';
   renderPicker();
   $('pickerModal').classList.add('show');
 }
-function closePicker(){ $('pickerModal').classList.remove('show'); pickerRowIdx=-1; }
+function closePicker(){ $('pickerModal').classList.remove('show'); pickerRowIdx=-1; fkPickSlot=null; sbPickMode=false; $('pickHint').textContent='置灰的应用已在自启动列表中 · 点击可选'; }
 let pickerRowIdx=-1;
 function renderPicker(){
   const q=$('pickSearch').value.toLowerCase();
-  const used=new Set(asRows.map(r=>r.p));
+  const used = fkPickSlot ? new Set() : (sbPickMode ? new Set(sbRows) : new Set(asRows.map(r=>r.p)));
   const pool=APP_POOL.filter(a=>!q||a.n.toLowerCase().includes(q)||a.p.toLowerCase().includes(q));
   $('pickGrid').innerHTML = pool.length ? pool.map(a=> used.has(a.p)&&a.p!==asRows[pickerRowIdx]?.p
     ? `<div class="pickCell used"><div class="ic">${a.ic}</div><div class="nm">${a.n}</div><div class="pk">${a.p}</div></div>`
@@ -1106,6 +1479,21 @@ function renderPicker(){
 }
 function pickApp(p){
   const a=asByName(p);
+  if(fkPickSlot){
+    fillFkSlot(fkPickSlot, a);
+    toast('MODE 应用槽已选择 '+a.n);
+    closePicker();
+    return;
+  }
+  if(sbPickMode){
+    sbRows.push(p);
+    toast('已添加 '+a.n);
+    log('[StatusBar] add pkg='+p+' apps='+sbRows.length);
+    renderSbList();
+    renderPicker();
+    $('pickHint').textContent='已选 '+sbRows.length+' 个 · 继续点选添加，或点右上角 ✕ 关闭';
+    return;
+  }
   if(pickerRowIdx>=0){
     asRows[pickerRowIdx].p=p;
     asRows[pickerRowIdx].d=0;
@@ -1130,6 +1518,53 @@ function testLaunch(){
 }
 renderAsList();
 
+/* ===== 中控页·状态栏隐藏（总开关+按应用列表，设计稿演示：默认开+三条示例） ===== */
+let sbEnabled=true, sbPickMode=false;
+let sbRows=['com.autonavi.amapauto','com.kugou.android.auto','com.netease.cloudmusic.iot'];
+function sbByName(p){ return APP_POOL.find(a=>a.p===p); }
+function sbDescText(){
+  if(!sbEnabled) return '已关闭 · 选中的应用不隐藏状态栏';
+  return sbRows.length ? ('进入选中应用时隐藏状态栏 · 切换时短暂闪烁') : '选择应用后，进入该应用时隐藏状态栏';
+}
+function renderSbList(){
+  const list=$('sbList'), empty=$('sbEmpty');
+  list.innerHTML = sbRows.length ? '<div class="sbGrid">'+sbRows.map((p,i)=>{
+    const a=sbByName(p)||{ic:'❓',n:'未知应用'};
+    return `<div class="sbCell">
+      <span class="sbDel" title="移除" onclick="sbRemove(${i})">✕</span>
+      <div class="ic">${a.ic}</div>
+      <div class="nm">${a.n}</div>
+      <div class="pk">${p}</div>
+    </div>`;
+  }).join('')+'</div>' : '';
+  list.style.display = sbRows.length ? '' : 'none';
+  empty.style.display = sbRows.length ? 'none' : '';
+  $('sbDesc').textContent=sbDescText();
+}
+function tgSbMaster(){
+  sbEnabled=!sbEnabled;
+  $('sbMaster').classList.toggle('on',sbEnabled);
+  $('sbListWrap').classList.toggle('off',!sbEnabled);
+  renderSbList();
+  toast(sbEnabled?'状态栏隐藏已开启':'状态栏隐藏已关闭 · 状态栏恢复显示');
+  log('[StatusBar] enabled='+sbEnabled+' apps='+sbRows.length);
+}
+function sbRemove(i){
+  const a=sbByName(sbRows[i]);
+  sbRows.splice(i,1);
+  renderSbList();
+  toast('已移除 '+(a?a.n:'应用'));
+  log('[StatusBar] remove apps='+sbRows.length);
+}
+function openSbPicker(){
+  sbPickMode=true;
+  $('pickSearch').value='';
+  renderPicker();
+  $('pickHint').textContent='点击应用加入隐藏状态栏列表 · 已在列表中的置灰';
+  $('pickerModal').classList.add('show');
+}
+renderSbList();
+
 /* ===== 中控页·副驾屏显示三态单选（0=默认 1=常闭 2=常亮，描述随选择联动） ===== */
 let psdMode=0;
 const PSD_DESC=[
@@ -1151,7 +1586,8 @@ function setPsdMode(m){
   log('[PSD] mode='+m+' '+['默认','常闭','常亮'][m]);
 }
 
-/* ===== 中控页·车机显示模式三态单选（0=原车默认 1=跟随光线 2=跟随大灯，描述随选择联动） ===== */
+/* ===== 中控页·车机显示模式三态单选（0=原车默认 1=跟随光线 2=跟随大灯，描述随选择联动）
+ ===== */
 let dnMode = 0;
 const DN_DESC=[
   '跟随车机系统自身的显示模式策略 · 不干预深浅色',
@@ -1172,9 +1608,30 @@ function setDnMode(m){
   log('[DN] mode='+m+' '+['原车默认','跟随光线','跟随大灯'][m]);
 }
 
+/* ===== 中控页·亮屏自动打开原生WiFi/热点/蓝牙
+   设置项标题保留，右侧=三个子开关组，无总开关各自独立默认全关 ===== */
+let naItem = [false, false, false];
+const NA_NAMES=['WiFi','热点','蓝牙'];
+function tgNaItem(i){
+  naItem[i]=!naItem[i];
+  const r=$('naRow'+i); if(r) r.classList.toggle('on', naItem[i]);
+  const on=NA_NAMES.filter((n,idx)=>naItem[idx]);
+  toast(on.length ? ('亮屏自动开启：'+on.join(' / ')) : '已取消全部选择');
+  log('[NA] '+NA_NAMES.map((n,idx)=>n+(naItem[idx]?'=on':'=off')).join(' '));
+}
+
+/* ===== 权限页·车机ADB常开（默认打开；演示态只改 UI，实装=写 persist.service.adb.button.visible ON/OFF 带回读） ===== */
+let carAdbOn = true;
+function tgCarAdb(){
+  carAdbOn=!carAdbOn;
+  const r=$('swCarAdb'); if(r) r.classList.toggle('on', carAdbOn);
+  toast(carAdbOn?'车机ADB已设为常开':'车机ADB已取消常开');
+  log('[ADB] carAdb='+(carAdbOn?'on':'off'));
+}
+
 /* =====「方控」页：方控设置页
    交互：两个独立开关（媒体键接管 / MODE 键自定义，互不联动）
-   / MODE 开关联动击型行显隐 ===== */
+   / MODE 开关联动短长按行显隐 ===== */
 function tgFk(){
   const on=$('swFk').classList.toggle('on');
   toast(on?'方控媒体键已激活（演示）':'方控媒体键已停用（演示）');
@@ -1185,14 +1642,24 @@ function tgFkMode(){
   $('fkModeRows').style.display=on?'':'none';
   toast(on?'MODE 按键自定义已开启':'MODE 按键自定义已关闭');
 }
-/* 动作↔应用槽联动：槽1 常显（未选择应用=虚线空态），槽2 仅双应用切换时显示 */
+/* 动作↔应用槽联动：关闭/开关后备箱=不显示应用框，启动应用=槽1，双应用切换=双槽 */
 function fkActSel(sel){
   const row=sel.closest('.fkRow');
   const act=sel.value;
+  const s1=row.querySelector('[data-slot="1"]');
   const s2=row.querySelector('[data-slot="2"]');
+  const show1=(act==='启动应用'||act==='双应用切换');
   const dualMode=(act==='双应用切换');
+  if(s1) s1.style.display=show1?'':'none';
   if(s2) s2.style.display=dualMode?'':'none';
+  const rl=row.querySelector('.fkRelaunch');
+  if(rl) rl.classList.toggle('show', show1);
   toast('动作: '+act+(dualMode?'（双击按键在两个应用间轮换）':''));
+}
+/* 失败后重新启动（v128 App 同款：仅启动应用/双应用切换动作显示，默认开） */
+function tgRelaunch(el){
+  const on=el.classList.toggle('on');
+  toast('失败后重新启动：'+(on?'开':'关'));
 }
 
 /* ===== 主题循环演示（深⇄浅，默认浅色） ===== */
@@ -1214,51 +1681,6 @@ function checkUpdate(){
     toast('已是最新版本 v7.13');
     log('服务端 versionCode=28，本地 28 → 已是最新');
   }, 900);
-}
-
-/* ===== 模拟验证按钮条（车速/转速三角波驱动权限页动态参数卡实时跳动） ===== */
-let simSpeedOn=false, simSpeedV=0, simSpeedUp=true, simSpeedTimer=null;
-let simRpmOn=false, simRpmV=0, simRpmUp=true, simRpmTimer=null;
-function simulateEngineStart(){
-  toast('模拟发动机启动');
-  log('[AutoCruise-Trace] 模拟点火 2097415 → 1.5s 防抖 → 门禁 → 等注入就绪 → 拉起吉利地图进巡航');
-}
-function simulateNotWired(msg){ toast(msg); }
-function toggleSimSpeed(){
-  const btn=$('simSpeedBtn');
-  simSpeedOn=!simSpeedOn;
-  if(simSpeedOn){
-    simSpeedV=0; simSpeedUp=true; btn.textContent='模拟车速(开)'; toast('车速模拟已开始');
-    simSpeedTimer=setInterval(()=>{
-      simSpeedV+=simSpeedUp?2:-2;
-      if(simSpeedV>=280){simSpeedV=280;simSpeedUp=false;}
-      if(simSpeedV<=0){simSpeedV=0;simSpeedUp=true;}
-      const el=$('dynSpeed'); if(el) el.textContent=simSpeedV;
-    },50);
-  }else{
-    clearInterval(simSpeedTimer); simSpeedTimer=null;
-    btn.textContent='模拟车速(关)';
-    const el=$('dynSpeed'); if(el) el.textContent='0';
-    toast('车速模拟已停止，已归零');
-  }
-}
-function toggleSimRpm(){
-  const btn=$('simRpmBtn');
-  simRpmOn=!simRpmOn;
-  if(simRpmOn){
-    simRpmV=0; simRpmUp=true; btn.textContent='模拟转速(开)'; toast('转速模拟已开始');
-    simRpmTimer=setInterval(()=>{
-      simRpmV+=simRpmUp?100:-100;
-      if(simRpmV>=8000){simRpmV=8000;simRpmUp=false;}
-      if(simRpmV<=0){simRpmV=0;simRpmUp=true;}
-      const el=$('dynRpm'); if(el) el.textContent=simRpmV;
-    },50);
-  }else{
-    clearInterval(simRpmTimer); simRpmTimer=null;
-    btn.textContent='模拟转速(关)';
-    const el=$('dynRpm'); if(el) el.textContent='0';
-    toast('转速模拟已停止，已归零');
-  }
 }
 
 /* ===== 双开关：暂存模式（与 App 一致：点开关只暂存，应用更改才部署） ===== */
@@ -1480,6 +1902,24 @@ document.querySelectorAll('.qbtn').forEach((b,idx)=>{
 /* ===== Toast + 日志 ===== */
 let toastTimer=null;
 /* ===== HUD 页（布局编辑器） ===== */
+/* HUD 重置二次确认（App 端 AlertDialog 同款语义） */
+function confirmReset(){ $('resetModal').classList.add('show'); }
+function closeResetModal(){ $('resetModal').classList.remove('show'); }
+function doResetAll(){
+  closeResetModal();
+  document.querySelectorAll('#cmpPopList .cmpRow.on').forEach(r=>r.classList.remove('on'));
+  document.querySelectorAll('#hudCanvas .hcomp').forEach(x=>x.remove());
+  for(const k in PROP_STATE) delete PROP_STATE[k];   /* 属性演示态跟随组件全清重置 */
+  toast('已关闭当前布局所有小组件');
+}
+/* 组件分类弹窗（点 hudBtns 分类按钮弹出，按分类显示对应开关组） */
+const CMP_CATS=['基础信息','导航信息','媒体信息','其他'];
+function openCmpPop(i){
+  $('cmpPopTitle').textContent=CMP_CATS[i];
+  document.querySelectorAll('#cmpPopList .cmpPopGrp').forEach((g,gi)=>g.style.display=gi===i?'':'none');
+  $('cmpPopModal').classList.add('show');
+}
+function closeCmpPop(){ $('cmpPopModal').classList.remove('show'); }
 let hudOn=false;
 /* 点火自动巡航开关（演示动画与 hudSwRow 同款；App 端默认关） */
 let cruiseOn=false;
@@ -1494,49 +1934,86 @@ function toggleHud(){
   $('hudBody').style.display=hudOn?'':'none';
   toast(hudOn?'HUD 已开启（显示引擎未接入，可先编辑布局）':'HUD 已关闭');
 }
+let hudDualOn=false, hudTabMode=0;
+function toggleSnowUI(el){
+  const on=el.classList.toggle('on');
+  toast('雪地模式：'+(on?'开':'关'));
+}
+function toggleDualUI(el){
+  hudDualOn=!hudDualOn;
+  el.classList.toggle('on',hudDualOn);
+  $('hudTabGroup').style.display=hudDualOn?'flex':'none';
+  toast(hudDualOn?'已开启导航时切换布局（普通/导航独立布局，编辑实时保存）':'已关闭导航时切换布局');
+}
+function selHudTab(m){
+  hudTabMode=m;
+  document.querySelectorAll('#hudTabGroup .hudTab').forEach((x,i)=>{
+    x.classList.toggle('hudTabSel',i===m);
+  });
+  toast(m===0?'正在编辑：普通布局':'正在编辑：导航布局（导航激活时 HUD 用这份）');
+}
 function selHudComp(el){
   document.querySelectorAll('#hudCanvas .hcomp').forEach(x=>x.classList.remove('sel'));
-  el.classList.add('sel');
+  /* App 端 showHudComponentBorder：辅助线两类跳过（无虚线框无手柄） */
+  if(el.dataset.type!=='guide_line'&&el.dataset.type!=='guide_line_horizontal'){ el.classList.add('sel'); renderProps(el.dataset.type); }
+  else showPropsIdle();   /* 辅助线不占属性面板 */
 }
-/* 组件模板表：默认位置=773×225 逻辑坐标（锚点居中修正），样式/颜色/字号逐项实值：文本 24×scale（CSS=×0.57 换算）、FakeBold、数值为静态示例 */
-const LANE_PATH='M12.932,25.824C12.58,26.299 12.914,26.976 13.5,26.976H22.382V64.422H31.618V26.976H40.5C41.085,26.976 41.42,26.299 41.068,25.824L27.455,7.431C27.227,7.123 26.772,7.123 26.545,7.431L12.932,25.824Z';
-const DIR_PATH='M66.71,29L90,29C107.67,29 122,43.33 122,61L122,136L100,136L100,61C100,55.48 95.52,51 90,51L66.56,51L68.95,73.58C69.06,74.59 68.32,75.5 67.31,75.6C66.86,75.65 66.42,75.53 66.05,75.27L18.56,41.57C18.15,41.28 18.05,40.7 18.34,40.29C18.4,40.2 18.47,40.13 18.56,40.07L66.04,5.86C66.87,5.27 68.02,5.45 68.62,6.28C68.88,6.65 69,7.1 68.95,7.55L66.71,29Z';
+/* 组件模板表：默认位置=773×225 逻辑坐标（带锚点居中修正），
+   样式/颜色/字号逐项实值：文本 24×scale、FakeBold、数值为静态示例（App 端接车上实时数据）；
+   交互=App 端同款（2026-12-10 完全同步）：点组件选中白虚线框+右下角白双斜线手柄 · 拖手柄整体缩放 0.3~3 · 点画布空白取消选中 */
+/* 车道图标（ic_icon_turn_15/16/18，64 viewport 白填充；15=直行 16=左转 18=右转，预览 mock 五道 16/15/15/15/18） */
+const LANE15='M36.3077,24.5775L36.3077,57.2297L27.118,57.2297L27.118,24.5775L36.3077,24.5775ZM31.7075,6.4C31.9862,6.4 32.266,6.7134 32.266,6.7134C32.266,6.7134 45.6165,23.2373 45.714,23.3839C45.8115,23.5306 45.8878,23.7997 45.753,24.2094C45.6183,24.6192 45.0176,24.5535 44.9055,24.5673C44.7935,24.5811 18.5113,24.5673 18.5113,24.5673C18.5113,24.5673 17.9199,24.6684 17.6984,24.2343C17.477,23.8002 17.6984,23.3819 17.6984,23.3819L31.1474,6.7134C31.1474,6.7134 31.4287,6.4 31.7075,6.4Z';
+const LANE16='M30.0746,35.1519C30.0746,35.1519 30.1797,35.7745 29.7287,36.0076C29.2777,36.2407 28.8431,36.0076 28.8431,36.0076L11.5256,21.8508C11.5256,21.8508 11.2,21.5547 11.2,21.2612C11.2,20.9678 11.5256,20.6733 11.5256,20.6733C11.5256,20.6733 28.6928,6.6201 28.8452,6.5175C28.9976,6.4149 29.2771,6.3346 29.7028,6.4765C30.1285,6.6183 30.0603,7.2506 30.0746,7.3685C30.0801,7.4132 30.0814,11.4122 30.0809,16.3627L42.9692,16.4189C48.3117,16.4189 52.6426,20.7498 52.6426,26.0923L52.6356,57.4894L42.8433,57.4894L42.8433,27.7723C42.8433,26.8445 42.0911,26.0923 41.1633,26.0923L30.0785,26.1122C30.0767,31.1115 30.0746,35.1519 30.0746,35.1519Z';
+const LANE18='M33.9215,26.1029L33.9246,33.6607L33.9159,35.3612C33.9248,35.5641 33.9894,35.8619 34.2713,36.0076C34.7223,36.2407 35.1569,36.0076 35.1569,36.0076L52.4744,21.8508C52.4744,21.8508 52.8,21.5547 52.8,21.2612C52.8,21.0656 52.6553,20.8695 52.5588,20.7605L52.4744,20.6733C52.4744,20.6733 35.3072,6.6201 35.1548,6.5175C35.0024,6.4149 34.7229,6.3346 34.2972,6.4765C34.0311,6.5651 33.958,6.8453 33.9371,7.0718L33.919,15.919L33.919,16.4114L21.0308,16.4189C15.6883,16.4189 11.3574,20.7498 11.3574,26.0923L11.3644,57.4894L21.1567,57.4894L21.1567,29.9323C21.1567,27.8115 22.8759,26.0923 24.9967,26.0923L33.9215,26.1029Z';
+const HUD_DIR8='M35.4,85.63L35.4,53.02L35.37,53.02L35.37,51.96C35.36,51.5 35.37,51.54 35.37,51.07C35.37,25.66 55.66,5.06 81.07,5.06C106.49,5.06 127.09,25.66 127.09,51.07C127.09,51.54 127.08,52 127.07,52.47L127,52.47L127,136L105,136L105,52.47L104.74,52.47C104.76,52 104.78,51.54 104.78,51.07C104.78,37.98 94.16,27.37 81.07,27.37C67.98,27.37 57.43,37.92 57.43,51.01L57.43,53.02L57.41,53.02L57.41,85.6L78.88,83.32C79.89,83.21 80.79,83.94 80.9,84.95C80.94,85.4 80.83,85.84 80.57,86.21L47.07,133.51C46.78,133.92 46.21,134.02 45.8,133.73C45.71,133.67 45.64,133.6 45.58,133.51L11.58,86.22C10.99,85.39 11.18,84.24 12,83.65C12.36,83.39 12.81,83.27 13.26,83.31L35.4,85.63Z';
 const TURN_PATH='M2,12 L10,4 V9 H22 V15 H10 V20 Z';
+/* ic_handbrake_pure / ic_start_stop 矢量资产 */
+const HB_PATH='M12,5c-3.87,0-7,3.13-7,7s3.13,7,7,7s7-3.13,7-7S15.87,5,12,5z M12,17c-2.76,0-5-2.24-5-5s2.24-5,5-5s5,2.24,5,5S14.76,17,12,17z M10,8.5h3.5c1.38,0,2.5,1.12,2.5,2.5s-1.12,2.5-2.5,2.5H11.5v2H10V8.5z M11.5,10v2h2c0.55,0,1-0.45,1-1s-0.45-1-1-1H11.5z M5.52,6.52l-1.06-1.06C2.5,7.42,1.25,9.56,1.25,12c0,2.44,1.25,4.58,3.21,6.54l1.06-1.06C3.91,15.8,2.75,14.03,2.75,12C2.75,9.97,3.91,8.2,5.52,6.52z M18.48,6.52l1.06-1.06C21.5,7.42,22.75,9.56,22.75,12c0,2.44-1.25,4.58-3.21,6.54l-1.06-1.06c1.61-1.68,2.77-3.45,2.77-5.48C21.25,9.97,20.09,8.2,18.48,6.52z';
+const SS_A_PATH='M105.4,55 L137.8,145 H123.4 L114.4,118 H85.6 L76.6,145 H62.2 L94.6,55 H105.4 ZM100,74.8 L89.2,107.2 H109 L100,74.8 Z';
+const SS_ARC_PATH='m61.92,172c-28.26,-16.32 -42.99,-48.82 -36.62,-80.82 6.37,-32 32.41,-56.4 64.76,-60.65 32.35,-4.26 63.82,12.56 78.25,41.83 9.5,20.24 11.53,50.79 -1.63,68.4 -4.42,5.73 -7.05,13.38 -12.82,19.15';
+const SS_TRI_PATH='m181.88,151.37 l-42.37,24.46 12.71,-47.44z';
 const FUEL_PATH='M876.8,529.76v-184.384l48,-6.208s-44.8,-227.2 -214.4,-227.2c-6.4,0 -9.6,32 -9.6,32s113.984,53.024 124.8,171.136V531.2l0.128,2.56c1.216,12.192 6.624,36 15.36,73.824 10.368,44.832 29.632,128.32 26.72,145.28C863.104,774.016 825.024,835.2 787.2,835.2c-28.256,0 -55.936,-38.048 -67.008,-57.28 1.408,-45.376 7.104,-244.032 -0.512,-292.288 -8.576,-54.272 -54.656,-73.792 -89.28,-78.208V138.144C630.4,97.248 597.152,64 556.256,64H230.944C190.048,64 156.8,97.248 156.8,138.144V891.2h-24v67.2h524.8v-67.2H630.4V459.136c15.328,2.944 35.04,11.296 38.72,34.464 6.24,39.52 1.888,222.432 -0.288,289.568l-0.224,6.496 2.912,5.792C676.16,804.768 718.944,886.4 787.2,886.4c71.584,0 123.104,-88.736 130.592,-122.432 5.024,-22.56 -4.224,-70.016 -26.816,-167.904 -6.304,-27.392 -12.864,-55.712 -14.176,-66.304zM230.944,115.2h325.344c12.64,0 22.944,10.272 22.944,22.944V409.6H208V138.144A22.944,22.944 0 0 1 230.944,115.2z';
-const laneSvg=(fill,op)=>'<svg viewBox="0 0 54 72"><path d="'+LANE_PATH+'" fill="'+fill+'"'+(op?' opacity="'+op+'"':'')+'/></svg>';
+const laneIcon=p=>'<svg viewBox="0 0 64 64" style="width:30px;height:30px"><path d="'+p+'" fill="#fff"/></svg>';
+const laneDivI='<i class="laneDiv"></i>';
 const CMP_TPL={
-  time:{n:'时间',x:85,y:2.7,c:'rgba(255,255,255,.85)',h:'14:35'},
+  time:{n:'时间',x:85,y:2.7,h:'14:35'},
   gear:{n:'挡位',x:76.2,y:2.2,h:'D'},
-  turn_signal:{n:'转向灯',x:33.9,y:1.4,bare:1,h:'<span class="tsWrap"><svg viewBox="0 0 24 24"><path d="'+TURN_PATH+'" fill="#00FF00"/></svg><span class="tsGap"></span><svg class="rgt" viewBox="0 0 24 24"><path d="'+TURN_PATH+'" fill="#00FF00"/></svg></span>'},
-  hud_blind_spot_left:{n:'盲区(左)',x:0,y:0,bare:1,h:'<span class="bsArc lft"></span>'},
-  hud_blind_spot_right:{n:'盲区(右)',x:87,y:0,bare:1,h:'<span class="bsArc rgt"></span>'},
-  fuel_range:{n:'油量续航',x:76.1,y:37.6,h:'<span class="fuelRow"><svg viewBox="0 0 1024 1024" style="width:21px;height:21px" fill="#fff"><path d="'+FUEL_PATH+'"/></svg><span class="fuelCol"><span>520 km</span><span class="fuelBar"><i></i></span></span></span>'},
+  turn_signal:{n:'转向灯',x:30.7,y:1.3,bare:1,h:'<span class="tsWrap"><svg viewBox="0 0 24 24"><path d="'+TURN_PATH+'" fill="#00FF00"/></svg><span class="tsGap"></span><svg class="rgt" viewBox="0 0 24 24"><path d="'+TURN_PATH+'" fill="#00FF00"/></svg></span>'},
+  /* 油量续航 mock=App 画布同款三段数据（"百分比|升数|续航"，默认 mask5→41% + 358km 两值横排间距8）；进度条按百分比显示（mock 41% → 填充 41% 组件色+轨道组件色31%） */
+  fuel_range:{n:'油量续航',x:76.1,y:37.6,h:'<span class="fuelRow"><svg viewBox="0 0 1024 1024" style="width:18px;height:18px" fill="#fff"><path d="'+FUEL_PATH+'"/></svg><span class="fuelCol"><span class="fuelTxt"><span class="fv1">41%</span><span class="fv2" style="margin-left:8px">358km</span></span><span class="fuelBar"><i style="width:41%"></i></span></span></span>'},
   temp_in:{n:'车内温度',x:1.3,y:12.4,h:'22°C'},
   temp_out:{n:'车外温度',x:1.3,y:0,h:'-3°C'},
-  hud_rpm:{n:'转速',x:60.8,y:54.2,h:'1800 rpm'},
-  hud_park_brake:{n:'手刹',x:60.8,y:72,c:'#FF453A',h:'(P)'},
+  hud_rpm:{n:'转速',x:60.8,y:54.2,h:'1800<span style="margin-left:4px">rpm</span>'},
+  speed:{n:'车速',x:1.3,y:24.9,h:'<span style="display:inline-block;width:60px;text-align:center">0</span>'},
+  hud_start_stop:{n:'启停',x:1.3,y:37.4,h:'<svg viewBox="0 0 200 200" style="width:24px;height:24px"><path d="'+SS_A_PATH+'" fill="#00FF00"/><path d="'+SS_ARC_PATH+'" fill="none" stroke="#00FF00" stroke-width="15"/><path d="'+SS_TRI_PATH+'" fill="#00FF00"/></svg>'},
+  hud_park_brake:{n:'手刹',x:60.8,y:72,c:'#FF453A',h:'<svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="'+HB_PATH+'" fill="#FF453A"/></svg>'},
   official_map:{n:'原车地图',x:2.3,y:33.8,bare:1,h:'<span class="mapBox">官方地图</span>'},
   carplay_map:{n:'CarPlay地图',x:36.9,y:33.8,bare:1,h:'<span class="mapBox">CarPlay 地图</span>'},
   oem_map:{n:'OEM地图',x:2.3,y:33.8,bare:1,h:'<span class="mapBox">OEM 地图</span>'},
+  /* 矢量小地图/白色衬底：默认位 504.25,54.25（x%=65.2/y%=24.1）；矢量 240×140 占位图、衬底 120×50 白块垫底 */
+  navi_vector_map:{n:'HUD小地图',x:65.2,y:24.1,bare:1,h:'<span class="vmapBox">HUD小地图</span>'},
   junction_card:{n:'路口放大图',x:36.9,y:42.7,bare:1,h:'<span class="jdBox">路口放大图</span>'},
-  traffic_light:{n:'红绿灯',x:11.4,y:1.9,h:'<span class="tlCap"><i></i><i class="on"></i><i></i></span>15'},
-  lane_info:{n:'车道信息',x:43.6,y:1.5,h:'<span class="laneRow">'+laneSvg('#fff','.15')+'<i class="laneDiv"></i>'+laneSvg('#E5E5E5')+'<i class="laneDiv"></i>'+laneSvg('#fff','.15')+'<i class="laneDiv"></i>'+laneSvg('#fff','.15')+'</span>'},
-  hud_next_action:{n:'下一步动作',x:33.4,y:8.9,h:'<span class="naviRow"><svg viewBox="0 0 140 140" style="width:34px;height:34px"><path d="'+DIR_PATH+'" fill="#fff"/></svg>300米 右转</span>'},
-  hud_road_name:{n:'当前路名',x:33.4,y:24,h:'沪渝高速 G50'},
-  hud_next_road_name:{n:'下条路名',x:33.4,y:39.1,h:'延安高架'},
-  hud_remain_distance:{n:'剩余里程',x:33.4,y:54.2,h:'<span class="naviRow"><svg viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M6,22 L6,3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M6,4 h12.4 l-3.1,3.9 l3.1,3.9 H6 z" fill="#fff"/></svg>48.2 km</span>'},
-  hud_eta:{n:'到达时间',x:33.4,y:69.3,h:'<span class="naviRow"><svg viewBox="0 0 24 24" style="width:34px;height:34px" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="2.6"/><path d="M12,7.1 L12,12 L15.3,14.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>0:53 到达</span>'},
-  hud_interval_camera:{n:'区间测速',x:89.3,y:4.4,bare:1,h:'<span class="cardBox"><span class="lab">均速</span><span class="big">65</span><span class="limitRing">100</span></span>'},
-  hud_green_wave:{n:'绿波车速',x:89.3,y:4.4,bare:1,h:'<span class="cardBox"><span class="gwLamp"><i class="on"></i><i></i></span><span class="gwSpeed">60</span><span class="lab">绿波</span></span>'},
+  /* 红绿灯预览三灯：slot0 左转红灯30 / slot1 直行绿灯25 / slot2 右转红灯15；x 按锚点居中修正（左缘56.5px） */
+  traffic_light:{n:'红绿灯',x:7.3,y:1.9,h:'<span class="tlCap"><span class="tlU"><span class="tlBall r"></span><svg class="tlArr lft" viewBox="0 0 24 24"><path d="M12,20 L12,4 M5,11 L12,4 L19,11" stroke="#F8F8FA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tlNum">30</span></span><span class="tlU"><span class="tlBall g"></span><svg class="tlArr" viewBox="0 0 24 24"><path d="M12,20 L12,4 M5,11 L12,4 L19,11" stroke="#F8F8FA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tlNum">25</span></span><span class="tlU"><span class="tlBall r"></span><svg class="tlArr rgt" viewBox="0 0 24 24"><path d="M12,20 L12,4 M5,11 L12,4 L19,11" stroke="#F8F8FA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tlNum">15</span></span></span>'},
+  /* 车道信息预览五道 16左/15直/15直/15直/18右 全白原图直出（默认组件色-1 无 tint 无亮暗 alpha）；宽=4+30×5+1×4=158，x 按锚点修正 */
+  lane_info:{n:'车道信息',x:39.8,y:1.5,h:'<span class="laneRow">'+laneIcon(LANE16)+laneDivI+laneIcon(LANE15)+laneDivI+laneIcon(LANE15)+laneDivI+laneIcon(LANE15)+laneDivI+laneIcon(LANE18)+'</span>'},
+  hud_next_action:{n:'下一步动作',x:33.4,y:8.9,h:'<span class="naviRow"><svg viewBox="0 0 140 140" style="width:30px;height:30px"><path d="'+HUD_DIR8+'" fill="#fff"/></svg>418<span class="naviUnit">米</span></span>'},   /* 单位拆 naviUnit span：单位属性联动换词（中文 米/公里 ↔ 英文 大写 M/KM；mock 418<1000 恒米档） */
+  hud_road_name:{n:'当前路名',x:33.4,y:24,h:'景观大道'},
+  hud_next_road_name:{n:'下条路名',x:33.4,y:39.1,h:'南京东路'},
+  hud_remain_distance:{n:'剩余里程',x:33.4,y:54.2,h:'<span class="naviRow"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M6,22 L6,3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M6,4 h12.4 l-3.1,3.9 l3.1,3.9 H6 z" fill="#fff"/></svg>18<span class="naviUnit" style="margin-left:-5px">公里</span></span>'},   /* mock 18≥1000 恒公里档：单位联动换 公里↔KM */
+  hud_eta:{n:'到达时间',x:33.4,y:69.3,h:'<span class="naviRow"><svg viewBox="0 0 24 24" style="width:30px;height:30px" fill="none"><path d="M12,3.4 a8.6,8.6 0 1,0 0,17.2 a8.6,8.6 0 1,0 0,-17.2" stroke="#fff" stroke-width="2.6"/><path d="M12,7.1 L12,12 L15.3,14.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>23:25<span class="etaArr" style="display:none; margin-left:4px">到达</span></span>'},   /* 「显示到达字样」toggle 联动：etaArr span 显隐（createEtaComponent addView 序=图标→时间→到达，字样在时间后 leftMargin 4） */
+  hud_interval_camera:{n:'区间测速',x:89.3,y:4.4,bare:1,h:'<span class="icv"><span class="cap"></span><span class="ring">120</span><span class="num" style="top:50px">120</span><span class="lab9" style="top:73px">平均车速</span><span class="num" style="top:92px">7.5</span><span class="lab9" style="top:115px">剩余<span class="naviUnit">公里</span></span>   <!-- 区间测速剩余标签同 1000 米阈值切档（剩余米/剩余公里），单位联动换 公里↔KM --><span class="pbar"><i></i></span></span>'},
   hud_route_traffic_bar:{n:'全程路况条',x:0.8,y:4.4,bare:1,h:'<span class="rtb"><span class="car"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12,4 L18,14 L12,11.5 L6,14 Z" fill="#427BFF"/></svg></span></span>'},
   cover:{n:'歌曲封面',x:87.2,y:18.2,bare:1,h:'<span class="cv">♪</span>'},
-  song_title:{n:'歌曲信息',x:70,y:18.2,fs:19,h:'周杰伦 · 星晴'},
-  song_1line:{n:'歌词 1 行',x:32.6,y:87.6,fs:24,h:'陪你去看流星雨落在这地球上'},
-  song_2line:{n:'歌词 2 行',x:30.7,y:75.6,fs:27,h:'陪你去看流星雨落在这地球上<br><span class="lyr2">闭上眼睛许个愿望</span>'},
+  /* song 组件宽度：标题分支 180×scale、歌词分支 300×scale（LayoutParams 固定宽） */
+  song_title:{n:'歌曲信息',x:70,y:18.2,h:'<span style="display:inline-block;width:180px;text-align:right">星晴<br><span class="lyr2">周杰伦</span></span>'},
+  song_1line:{n:'歌词 1 行',x:32.6,y:87.6,h:'<span style="display:inline-block;width:300px;text-align:center">陪你去看流星雨落在这地球上</span>'},
+  song_2line:{n:'歌词 2 行',x:30.7,y:75.6,h:'<span style="display:inline-block;width:300px;text-align:center">陪你去看流星雨落在这地球上<br><span class="lyr2">闭上眼睛许个愿望</span></span>'},
   media_progress:{n:'播放进度',x:77.5,y:36.4,bare:1,h:'<span class="pgCol"><span class="pgTrack"><i style="width:38%"></i></span><span class="pgTime"><span>01:24</span><span>03:45</span></span></span>'},
-  guide_line:{n:'辅助线(竖)',x:0,y:0,bare:1,h:'<span class="glLine v"></span><i class="glTag" style="left:50%;top:50%;transform:translate(-50%,-50%);color:#00FFFF">X:0</i>'},
-  guide_line_horizontal:{n:'辅助线(横)',x:0,y:-2.7,bare:1,h:'<span class="glLine h"></span><i class="glTag" style="left:50%;top:50%;transform:translate(-50%,-50%);color:#FF00FF">Y:0</i>'},
-  cover_oem_1:{n:'遮挡区1',x:38.8,y:8.9,bare:1,h:'<span class="oemDash" style="width:140px;height:56px"></span>'},
+  guide_line:{n:'辅助线(竖)',x:0,y:0,bare:1,h:'<span class="glLine v"></span><i class="glTag" style="left:50%;top:50%;transform:translate(-50%,-50%)">X:0</i>'},
+  guide_line_horizontal:{n:'辅助线(横)',x:0,y:-2.7,bare:1,h:'<span class="glLine h"></span><i class="glTag" style="left:50%;top:50%;transform:translate(-50%,-50%)">Y:0</i>'},
+  white_backdrop:{n:'白色衬底',x:65.2,y:24.1,bare:1,h:'<span style="display:inline-block;width:120px;height:50px;background:#fff;border-radius:4px"></span>'},
+  cover_oem_1:{n:'遮挡区1',x:38.8,y:8.9,bare:1,h:'<span class="oemDash" style="width:120px;height:50px"></span>'},
   cover_oem_2:{n:'遮挡区2',x:38.8,y:48.9,bare:1,h:'<span class="oemDash" style="width:120px;height:50px"></span>'}
 };
 function addCmp(t){
@@ -1550,7 +2027,14 @@ function addCmp(t){
   if(t==='guide_line_horizontal'){ el.style.width='100%'; el.style.height='57px'; }
   if(tpl.fs) el.style.fontSize=tpl.fs+'px';
   if(tpl.c) el.style.color=tpl.c;
-  el.innerHTML=tpl.h+'<i class="rz"></i>';
+  const noRz=(t==='guide_line'||t==='guide_line_horizontal');   /* App 端辅助线两类不加手柄 */
+  el.innerHTML=tpl.h+(noRz?'':'<i class="rz"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="#fff"/></svg></i>');
+  /* 右上角删除 ×：pointerdown 拦截冒泡防误触拖拽，click 移除并同步弹窗开关 */
+  const dx=document.createElement('i');
+  dx.className='cxDel'; dx.textContent='✕';
+  dx.addEventListener('pointerdown',e=>e.stopPropagation());
+  dx.addEventListener('click',e=>{ e.stopPropagation(); delCmpByX(el); });
+  el.appendChild(dx);
   $('hudCanvas').appendChild(el);
   initHudComp(el);
 }
@@ -1563,37 +2047,31 @@ function cmpItem(row){
   }else{
     const el=document.querySelector('#hudCanvas [data-type="'+t+'"]');
     if(el) el.remove();
+    delete PROP_STATE[t];   /* 属性演示态跟随组件销毁重置，防重加后面板残留删前颜色 */
+    if(curSelType===t) showPropsIdle();   /* 移除的可能正被选中，面板回占位 */
     toast('已移除组件：'+tpl.n);
   }
 }
-/* HUD 组件编辑：拖拽移动 · 右下角手柄缩放 · 点击(无位移松手)弹颜色 */
-let colorComp=null, colorVal='#dfe7f0';
-function openColorModal(el){
-  colorComp=el;
-  $('colorTarget').textContent=el.dataset.name||'组件';
-  colorVal=el.style.color||'#dfe7f0';
-  document.querySelectorAll('#clrGrid .clrCell').forEach(c=>c.classList.toggle('sel',(c.dataset.c||c.getAttribute('onclick').match(/'([^']+)'\)/)[1])===colorVal));
-  $('clrPicker').value=colorVal;
-  $('colorModal').classList.add('show');
+/* 画布组件右上角 × 删除：移除组件并同步弹窗内对应开关行 */
+function delCmpByX(el){
+  const t=el.dataset.type, tpl=CMP_TPL[t];
+  el.remove();
+  const row=document.querySelector('#cmpPopList .cmpRow[data-t="'+t+'"]');
+  if(row) row.classList.remove('on');
+  delete PROP_STATE[t];   /* 属性演示态跟随组件销毁重置 */
+  toast('已移除组件：'+tpl.n);
+  showPropsIdle();   /* 删除的必是选中组件，面板回占位 */
 }
-function colorPick(cell,hex){
-  colorVal=hex;
-  if(cell){ document.querySelectorAll('#clrGrid .clrCell').forEach(c=>c.classList.remove('sel')); cell.classList.add('sel'); }
-  $('clrPicker').value=hex;
-}
-function applyColor(){
-  if(colorComp){ colorComp.style.color=colorVal; toast('颜色已应用（自动保存）'); }
-  closeColorModal();
-}
-function closeColorModal(){ $('colorModal').classList.remove('show'); colorComp=null; }
+/* HUD 组件编辑（=App 端同款）：拖拽移动 · 点组件选中(白虚线框+右下角白双斜线手柄) · 拖手柄整体缩放 0.3~3(HudResizeMath 同款) · 点画布空白取消选中 */
 function initHudComp(el){
-  let mode=null, sx=0, sy=0, ol=0, ot=0, of_=13, moved=false;
+  let mode=null, sx=0, sy=0, ol=0, ot=0, ss=1, bw=100, moved=false;
   el.addEventListener('pointerdown',e=>{
     e.preventDefault();
-    mode=e.target.classList.contains('rz')?'size':'move';
+    mode=(e.target.closest&&e.target.closest('.rz'))?'size':'move';   /* 手柄含 SVG，须 closest 判定 */
     sx=e.clientX; sy=e.clientY;
-    ol=el.offsetLeft; ot=el.offsetTop;
-    of_=parseFloat(el.style.fontSize)||parseFloat(getComputedStyle(el).fontSize)||13;
+    ol=el.offsetLeft-(parseFloat(el.style.marginLeft)||0); ot=el.offsetTop;   /* offsetLeft 含中心锚定 margin 补偿偏移，须扣回得 left 语义值，防拖动跳 margin 量 */
+    ss=parseFloat(el.dataset.s)||1;                                 /* startScale=getScaleX */
+    bw=Math.max(Math.max(el.offsetWidth,el.offsetHeight),100);      /* startBaseWidth=max(max(w,h),100) */
     moved=false;
     el.setPointerCapture(e.pointerId);
     selHudComp(el);
@@ -1608,16 +2086,671 @@ function initHudComp(el){
       el.style.left=Math.max(0,Math.min(ol+dx,cv.clientWidth-el.offsetWidth))+'px';
       el.style.top=Math.max(0,Math.min(ot+dy,cv.clientHeight-el.offsetHeight))+'px';
     }else{
-      el.style.fontSize=Math.max(9,Math.min(64,Math.round(of_+(dx+dy)/3)))+'px';
+      /* nextScale=max(0.3,min(主轴delta÷基准宽+start,3)) → 整体 scale（App 端 setScaleX/Y+clampOrigin） */
+      const d=(Math.abs(dx)>Math.abs(dy))?dx:dy;
+      const ns=Math.max(0.3,Math.min(d/bw+ss,3.0));
+      el.style.transform='scale('+ns+')';
+      el.dataset.s=ns;
+      const w=el.offsetWidth*ns, h=el.offsetHeight*ns;
+      el.style.left=Math.max(0,Math.min(ol,cv.clientWidth-w))+'px';
+      el.style.top=Math.max(0,Math.min(ot,cv.clientHeight-h))+'px';
     }
   });
-  el.addEventListener('pointerup',()=>{
-    if(mode&&!moved) openColorModal(el);
-    mode=null;
+  el.addEventListener('pointerup',()=>{ mode=null; });  /* 无位移松手=保持选中（App 端 showComponentBorder） */
+}
+/* 点画布空白=取消选中（App 端 clearHudSelection 同款），属性面板同步回占位 */
+$('hudCanvas').addEventListener('pointerdown',e=>{
+  if(e.target!==$('hudCanvas')) return;
+  document.querySelectorAll('#hudCanvas .hcomp.sel').forEach(x=>x.classList.remove('sel'));
+  showPropsIdle();
+});
+function renderHudInit(){
+  document.querySelectorAll('#cmpPopList .cmpRow.on').forEach(r=>addCmp(r.dataset.t));
+}
+
+/* ===== 组件属性面板+色盘：预览框选中组件→右侧属性框显示当前组件属性
+   文本类（时间/挡位/车速）=加粗+文字颜色 两项操作一致（App 端语义：加粗=Typeface.DEFAULT↔DEFAULT_BOLD 且恒
+   FakeBold；文字颜色默认 #FFFFFF）；转向灯=宽度 slider（0~400 步进 1 默认 200，拖动实时生效，无加粗/颜色）。
+   属性演示态按组件类型独立存档（PROP_STATE），生命周期=组件存在性（删除/全清即重置）。文本类点色块弹色盘：
+   顶部预览=当前选中组件样式（画布 mock 文本）实时跟随色卡与加粗态，「默认色」一键回默认，确定→画布组件即时换色
+   演示；取消/✕/点空白关闭不改值。其他组件选中暂显示占位文案 */
+let curSelType=null;
+const PROP_STATE={};   /* 按组件类型存属性演示态：文本类 {bold,color} / 转向灯 {width} / 油量续航 {show,color,bold} / 红绿灯 {bold,color,outline,nav,center}；删除/全清即销毁，防重加后面板残留删前值 */
+const PROP_DFT={bold:false,color:'#FFFFFF'};
+const CLR_DEFAULT='#FFFFFF';
+const PREV_TXT={time:'14:35',gear:'D',speed:'0',temp_in:'22°C',temp_out:'-3°C',hud_rpm:'1800 rpm',hud_next_action:'418米',hud_road_name:'景观大道',hud_next_road_name:'南京东路',hud_remain_distance:'18公里',hud_eta:'23:25'};   /* 文本类组件白名单+色盘顶部预览文本（=画布 mock 同款）；2026-12-12 新接车内温度/车外温度/转速+导航五文本组件（区间测速无文字颜色不进色盘） */
+/* 红绿灯属性（App 属性表 put 序=面板行序 加粗→显示外框线→导航时显示→居中显示→文字颜色）：
+   加粗=自绘倒计时数字恒 FakeBold+描边（TrafficLightView 内建），toggle 无额外视觉（摆行对齐 App Schema）；
+   显示外框线=胶囊白描边 2.5（setShowCapsuleOutline，引擎快照默认关）；导航时显示=运行时行为属性默认开（2026-12-12 用户路测对齐，画布无演示效果）；
+   居中显示=B 方案（2026-12-12 定稿）：组件框恒为三灯排布宽（setFrameFullSlots+setCenterAlign，默认关），单/双灯框内居中、三灯满框无差；文字颜色=只刷倒计时数字（setCustomTextColor），箭头恒白资产直出 */
+const TL_DFT={bold:false,color:'#FFFFFF',outline:false,nav:true,center:false};
+const TL_PREV='30 25 15';   /* 色盘顶部预览文本=画布 mock 三灯倒计时同款 */
+const LANE_DFT={color:'#FFFFFF',bgframe:false};   /* 车道信息两属性（App Schema put 序=面板行序：颜色→背景框；颜色默认 -1 白=图标原图直出无 tint；背景框=全局键 hud_lane_background_frame 默认关） */
+const NA_DFT={bold:false,unit:1,color:'#FFFFFF'};   /* 下一步动作/剩余里程三属性（Schema put 序=面板行序：加粗→单位→文字颜色）；单位=中文/英文两档下拉（原 segment 按钮组改下拉框），切档=distance() 1000 米阈值（<1000 显示 米/M ≥1000 显示 公里/KM 数值÷1000 取整），英文档显示大写 M/KM（原小写 m/km） */
+const ROAD_DFT={bold:false,width:250,center:false,color:'#FFFFFF'};   /* 当前/下条路名四属性（加粗→最大宽度→居中显示→文字颜色）；最大宽度默认 250（定稿），slider 60~400；居中=红绿灯 B 方案同构：文本达不到最大宽度时恒宽框内居中 */
+const ETA_DFT={bold:false,arrive:false,color:'#FFFFFF'};   /* 到达时间三属性（加粗→显示到达字样→文字颜色）；「显示到达」文案定稿改「显示到达字样」 */
+const CAM_DFT={unit:1};   /* 区间测速仅单位（剩余标签同 1000 米阈值切档：剩余米/剩余公里 ↔ 剩余M/剩余KM） */
+const MEDIA_DFT={pause:false};   /* 媒体 4 组件（封面/歌词1行/歌词2行/播放进度）单属性「暂停时显示」（引擎判定=(播放中||showWhenPaused)&&数据有效，默认关=暂停即隐藏） */
+const PROGRESS_DFT={bold:false,width:80,color:'#FFFFFF',pause:false};   /* 播放进度四属性（Schema put 序=面板行序：加粗→宽度→文字颜色→暂停时显示；宽度=进度条与时间行同宽 40~200 默认 80） */
+const COVER_DFT={w:120,h:50};   /* 遮挡区1/2+白色衬底宽高（自由宽高组件族，与画布拖拽手柄同改 coverOemWidth/Height，默认 120×50） */
+const SONG_DFT={bold:false,align:2,color:'#FFFFFF',pause:false};   /* 歌曲信息四属性（Schema put 序=面板行序：加粗→文字对齐→文字颜色→暂停时显示）；对齐 0 左/1 中/2 右默认右（创建链 gravity：0→左 1→中 其余→右） */
+const LYRIC_DFT={bold:false,align:1,width:300,color:'#FFFFFF',pause:false};   /* 歌词 1 行/2 行五属性（Schema put 序=面板行序：加粗→文字对齐→最大宽度→文字颜色→歌词偏移→暂停时显示）；对齐默认居中/宽度默认 300=历史固定视觉；偏移是全局时轴键两组件共享，不进 PROP_STATE */
+let lyricOffsetMs=0;   /* 歌词偏移全局值（±2000ms 步进 100，真车=HudMediaSync.setLyricOffsetMs 落 hud_lyric_offset_ms） */
+function isLyricCmp(t){ return t==='song_1line'||t==='song_2line'; }
+function isCoverCmp(t){ return t==='cover_oem_1'||t==='cover_oem_2'||t==='white_backdrop'; }   /* 自由宽高组件族（遮挡区1/2+白色衬底，宽高属性共用） */
+const TURN_SIGNAL_GAP={min:0,max:400,dft:200};   /* 转向灯宽度：slider 0~400 步进 1 默认 200 */
+/* 油量续航属性（2026-12-12 定稿砍除低油提醒/提醒颜色）：显示内容 multi 百分比1/升数2/续航4 默认5(百分比+续航) 最多2项；文字颜色默认白；加粗默认关 */
+const FUEL_DFT={show:5,color:'#FFFFFF',bold:false};
+const FUEL_MOCK={1:'41%',2:'20.5L',4:'358km'};   /* 画布演示数据=App 画布 mock "41%|20.5L|358km" 同款；进度条按百分比段 41% 填充 */
+function isTextCmp(t){ return !!PREV_TXT[t]; }
+function isMediaCmp(t){ return t==='cover'||t==='song_title'||t==='song_1line'||t==='song_2line'||t==='media_progress'; }   /* 媒体 5 组件（暂停时显示属性共用） */
+function pOf(t){
+  if(!PROP_STATE[t]) PROP_STATE[t]= t==='turn_signal' ? {width:TURN_SIGNAL_GAP.dft} : t==='fuel_range' ? Object.assign({},FUEL_DFT) : t==='traffic_light' ? Object.assign({},TL_DFT) : t==='lane_info' ? Object.assign({},LANE_DFT) : (t==='hud_next_action'||t==='hud_remain_distance') ? Object.assign({},NA_DFT) : (t==='hud_road_name'||t==='hud_next_road_name') ? Object.assign({},ROAD_DFT) : t==='hud_eta' ? Object.assign({},ETA_DFT) : t==='hud_interval_camera' ? Object.assign({},CAM_DFT) : t==='song_title' ? Object.assign({},SONG_DFT) : isLyricCmp(t) ? Object.assign({},LYRIC_DFT) : t==='media_progress' ? Object.assign({},PROGRESS_DFT) : isCoverCmp(t) ? Object.assign({},COVER_DFT) : isMediaCmp(t) ? Object.assign({},MEDIA_DFT) : {bold:PROP_DFT.bold,color:PROP_DFT.color};
+  return PROP_STATE[t];
+}
+let clrTmp='#FFFFFF';   /* 色盘暂存色：点色卡只改暂存，确定才落 */
+function renderProps(t){
+  curSelType=t;
+  const body=$('propBody'), idle=$('propIdle'), list=body.querySelector('.propList');
+  if(t==='fuel_range'){   /* 油量续航：三属性（显示内容/加粗/文字颜色，加粗在文字颜色上面），行序挂 fuelOrder */
+    idle.style.display='none'; body.style.display='';
+    list.classList.add('fuelOrder');
+    $('propName').textContent=CMP_TPL[t].n;
+    ['rowFuelShow','rowClr','rowBold'].forEach(id=>$(id).style.display='');
+    $('rowWidth').style.display='none';
+    const p=pOf(t);
+    refreshFuelDrop(p.show);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    return;
+  }
+  list.classList.remove('fuelOrder');
+  const isTl=t==='traffic_light', isLane=t==='lane_info';
+  const isNavUnit=(t==='hud_next_action'||t==='hud_remain_distance'||t==='hud_interval_camera');
+  const isRoad=(t==='hud_road_name'||t==='hud_next_road_name');
+  const isEta=t==='hud_eta';
+  const isMedia=isMediaCmp(t);
+  const isSong=t==='song_title';
+  const isLyric=isLyricCmp(t);
+  const isProgress=t==='media_progress';
+  const isCover=isCoverCmp(t);
+  const isNav=isNavUnit||isRoad||isEta;
+  const isNavTxt=isNav&&t!=='hud_interval_camera';   /* 导航文本组件（区间测速无加粗/颜色） */
+  if(!isTextCmp(t)&&t!=='turn_signal'&&!isTl&&!isLane&&!isNav&&!isMediaCmp(t)&&!isCoverCmp(t)){ body.style.display='none'; idle.style.display=''; idle.textContent='此组件暂无属性'; return; }
+  idle.style.display='none'; body.style.display='';
+  $('propName').textContent=CMP_TPL[t].n;
+  const isTxt=isTextCmp(t);
+  $('rowFuelShow').style.display='none';
+  $('rowBold').style.display=(isTxt||isTl||isNavTxt||isSong||isLyric||isProgress)?'':'none';
+  $('rowClr').style.display=(isTxt||isTl||isLane||isNavTxt||isSong||isLyric||isProgress)?'':'none';
+  $('rowClrLab').textContent=isLane?'颜色':'文字颜色';   /* 车道信息 label=「颜色」（App Schema 标签），其余=「文字颜色」 */
+  $('rowWidth').style.display=(isTxt||isTl||isLane||isNav||isMedia||isCover||isProgress||isLyric)?'none':'';   /* 通用宽度行=转向灯专属，遮挡族/播放进度/歌词有自己的宽度行（遮挡族此前漏 hide 出现两个宽度行） */
+  $('rowUnit').style.display=isNavUnit?'':'none';
+  $('rowRoadWidth').style.display=isRoad?'':'none';
+  $('rowRoadCenter').style.display=isRoad?'':'none';
+  $('rowArrive').style.display=isEta?'':'none';
+  $('rowAlign').style.display=(isSong||isLyric)?'':'none';
+  $('rowLyricWidth').style.display=isLyric?'':'none';
+  $('rowLyricOffset').style.display=isLyric?'':'none';
+  $('rowProgressWidth').style.display=isProgress?'':'none';
+  $('rowCoverW').style.display=isCover?'':'none';
+  $('rowCoverH').style.display=isCover?'':'none';
+  $('rowPause').style.display=isMedia?'':'none';
+  ['rowTlOutline','rowTlNav','rowTlCenter'].forEach(id=>$(id).style.display=isTl?'':'none');
+  $('rowBgFrame').style.display=isLane?'':'none';
+  const p=pOf(t);
+  if(isTl){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propTlOutlineTgl').classList.toggle('on',p.outline);
+    $('propTlNavTgl').classList.toggle('on',p.nav);
+    $('propTlCenterTgl').classList.toggle('on',p.center);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+  }else if(isLane){
+    $('propBgFrameTgl').classList.toggle('on',p.bgframe);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+  }else if(isRoad){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propRoadWidth').value=p.width;
+    $('propRoadWidthVal').textContent=p.width;
+    $('propRoadCenterTgl').classList.toggle('on',p.center);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+  }else if(isEta){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propArriveTgl').classList.toggle('on',p.arrive);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+  }else if(isNavUnit){
+    if(t!=='hud_interval_camera'){ $('propBoldTgl').classList.toggle('on',p.bold); $('propSw').style.background=p.color; $('propHex').textContent=p.color; }
+    refreshUnitDrop(p.unit);
+  }else if(isTxt){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+  }else if(isSong){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    refreshAlignDrop(p.align);
+    $('propPauseTgl').classList.toggle('on',p.pause);
+  }else if(isLyric){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    refreshAlignDrop(p.align);
+    $('propLyricWidth').value=p.width;
+    $('propLyricWidthVal').textContent=p.width;
+    $('propLyricOffset').value=lyricOffsetMs;
+    $('propLyricOffsetVal').textContent=lyrOffLabel(lyricOffsetMs);
+    $('propPauseTgl').classList.toggle('on',p.pause);
+  }else if(isProgress){
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    $('propProgressWidth').value=p.width;
+    $('propProgressWidthVal').textContent=p.width;
+    $('propPauseTgl').classList.toggle('on',p.pause);
+  }else if(isCover){
+    $('propCoverW').value=p.w;
+    $('propCoverWVal').textContent=p.w;
+    $('propCoverH').value=p.h;
+    $('propCoverHVal').textContent=p.h;
+  }else if(isMedia){
+    $('propPauseTgl').classList.toggle('on',p.pause);
+  }else{
+    $('propWidth').value=p.width;
+    $('propWidthVal').textContent=p.width;
+  }
+}
+/* ===== 油量续航属性演示 ===== */
+function fuelClampShow(m){   /* 显示内容钳制：&7 后为 0 回默认 5；超 2 项砍回 &5（百分比+续航） */
+  m&=7; if(!m) return 5;
+  return fuelBitCnt(m)>2 ? (m&5) : m;
+}
+function fuelBitCnt(m){ return ((m&1)?1:0)+((m&2)?1:0)+((m&4)?1:0); }
+function fuelTexts(mask){   /* 文本组段：按位取段最多 2 段，优先级 百分比>升数>续航；全空显示续航（空数据兜底 "--"，演示恒有值） */
+  const m=fuelClampShow(mask), out=[];
+  if(m&1) out.push(FUEL_MOCK[1]);
+  if(m&2) out.push(FUEL_MOCK[2]);
+  if((m&4)&&out.length<2) out.push(FUEL_MOCK[4]);
+  return out.length?out:[FUEL_MOCK[4]];
+}
+const FUEL_SHOW_NAME={1:'百分比',2:'升数',4:'续航'};
+function refreshFuelDrop(m){   /* 下拉回填：菜单项勾选态+按钮文本=选中项拼接 */
+  document.querySelectorAll('#fuelDrop .propDropOpt').forEach(o=>o.classList.toggle('on',(m&+o.dataset.v)!==0));
+  const arr=[];
+  if(m&1) arr.push(FUEL_SHOW_NAME[1]);
+  if(m&2) arr.push(FUEL_SHOW_NAME[2]);
+  if(m&4) arr.push(FUEL_SHOW_NAME[4]);
+  $('fuelDropVal').textContent=arr.join('+')||'--';
+}
+function toggleFuelDrop(e){
+  e.stopPropagation();
+  $('fuelDrop').classList.toggle('show');
+}
+function applyFuelDemo(t){   /* 画布联动：文本=按 mask 取段；组件色=文字颜色（递归刷：图标+文本+进度条全跟） */
+  const p=pOf(t);
+  const el=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+  if(!el) return;
+  const arr=fuelTexts(p.show);
+  const v1=el.querySelector('.fv1'), v2=el.querySelector('.fv2');
+  if(v1) v1.textContent=arr[0]||'';
+  if(v2) v2.textContent=arr[1]||'';
+  el.style.color=p.color;
+  const path=el.querySelector('path'); if(path) path.setAttribute('fill',p.color);
+  const bar=el.querySelector('.fuelBar'); if(bar) bar.style.background=hexAlpha(p.color,.31);   /* 轨道同刷组件色（track alpha80≈31%） */
+  const fill=el.querySelector('.fuelBar i'); if(fill) fill.style.background=p.color;   /* 进度填充=组件色全值（进度=mock 百分比 41%，宽内联在模板） */
+  el.style.fontWeight=p.bold?'900':'bold';
+  el.style.textShadow=p.bold?BOLD_SHADOW:'none';
+}
+function hexAlpha(hex,a){   /* #RRGGBB → rgba(r,g,b,a) */
+  const n=parseInt(hex.slice(1),16);
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+function tgFuelShow(v,e){
+  if(e) e.stopPropagation();   /* 菜单内选择不收起（多选惯例，点外部才关） */
+  const t=curSelType; if(t!=='fuel_range') return;
+  const p=pOf(t), on=(p.show&v)!==0;
+  if(!on){
+    if(fuelBitCnt(p.show)>=2){ toast('最多选择 2 项'); return; }   /* 上限 2 项 */
+    p.show|=v;
+  }else{
+    if(fuelBitCnt(p.show)<=1) return;   /* 至少保留一项 */
+    p.show&=~v;
+  }
+  p.show=fuelClampShow(p.show);
+  refreshFuelDrop(p.show);
+  applyFuelDemo(t);
+  log('[HUD] fuel_show mask='+p.show);
+}
+function onPropWidth(v){
+  const t=curSelType; if(t!=='turn_signal') return;
+  v=+v;
+  pOf(t).width=v;
+  $('propWidthVal').textContent=v;
+  const el=document.querySelector('#hudCanvas [data-type="turn_signal"]');
+  if(el){
+    const g=el.querySelector('.tsGap');
+    if(g) g.style.width=v+'px';
+    el.style.marginLeft=-((v-TURN_SIGNAL_GAP.dft)/2)+'px';   /* 中心锚定：调宽时中轴虚线不动，两边对称收拢/张开（半宽语义，总宽=48+gap 中心恒在默认 200 处） */
+  }
+  log('[HUD] turn_signal gap='+v);
+}
+/* ===== 红绿灯属性演示（App Schema 五属性同构） ===== */
+function applyTlDemo(t){   /* 画布联动：外框=胶囊白描边挂 tlFramed 类；居中=灯组在固定框（三灯宽178.8，B 方案）内水平居中（tlCap justifyContent 切换，单/双灯才可见，三灯=满框无差）；文字颜色/加粗=倒计时数字（箭头恒白资产直出；加粗无额外视觉——自绘数字恒 FakeBold+描边，摆行对齐 App Schema）；位置不在此刷（防覆盖拖拽位：曾致点加粗组件跳回模板默认位）；导航时显示=运行时行为属性画布无演示 */
+  const p=pOf(t);
+  const el=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+  if(!el) return;
+  const cap=el.querySelector('.tlCap');
+  if(cap){
+    cap.classList.toggle('tlFramed',p.outline);
+    cap.style.justifyContent=p.center?'center':'';
+  }
+  el.querySelectorAll('.tlNum').forEach(n=>{
+    n.style.color=p.color;
+    n.style.fontWeight=p.bold?'900':'bold';
+    n.style.textShadow=p.bold?BOLD_SHADOW:'none';
   });
 }
-function renderHudInit(){
-  document.querySelectorAll('#cmpSide .cmpRow.on').forEach(r=>addCmp(r.dataset.t));
+/* ===== 车道信息属性演示（App Schema 两属性同构：颜色→背景框） ===== */
+function applyLaneDemo(t){   /* 画布联动：颜色=车道图标 path fill 直替（白 tint 矩阵对纯白图标=等效换色）+分隔线 30% alpha（0x4D000000）；背景框=蓝底圆角框挂 laneFramed 类；巡航 tint/雪地资产/推荐道亮暗编在资产=运行时行为画布不演示 */
+  const p=pOf(t);
+  const el=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+  if(!el) return;
+  el.querySelectorAll('svg path').forEach(pt=>pt.setAttribute('fill',p.color));
+  el.querySelectorAll('.laneDiv').forEach(d=>d.style.background=hexAlpha(p.color,.3));
+  const row=el.querySelector('.laneRow');
+  if(row) row.classList.toggle('laneFramed',p.bgframe);
+}
+function tgLaneBg(){   /* 背景框 toggle：全局键 hud_lane_background_frame 存取（App 端三开关同构链），默认关 */
+  const t=curSelType; if(t!=='lane_info') return;
+  const p=pOf(t);
+  p.bgframe=!p.bgframe;
+  $('propBgFrameTgl').classList.toggle('on',p.bgframe);
+  applyLaneDemo(t);
+  toast('背景框：'+(p.bgframe?'开':'关'));
+  log('[HUD] lane_info bgframe='+(p.bgframe?'on':'off'));
+}
+/* ===== 导航组件属性演示（下一步动作/当前路名/下条路名/剩余里程/到达时间/区间测速） ===== */
+function applyNaviDemo(t){   /* 画布联动：颜色=白色元素直替（fill/stroke 属性选择器精准命中，不碰 fill=none 线条图形）；单位=中文 米/公里 ↔ 英文 大写 M/KM（切档=distance() 1000 米阈值，mock 值恒定档位恒定）；路名最大宽度=框恒最大宽 minWidth+居中 textAlign（红绿灯 B 方案同构）；到达字样=时间前「到达 」显隐 */
+  const p=pOf(t);
+  const el=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+  if(!el) return;
+  if(p.color){
+    /* 图标刷色不能按 fill="#fff" 精确匹配（首次刷色后属性值=自选色，恢复默认/再改色时选择器失配→图标残留）：改为「有 fill/stroke 属性且非 none 即刷」，对初始白图标与已刷色图标恒命中 */
+    el.querySelectorAll('svg path').forEach(pt=>{
+      const f=pt.getAttribute('fill');
+      if(f&&f!=='none') pt.setAttribute('fill',p.color);
+      const s=pt.getAttribute('stroke');
+      if(s&&s!=='none') pt.setAttribute('stroke',p.color);
+    });
+    el.style.color=p.color;
+    $('propSw').style.background=p.color;
+  }
+  if(p.bold!==undefined){
+    el.style.fontWeight=p.bold?'900':'bold';
+    el.style.textShadow=p.bold?BOLD_SHADOW:'none';
+  }
+  const u=el.querySelector('.naviUnit');
+  if(u){ u.textContent = t==='hud_next_action' ? (p.unit===1?'米':'M') : (p.unit===1?'公里':'KM'); }
+  if(t==='hud_road_name'||t==='hud_next_road_name'){
+    /* 框恒=最大宽度（红绿灯 B 方案同构，拖 slider 恒跟随有反馈）+居中开=文本框内居中；恢复默认在 resetProps 里清 minWidth 回自适应（属性未设置态） */
+    el.style.minWidth=p.width+'px';
+    el.style.textAlign=p.center?'center':'';
+  }
+  const ea=el.querySelector('.etaArr');
+  if(ea) ea.style.display=p.arrive?'':'none';
+}
+function toggleUnitDrop(e){ e.stopPropagation(); $('unitDrop').classList.toggle('show'); }
+function refreshUnitDrop(v){   /* 单位下拉回填：勾选态+按钮文本（单选） */
+  document.querySelectorAll('#unitDrop .propDropOpt').forEach(o=>o.classList.toggle('on',+o.dataset.v===v));
+  $('unitDropVal').textContent=v===1?'中文':'英文';
+}
+function tgNaviUnit(v,e){   /* 单位单选：中文/英文（原 segment 按钮组改下拉框；App Schema 值语义不变 1=中文 0=英文） */
+  if(e) e.stopPropagation();
+  const t=curSelType; if(t!=='hud_next_action'&&t!=='hud_remain_distance'&&t!=='hud_interval_camera') return;
+  pOf(t).unit=v;
+  refreshUnitDrop(v);
+  applyNaviDemo(t);
+  toast('单位：'+(v===1?'中文':'英文'));
+  log('[HUD] '+t+' unit='+(v===1?'cn':'en'));
+}
+function tgRoadCenter(){   /* 路名居中 toggle：文本达不到最大宽度时恒宽框内居中（红绿灯 B 方案同构） */
+  const t=curSelType; if(t!=='hud_road_name'&&t!=='hud_next_road_name') return;
+  const p=pOf(t);
+  p.center=!p.center;
+  $('propRoadCenterTgl').classList.toggle('on',p.center);
+  applyNaviDemo(t);
+  toast('居中显示：'+(p.center?'开':'关'));
+  log('[HUD] '+t+' center='+(p.center?'on':'off'));
+}
+function tgEtaArrive(){   /* 显示到达字样 toggle：时间前「到达 」显隐（label 定稿：原「显示到达」改「显示到达字样」） */
+  const t=curSelType; if(t!=='hud_eta') return;
+  const p=pOf(t);
+  p.arrive=!p.arrive;
+  $('propArriveTgl').classList.toggle('on',p.arrive);
+  applyNaviDemo(t);
+  toast('显示到达字样：'+(p.arrive?'开':'关'));
+  log('[HUD] hud_eta arrive='+(p.arrive?'on':'off'));
+}
+function tgMediaPause(){   /* 暂停时显示 toggle（媒体 5 组件共用）：真车运行时属性=(播放中||开关)&&数据有效；画布编辑态恒显无暂停演示，只翻开关 */
+  const t=curSelType; if(!isMediaCmp(t)) return;
+  const p=pOf(t);
+  p.pause=!p.pause;
+  $('propPauseTgl').classList.toggle('on',p.pause);
+  toast('暂停时显示：'+(p.pause?'开':'关'));
+  log('[HUD] '+t+' showWhenPaused='+(p.pause?'on':'off'));
+}
+function toggleAlignDrop(e){ e.stopPropagation(); $('alignDrop').classList.toggle('show'); }
+function refreshAlignDrop(v){   /* 对齐下拉回填：勾选态+按钮文本（单选） */
+  document.querySelectorAll('#alignDrop .propDropOpt').forEach(o=>o.classList.toggle('on',+o.dataset.v===v));
+  $('alignDropVal').textContent=v===0?'居左':v===1?'居中':'居右';
+}
+function tgSongAlign(v,e){   /* 对齐单选（歌曲信息/歌词 1 行/2 行）：刷画布组件 span text-align（歌词外层+内层 lyr2 同刷，恒宽框内对齐） */
+  if(e) e.stopPropagation();
+  const t=curSelType; if(t!=='song_title'&&!isLyricCmp(t)) return;
+  pOf(t).align=v;
+  refreshAlignDrop(v);
+  const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+  if(c) c.querySelectorAll('span').forEach(s=>s.style.textAlign=v===0?'left':v===1?'center':'right');
+  toast('文字对齐：'+(v===0?'居左':v===1?'居中':'居右'));
+  log('[HUD] '+t+' align='+v);
+}
+function lyrOffLabel(v){ return (v>0?'+':'')+v+'ms'; }
+function tgLyricOffset(v){   /* 歌词偏移 slider ±2000ms 步 100（全局键 hud_lyric_offset_ms 两歌词组件共享）：静态 mock 无时轴联动只更新值，真车=HudMediaSync.setLyricOffsetMs（钳制+落 pref+立即重同步） */
+  const t=curSelType; if(!isLyricCmp(t)) return;
+  lyricOffsetMs=+v;
+  $('propLyricOffsetVal').textContent=lyrOffLabel(lyricOffsetMs);
+  log('[HUD] lyric offset='+lyricOffsetMs+'ms');
+}
+function tgLyricWidth(v){   /* 歌词最大宽度 slider 100~500 默认 300（App schema LYRIC_WIDTH_*：恒宽框组件 LayoutParams.width=宽×scale，长歌词框内跑马灯） */
+  const t=curSelType; if(!isLyricCmp(t)) return;
+  v=+v;
+  pOf(t).width=v;
+  $('propLyricWidthVal').textContent=v;
+  const inner=document.querySelector('#hudCanvas [data-type="'+t+'"] span');
+  if(inner) inner.style.width=v+'px';
+  log('[HUD] '+t+' width='+v+'px');
+}
+function tgProgressWidth(v){   /* 播放进度宽度 slider 40~200 默认 80（App=创建链进度条与时间行同宽）：pgTrack 宽 CSS 写死 80px 必须直刷（pgCol 内联 flex 由内容撑宽、pgTime stretch 跟随） */
+  const t=curSelType; if(t!=='media_progress') return;
+  v=+v;
+  pOf(t).width=v;
+  $('propProgressWidthVal').textContent=v;
+  const track=document.querySelector('#hudCanvas [data-type="'+t+'"] .pgTrack');
+  if(track) track.style.width=v+'px';
+  log('[HUD] media_progress width='+v+'px');
+}
+function tgCoverW(v){   /* 遮挡区/白色衬底宽度 slider 10~773 默认 120（App=coverOemWidth 与画布拖拽手柄同改） */
+  const t=curSelType; if(!isCoverCmp(t)) return;
+  v=+v;
+  pOf(t).w=v;
+  $('propCoverWVal').textContent=v;
+  const inner=document.querySelector('#hudCanvas [data-type="'+t+'"] span');
+  if(inner) inner.style.width=v+'px';
+  log('[HUD] '+t+' w='+v+'px');
+}
+function tgCoverH(v){   /* 遮挡区/白色衬底高度 slider 5~225 默认 50（App=coverOemHeight） */
+  const t=curSelType; if(!isCoverCmp(t)) return;
+  v=+v;
+  pOf(t).h=v;
+  $('propCoverHVal').textContent=v;
+  const inner=document.querySelector('#hudCanvas [data-type="'+t+'"] span');
+  if(inner) inner.style.height=v+'px';
+  log('[HUD] '+t+' h='+v+'px');
+}
+function onPropRoadWidth(v){   /* 路名最大宽度 slider 60~400 默认 250：框恒最大宽（居中开时可见） */
+  const t=curSelType; if(t!=='hud_road_name'&&t!=='hud_next_road_name') return;
+  v=+v;
+  pOf(t).width=v;
+  $('propRoadWidthVal').textContent=v;
+  applyNaviDemo(t);
+  log('[HUD] '+t+' width='+v);
+}
+function tgTlProp(k){
+  const t=curSelType; if(t!=='traffic_light') return;
+  const p=pOf(t);
+  p[k]=!p[k];
+  $('propTl'+(k==='outline'?'Outline':k==='nav'?'Nav':'Center')+'Tgl').classList.toggle('on',p[k]);
+  applyTlDemo(t);
+  const names={outline:'显示外框线',nav:'导航时显示',center:'居中显示'};
+  toast(names[k]+'：'+(p[k]?'开':'关'));
+  log('[HUD] traffic_light '+k+'='+(p[k]?'on':'off'));
+}
+function showPropsIdle(){
+  curSelType=null;
+  $('propBody').style.display='none';
+  const idle=$('propIdle'); idle.style.display=''; idle.textContent='选中画布组件后在此显示属性';
+}
+const BOLD_SHADOW='0.6px 0 0 currentColor,-0.6px 0 0 currentColor,0 0.6px 0 currentColor,0 -0.6px 0 currentColor';   /* 四向描边模拟真粗（系统字体常无 900 权重，纯 fontWeight 看不出变化） */
+function tgPropBold(){
+  const t=curSelType; if(!t||(!isTextCmp(t)&&t!=='fuel_range'&&t!=='traffic_light'&&t!=='song_title'&&!isLyricCmp(t)&&t!=='media_progress'&&t!=='hud_next_action'&&t!=='hud_remain_distance'&&t!=='hud_road_name'&&t!=='hud_next_road_name'&&t!=='hud_eta')) return;
+  const p=pOf(t);
+  p.bold=!p.bold;
+  $('propBoldTgl').classList.toggle('on',p.bold);
+  if(t==='fuel_range'){ applyFuelDemo(t); }
+  else if(t==='traffic_light'){ applyTlDemo(t); }
+  else if(t==='lane_info'){ applyLaneDemo(t); }
+  else if(t==='hud_next_action'||t==='hud_remain_distance'||t==='hud_road_name'||t==='hud_next_road_name'||t==='hud_eta'){ applyNaviDemo(t); }
+  else{
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){ c.style.fontWeight=p.bold?'900':'bold'; c.style.textShadow=p.bold?BOLD_SHADOW:'none'; }   /* 演示：默认 bold(=App 端常规字重+FakeBold)，开=真粗字重+描边(DEFAULT_BOLD 视觉) */
+  }
+  toast(CMP_TPL[t].n+'加粗：'+(p.bold?'开':'关'));
+  log('[HUD] '+t+' bold='+(p.bold?'on':'off'));
+}
+function resetProps(){
+  const t=curSelType; if(!t) return;
+  if(t==='fuel_range'){
+    PROP_STATE[t]=Object.assign({},FUEL_DFT);
+    const p=pOf(t);
+    refreshFuelDrop(p.show);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    applyFuelDemo(t);
+  }else if(t==='turn_signal'){
+    PROP_STATE[t]={width:TURN_SIGNAL_GAP.dft};
+    $('propWidth').value=TURN_SIGNAL_GAP.dft;
+    $('propWidthVal').textContent=TURN_SIGNAL_GAP.dft;
+    const el=document.querySelector('#hudCanvas [data-type="turn_signal"]');
+    if(el){
+      el.style.marginLeft='';   /* 中心锚定补偿一并复位 */
+      const g=el.querySelector('.tsGap');
+      if(g) g.style.width='';   /* 复位回 CSS 默认 200px */
+    }
+  }else if(t==='traffic_light'){
+    PROP_STATE[t]=Object.assign({},TL_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propTlOutlineTgl').classList.toggle('on',p.outline);
+    $('propTlNavTgl').classList.toggle('on',p.nav);
+    $('propTlCenterTgl').classList.toggle('on',p.center);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    applyTlDemo(t);
+  }else if(t==='lane_info'){
+    PROP_STATE[t]=Object.assign({},LANE_DFT);
+    const p=pOf(t);
+    $('propBgFrameTgl').classList.toggle('on',p.bgframe);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    applyLaneDemo(t);
+  }else if(t==='hud_next_action'||t==='hud_remain_distance'){
+    PROP_STATE[t]=Object.assign({},NA_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    refreshUnitDrop(p.unit);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    applyNaviDemo(t);
+  }else if(t==='hud_road_name'||t==='hud_next_road_name'){
+    PROP_STATE[t]=Object.assign({},ROAD_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propRoadWidth').value=p.width;
+    $('propRoadWidthVal').textContent=p.width;
+    $('propRoadCenterTgl').classList.toggle('on',p.center);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    applyNaviDemo(t);
+    const rEl=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(rEl) rEl.style.minWidth='';   /* 恢复默认=清恒宽框回自适应（属性未设置态=初始形态） */
+  }else if(t==='hud_eta'){
+    PROP_STATE[t]=Object.assign({},ETA_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propArriveTgl').classList.toggle('on',p.arrive);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    applyNaviDemo(t);
+  }else if(t==='song_title'){
+    PROP_STATE[t]=Object.assign({},SONG_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    refreshAlignDrop(p.align);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    $('propPauseTgl').classList.toggle('on',p.pause);
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){
+      const inner=c.querySelector('span');
+      if(inner) inner.style.textAlign='right';   /* style 是同一属性无「回落」：清空连模板内联 right 一起丢=默认左，必须显式设回右（Schema 默认 2） */
+      c.style.fontWeight=''; c.style.textShadow=''; c.style.color='';
+    }
+  }else if(isLyricCmp(t)){
+    PROP_STATE[t]=Object.assign({},LYRIC_DFT);
+    lyricOffsetMs=0;
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    refreshAlignDrop(p.align);
+    $('propLyricWidth').value=p.width;
+    $('propLyricWidthVal').textContent=p.width;
+    $('propLyricOffset').value=0;
+    $('propLyricOffsetVal').textContent='0ms';
+    $('propPauseTgl').classList.toggle('on',p.pause);
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){
+      c.querySelectorAll('span').forEach(s=>{ s.style.textAlign='center'; });
+      const inner=c.querySelector('span');
+      if(inner) inner.style.width='300px';
+      c.style.fontWeight=''; c.style.textShadow=''; c.style.color='';
+    }
+  }else if(t==='media_progress'){
+    PROP_STATE[t]=Object.assign({},PROGRESS_DFT);
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    $('propProgressWidth').value=p.width;
+    $('propProgressWidthVal').textContent=p.width;
+    $('propPauseTgl').classList.toggle('on',p.pause);
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){
+      const track=c.querySelector('.pgTrack');
+      if(track) track.style.width='80px';
+      const fill=c.querySelector('.pgTrack i');
+      if(fill) fill.style.background='';   /* 文字颜色刷过填充色，恢复默认一并还原 */
+      c.style.fontWeight=''; c.style.textShadow=''; c.style.color='';
+    }
+  }else if(isCoverCmp(t)){
+    PROP_STATE[t]=Object.assign({},COVER_DFT);
+    const p=pOf(t);
+    $('propCoverW').value=p.w;
+    $('propCoverWVal').textContent=p.w;
+    $('propCoverH').value=p.h;
+    $('propCoverHVal').textContent=p.h;
+    const inner=document.querySelector('#hudCanvas [data-type="'+t+'"] span');
+    if(inner){ inner.style.width='120px'; inner.style.height='50px'; }
+  }else if(isMediaCmp(t)){
+    PROP_STATE[t]=Object.assign({},MEDIA_DFT);
+    $('propPauseTgl').classList.toggle('on',pOf(t).pause);
+  }else if(t==='hud_interval_camera'){
+    PROP_STATE[t]=Object.assign({},CAM_DFT);
+    refreshUnitDrop(p.unit);
+    applyNaviDemo(t);
+  }else if(isTextCmp(t)){
+    PROP_STATE[t]={bold:PROP_DFT.bold,color:PROP_DFT.color};
+    const p=pOf(t);
+    $('propBoldTgl').classList.toggle('on',p.bold);
+    $('propSw').style.background=p.color;
+    $('propHex').textContent=p.color;
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){ c.style.fontWeight=''; c.style.textShadow=''; c.style.color=''; }
+  }else return;
+  toast(CMP_TPL[t].n+'属性已恢复默认');
+  log('[HUD] '+t+' props reset');
+}
+function openClrPick(target){
+  if(!curSelType) return;
+  if(!isTextCmp(curSelType)&&curSelType!=='fuel_range'&&curSelType!=='traffic_light'&&curSelType!=='lane_info'&&curSelType!=='song_title'&&!isLyricCmp(curSelType)&&curSelType!=='media_progress'&&curSelType!=='hud_next_action'&&curSelType!=='hud_remain_distance'&&curSelType!=='hud_road_name'&&curSelType!=='hud_next_road_name'&&curSelType!=='hud_eta') return;
+  clrTmp=pOf(curSelType).color;
+  refreshClrPrev();
+  $('clrPickModal').classList.add('show');
+}
+/* 色盘顶部预览=当前选中组件样式（文本=画布 mock 同款，颜色实时跟随暂存色，加粗态同步反映；油量续航=按显示内容取段；红绿灯=画布三灯倒计时同款数字；车道信息=迷你车道行图标+分隔线染色） */
+function refreshClrPrev(){
+  if(!curSelType) return;
+  const p=$('clrPrevTxt');
+  if(curSelType==='lane_info'){   /* 车道信息预览=迷你车道行（图标 fill=暂存色+分隔线 30% alpha，颜色真正作用对象）；内联样式防依赖 .laneDiv 类选择器（预览区无组件容器祖先） */
+    p.style.display='inline-flex'; p.style.alignItems='center';
+    p.innerHTML=laneIcon(LANE15)+laneDivI+laneIcon(LANE16)+laneDivI+laneIcon(LANE18);
+    p.querySelectorAll('path').forEach(pt=>pt.setAttribute('fill',clrTmp));
+    p.querySelectorAll('.laneDiv').forEach(d=>{ d.style.cssText='width:1px;height:21px;display:inline-block;background:'+hexAlpha(clrTmp,.3); });
+  }else{
+    p.style.display='';
+    p.textContent= curSelType==='fuel_range' ? fuelTexts(pOf(curSelType).show).join(' ') : curSelType==='traffic_light' ? TL_PREV : curSelType==='song_title' ? '星晴 周杰伦' : isLyricCmp(curSelType) ? '陪你去看流星雨落在这地球上' : curSelType==='media_progress' ? '01:24 / 03:45' : (PREV_TXT[curSelType]||'');
+  }
+  p.style.color=clrTmp;
+  const ps=pOf(curSelType);
+  p.style.fontWeight=ps.bold?'900':'bold';
+  p.style.textShadow=ps.bold?BOLD_SHADOW:'none';
+}
+function closeClrPick(){ $('clrPickModal').classList.remove('show'); }
+function pickClr(e){
+  const r=$('clrCard').getBoundingClientRect();
+  const x=Math.max(0,Math.min(e.clientX-r.left,r.width-1)), y=Math.max(0,Math.min(e.clientY-r.top,r.height-1));
+  const h=x/r.width*360;
+  let s,v;
+  if(y<r.height/2){ s=y/(r.height/2); v=1; } else { s=1; v=1-(y-r.height/2)/(r.height/2); }   /* 上半 S0→1·V1，下半 S1·V1→0（色卡位图算法同款） */
+  clrTmp=hsv2hex(h,s,v);
+  refreshClrPrev();
+}
+function useDefaultClr(){
+  clrTmp=CLR_DEFAULT;
+  refreshClrPrev();
+}
+function applyClr(){
+  const t=curSelType;
+  if(!t||( !isTextCmp(t)&&t!=='fuel_range'&&t!=='traffic_light'&&t!=='lane_info'&&t!=='song_title'&&!isLyricCmp(t)&&t!=='media_progress'&&t!=='hud_next_action'&&t!=='hud_remain_distance'&&t!=='hud_road_name'&&t!=='hud_next_road_name'&&t!=='hud_eta')) return closeClrPick();
+  const p=pOf(t);
+  p.color=clrTmp;
+  $('propSw').style.background=p.color;
+  $('propHex').textContent=p.color;
+  if(t==='fuel_range'){ applyFuelDemo(t); }
+  else if(t==='traffic_light'){ applyTlDemo(t); }
+  else if(t==='lane_info'){ applyLaneDemo(t); }
+  else if(t==='hud_next_action'||t==='hud_remain_distance'||t==='hud_road_name'||t==='hud_next_road_name'||t==='hud_eta'){ applyNaviDemo(t); }
+  else{
+    const c=document.querySelector('#hudCanvas [data-type="'+t+'"]');
+    if(c){
+      c.style.color=p.color;
+      if(t==='media_progress'){ const fill=c.querySelector('.pgTrack i'); if(fill) fill.style.background=p.color; }   /* 进度条填充同色（App 端=progressDrawable 重建） */
+    }
+  }
+  closeClrPick();
+  toast('文字颜色：'+p.color+'（演示即时生效）');
+  log('[HUD] '+t+' color='+p.color);
+}
+function hsv2hex(h,s,v){
+  const f=n=>{ const k=(n+h/60)%6; return v-v*s*Math.max(0,Math.min(k,4-k,1)); };
+  const to=x=>('0'+Math.round(x*255).toString(16)).slice(-2).toUpperCase();
+  return '#'+to(f(5))+to(f(3))+to(f(1));
 }
 
 function toast(msg){
@@ -1631,7 +2764,100 @@ function log(msg,cls){
   if(cls){ /* 简化：演示不分行着色 */ }
 }
 
-window.addEventListener('load',()=>{ setSide('light'); selMask(0,false); dirty=false; renderHudInit(); });
+/* =====「壁纸」页（假数据演示）：本地导入版（静态 Item{名称/尺寸/大小} 动态 Item{名称/时长/大小}；座位徽标=当前使用状态）
+   应用链=替换壁纸文件（备份+原子替换+字节校验）→广播刷新→轮询确认 */
+const WP_DATA = { 0:[ {nm:'星空旅夜',em:'🌌',bg:'linear-gradient(160deg,#0b1e3d,#1c3b6e 55%,#3f6bb0)',mt:'3840×1080 → 1920×720 · 2.4MB'},
+                      {nm:'晨雾山谷',em:'🏔',bg:'linear-gradient(160deg,#2d4a5e,#5d8aa0 60%,#b8d4de)',mt:'1920×720 · 1.8MB'},
+                      {nm:'落日大道',em:'🌇',bg:'linear-gradient(160deg,#5e2d2d,#a05d4a 55%,#e0b088)',mt:'1920×720 · 2.1MB'} ],
+                 1:[ {nm:'海浪循环',em:'🌊',bg:'linear-gradient(160deg,#06304a,#0a5d7e 55%,#2893b8)',mt:'H.264 · 1920×720 · 8.6MB',dur:'12s'},
+                     {nm:'雨夜霓虹',em:'🌃',bg:'linear-gradient(160deg,#120a2e,#2a1a5e 55%,#5e3aa0)',mt:'H.264 · 1920×720 · 14.2MB',dur:'18s'} ] };
+let wpType=0, wpSheetItem=null;
+let wpSeat={csd:null, psd:null};   /* 各屏当前项引用 {type,idx,nm}，null=原车壁纸 */
+
+function setWpType(i){
+  wpType=i;
+  $('wpSeg0').classList.toggle('sel', i===0); $('wpSeg1').classList.toggle('sel', i===1);
+  $('wpTypeDesc').textContent = i===0 ? '静态壁纸：PNG 图片 · 自动适配深浅色模式' : '动态壁纸：H.264 MP4 视频 · 原文件直换不转码';
+  $('wpImportBtn').textContent = i===0 ? '＋ 导入静态壁纸' : '＋ 导入动态壁纸';
+  renderWpGrid();
+}
+function renderWpGrid(){
+  const g=$('wpGrid'); const list=WP_DATA[wpType]; g.innerHTML='';
+  list.forEach((w,idx)=>{
+    const onCsd = wpSeat.csd && wpSeat.csd.type===wpType && wpSeat.csd.idx===idx;
+    const onPsd = wpSeat.psd && wpSeat.psd.type===wpType && wpSeat.psd.idx===idx;
+    const badge = onCsd&&onPsd ? '主驾+副驾' : onCsd ? '主驾在用' : onPsd ? '副驾在用' : '';
+    const c=document.createElement('div'); c.className='wpCard';
+    c.innerHTML = '<div class="th" style="background:'+w.bg+'">'+w.em+(w.dur?'<span class="dur">'+w.dur+'</span><span class="play">▶</span>':'')+'</div>'
+      +(badge?'<span class="wpBadge">🖥 '+badge+'</span>':'<span class="wpBadge none">未应用</span>');
+    c.onclick=()=>openWpSheet(idx);
+    g.appendChild(c);
+  });
+  $('wpEmpty').style.display = list.length? 'none':'block';
+}
+function openWpSheet(idx){
+  wpSheetItem={type:wpType, idx}; const w=WP_DATA[wpType][idx];
+  $('wpSheetName').textContent=w.nm;
+  $('wpSheetEmoji').textContent=w.em; $('wpSheetPrev').style.background=w.bg;
+  $('wpSheetPlay').style.display = w.dur? 'flex':'none';
+  $('wpSheetMeta').textContent=(w.dur?'动态视频 · ':'静态图片 · ')+w.mt+' · 本地导入';
+  $('wpSheetModal').classList.add('show');
+}
+function wpCloseSheet(){ $('wpSheetModal').classList.remove('show'); }
+function wpApplySeat(seat){   /* 0=主驾(CSD) 1=副驾(PSD) 2=两侧 */
+  const w=WP_DATA[wpType][wpSheetItem.idx];
+  const ref={type:wpType, idx:wpSheetItem.idx, nm:w.nm};
+  if(seat===0||seat===2) wpSeat.csd=ref;
+  if(seat===1||seat===2) wpSeat.psd=ref;
+  wpCloseSheet(); renderWpGrid(); renderWpNow();
+  toast('已应用到'+(seat===0?'主驾中控屏':seat===1?'副驾屏':'主驾+副驾屏')+'（模拟）');
+}
+function wpDelAsk(){
+  $('wpDelText').textContent='从「我的壁纸」删除「'+WP_DATA[wpSheetItem.type][wpSheetItem.idx].nm+'」？正在使用的壁纸不会自动换回，换一张或恢复原车才会替换。';
+  $('wpDelModal').classList.add('show');
+}
+function wpCloseDel(){ $('wpDelModal').classList.remove('show'); }
+function wpDel(){
+  const it=wpSheetItem;
+  if(wpSeat.csd && wpSeat.csd.type===it.type && wpSeat.csd.idx===it.idx) wpSeat.csd=null;
+  if(wpSeat.psd && wpSeat.psd.type===it.type && wpSeat.psd.idx===it.idx) wpSeat.psd=null;
+  WP_DATA[it.type].splice(it.idx,1);
+  wpCloseDel(); wpCloseSheet(); renderWpGrid(); renderWpNow(); toast('已删除（模拟）');
+}
+let wpRestoreSeat=0;   /* 按屏恢复暂存：0=主屏幕 1=副屏幕 */
+function wpRestoreAsk(seat){
+  wpRestoreSeat=seat;
+  const s=seat===0?'主屏幕':'副屏幕';
+  $('wpRestoreTitle').textContent='恢复'+s+'原车壁纸';
+  $('wpRestoreText').textContent='将还原'+s+'替换前的原车壁纸文件（静态+动态一起），恢复后该屏显示原车静态壁纸。';
+  $('wpRestoreModal').classList.add('show');
+}
+function wpCloseRestore(){ $('wpRestoreModal').classList.remove('show'); }
+function wpRestore(){   /* 按屏：该屏静态+动态座位一起清 */
+  if(wpRestoreSeat===0) wpSeat.csd=null; else wpSeat.psd=null;
+  wpCloseRestore(); renderWpGrid(); renderWpNow();
+  toast('已恢复'+(wpRestoreSeat===0?'主屏幕':'副屏幕')+'原车静态壁纸（模拟）');
+}
+function wpImport(){ toast('演示页 · 实机 App 端调系统文件选择器（图 ≤16MB / H.264 MP4 ≤512MB）'); }
+function renderWpNow(){
+  $('wpNowCsd').textContent = wpSeat.csd ? wpSeat.csd.nm+'（'+(wpSeat.csd.type?'动态':'静态')+'）' : '原车壁纸';
+  $('wpNowPsd').textContent = wpSeat.psd ? wpSeat.psd.nm+'（'+(wpSeat.psd.type?'动态':'静态')+'）' : '原车壁纸';
+}
+
+window.addEventListener('load',()=>{ setSide('light'); selMask(0,false); dirty=false; renderHudInit(); setWpType(0); });
+document.addEventListener('click',()=>{ const d=$('fuelDrop'); if(d) d.classList.remove('show'); });   /* 显示内容多选下拉：点组件外任意处收起 */
+document.addEventListener('click',()=>{ const d=$('unitDrop'); if(d) d.classList.remove('show'); const a=$('alignDrop'); if(a) a.classList.remove('show'); });   /* 下拉：点组件外任意处收起（单位+对齐） */
+
+/* iframe 嵌在官网主页里：内容尺寸一变（页签切换/弹窗开合/手机字号响应式重排）就通知父页重对齐预览高度，防 iframe 底色大片露出 */
+try {
+  if (window.parent && window.parent !== window) {
+    var _pT=null;
+    new ResizeObserver(function(){
+      if (_pT) return;
+      _pT=setTimeout(function(){ _pT=null; if (window.parent.fitPreview) window.parent.fitPreview(); }, 80);   /* 80ms 节流 */
+    }).observe(document.documentElement);
+  }
+} catch(e){}
 </script>
 </body>
 </html>

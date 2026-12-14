@@ -3,14 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24-25星越L自定义仪表 · ClusterMask</title>
+<title>星越L工具箱</title>
 <link rel="icon" href="assets/favicon.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  :root {
+    --bg1:#0f1419; --bg2:#121826; --tx:#dfe7f0; --tx2:#8aa3b8; --tx3:#5c7a94;
+    --line:#1e2a3c; --panel:#161e2b; --panelLine:#202c3e; --panelLineHover:#2d4a68;
+    --ghostBg:#1a2334; --ghostTx:#9fb8cc; --ghostLine:#26344a;
+    --navBg:rgba(15,20,25,0.85); --iframeBg:#0b0e14;
+  }
+  body.light {
+    --bg1:#f2f6fb; --bg2:#e9eef5; --tx:#1a2430; --tx2:#5c7a94; --tx3:#8aa3b8;
+    --line:#d9e3ee; --panel:#ffffff; --panelLine:#d9e3ee; --panelLineHover:#b8cee2;
+    --ghostBg:#eef3f9; --ghostTx:#5c7a94; --ghostLine:#c9d8e6;
+    --navBg:rgba(255,255,255,0.88); --iframeBg:#ffffff;
+  }
   body {
-    background: linear-gradient(180deg, #0f1419 0%, #121826 100%);
-    color: #dfe7f0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--tx); font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
     min-height: 100vh;
   }
   a { color: #46a0c8; text-decoration: none; }
@@ -19,21 +31,22 @@
   /* ===== 导航 ===== */
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(15,20,25,0.85); backdrop-filter: blur(10px);
-    border-bottom: 1px solid #1e2a3c;
+    background: var(--navBg); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
   nav .inner { max-width: 1060px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; }
   nav img { width: 34px; height: 34px; border-radius: 9px; }
   nav .name { font-size: 15px; font-weight: bold; margin-left: 11px; }
   nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 13.5px; }
-  nav .links a { color: #8aa3b8; }
+  nav .links a { color: var(--tx2); }
   nav .links a:hover { color: #46a0c8; }
+  nav .themeBtn { width:32px; height:32px; border-radius:9px; background:var(--ghostBg); border:1px solid var(--ghostLine); display:flex; align-items:center; justify-content:center; font-size:18px; cursor:pointer; margin-left:18px; }
 
   /* ===== Hero ===== */
   .hero { text-align: center; padding: 76px 0 60px; }
   .hero img.icon { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 12px 40px rgba(70,160,200,0.35); }
   .hero h1 { font-size: 34px; letter-spacing: 1px; margin-top: 26px; }
-  .hero .sub { font-size: 15px; color: #8aa3b8; margin-top: 12px; }
+  .hero .sub { font-size: 15px; color: var(--tx2); margin-top: 12px; }
   .hero .badge {
     display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
     padding: 6px 15px; border-radius: 20px; font-size: 13px;
@@ -48,36 +61,36 @@
     background: linear-gradient(135deg, #2d6a8f 0%, #46a0c8 100%);
     color: #fff; box-shadow: 0 6px 22px rgba(70,160,200,0.35);
   }
-  .btn-ghost { background: #1a2334; color: #9fb8cc; border: 1px solid #26344a; }
+  .btn-ghost { background: var(--ghostBg); color: var(--ghostTx); border: 1px solid var(--ghostLine); }
   .btn-disabled { opacity: 0.55; cursor: not-allowed; }
-  .hero .ver-note { font-size: 12px; color: #5c7a94; margin-top: 12px; }
+  .hero .ver-note { font-size: 12px; color: var(--tx3); margin-top: 12px; }
   .code-inline { font-family: monospace; color: #46c88c; font-weight: bold; letter-spacing: 2px; font-size: 14px; }
 
   /* ===== 区块 ===== */
   section { padding: 46px 0; }
   section h2 { font-size: 24px; text-align: center; letter-spacing: 1px; }
-  section .sec-sub { text-align: center; font-size: 13.5px; color: #8aa3b8; margin-top: 10px; }
+  section .sec-sub { text-align: center; font-size: 13.5px; color: var(--tx2); margin-top: 10px; }
   .divider { width: 56px; height: 3px; background: linear-gradient(90deg, #2d6a8f, #46a0c8); margin: 16px auto 0; border-radius: 2px; }
 
   /* 功能卡片 */
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
   .feature {
-    background: #161e2b; border: 1px solid #202c3e; border-radius: 16px; padding: 22px 20px;
+    background: var(--panel); border: 1px solid var(--panelLine); border-radius: 16px; padding: 22px 20px;
     transition: transform .2s, border-color .2s;
   }
-  .feature:hover { transform: translateY(-4px); border-color: #2d4a68; }
+  .feature:hover { transform: translateY(-4px); border-color: var(--panelLineHover); }
   .feature .fi { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 14px; }
   .feature .t { font-size: 16px; font-weight: bold; }
-  .feature .d { font-size: 12.5px; color: #8aa3b8; margin-top: 8px; line-height: 1.8; }
+  .feature .d { font-size: 12.5px; color: var(--tx2); margin-top: 8px; line-height: 1.8; }
 
   /* UI 预览 */
   .preview { margin-top: 36px; }
-  .preview img { width: 100%; border-radius: 18px; border: 1px solid #202c3e; box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+  .preview img { width: 100%; border-radius: 18px; border: 1px solid var(--panelLine); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
   .preview iframe {
-    width: 100%; height: 1250px; border: 1px solid #202c3e; border-radius: 18px;
-    box-shadow: 0 16px 48px rgba(0,0,0,0.5); background: #0b0e14; display: block;
+    width: 100%; height: 620px; border: 1px solid var(--panelLine); border-radius: 18px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5); background: var(--iframeBg); display: block;
   }
-  .preview .cap { text-align: center; font-size: 12.5px; color: #5c7a94; margin-top: 12px; }
+  .preview .cap { text-align: center; font-size: 12.5px; color: var(--tx3); margin-top: 12px; }
 
   /* 安全机制 */
   .safety { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
@@ -91,19 +104,38 @@
     border-radius: 16px; padding: 26px; margin-top: 36px;
   }
   .disclaimer-box h3 { font-size: 16px; color: #d88a80; }
-  .disclaimer-box p { font-size: 13px; color: #9aa8b8; line-height: 2; margin-top: 12px; }
+  .disclaimer-box p { font-size: 13px; color: var(--tx2); line-height: 2; margin-top: 12px; }
   .disclaimer-box a { font-size: 13.5px; }
 
   footer {
-    border-top: 1px solid #1e2a3c; margin-top: 50px; padding: 30px 0 40px;
-    text-align: center; font-size: 12.5px; color: #5c7a94; line-height: 2.2;
+    border-top: 1px solid var(--line); margin-top: 50px; padding: 30px 0 40px;
+    text-align: center; font-size: 12.5px; color: var(--tx3); line-height: 2.2;
   }
-  footer a { color: #8aa3b8; text-decoration: underline; }
+  footer a { color: var(--tx2); text-decoration: underline; }
 
+  /* ===== 手机适配 ===== */
   @media (max-width: 760px) {
     .features { grid-template-columns: 1fr; }
     .safety { grid-template-columns: 1fr; }
     nav .links { display: none; }
+    nav .inner { padding: 12px 16px; }
+    nav img { width: 30px; height: 30px; border-radius: 8px; }
+    nav .themeBtn { width: 30px; height: 30px; font-size: 16px; margin-left: 12px; }
+    .container { padding: 0 16px; }
+    .hero { padding: 44px 0 36px; }
+    .hero img.icon { width: 84px; height: 84px; border-radius: 20px; }
+    .hero h1 { font-size: 26px; margin-top: 20px; }
+    .hero .sub { font-size: 13.5px; }
+    .hero .cta { gap: 10px; margin-top: 24px; }
+    .cta .btn { flex: 1 1 auto; padding: 12px 16px; font-size: 14px; }
+    section { padding: 34px 0; }
+    section h2 { font-size: 20px; }
+    .features, .safety { margin-top: 24px; }
+    .feature { padding: 18px 16px; }
+    .preview { margin-top: 24px; }
+    .preview .cap { font-size: 11.5px; }
+    .disclaimer-box { padding: 20px 16px; }
+    footer { margin-top: 36px; padding: 24px 0 32px; }
   }
 </style>
 </head>
@@ -112,13 +144,14 @@
 <nav>
   <div class="inner">
     <img src="assets/app-icon.png" alt="icon">
-    <div class="name">ClusterMask</div>
+    <div class="name">星越L工具箱</div>
     <div class="links">
-      <a href="#features">功能</a>
       <a href="#preview">界面</a>
+      <a href="#features">功能</a>
       <a href="#safety">安全机制</a>
       <a href="disclaimer.html">免责声明</a>
     </div>
+    <div class="themeBtn" onclick="toggleSiteTheme()" title="深浅色切换（预览跟随，也可在预览内单独切）">🌓</div>
   </div>
 </nav>
 
@@ -126,20 +159,31 @@
 
   <div class="hero">
     <img class="icon" src="assets/app-icon.png" alt="app icon">
-    <h1>24-25星越L自定义仪表</h1>
-    <div class="sub">壁纸自定义 · 遮罩形态自由调 · 卡片自由管理 —— 你的仪表，你做主</div>
+    <h1>星越L工具箱</h1>
+    <div class="sub">仪表遮罩 · 双屏壁纸 · HUD 自定义 · 应用自动化 —— 星越L 车机一站式工具箱</div>
     <div class="badge">✓ 适用于 24-25 款星越L</div>
     <div class="cta">
       <a class="btn btn-ghost" href="sponsor.html">赞助方式</a>
       <a class="btn btn-primary" href="https://share.feijipan.com/s/uxfzOiIy?code=6666" target="_blank" rel="noopener">下载链接</a>
       <a class="btn btn-ghost" href="disclaimer.html">免责声明</a>
     </div>
+    <div class="ver-note">赞助 <span style="color:#46c88c;font-weight:bold">49 元</span>获取激活码 · 一台车一枚，永久有效</div>
     <div class="ver-note">网盘提取码：<span class="code-inline">6666</span></div>
   </div>
 
+  <section id="preview">
+    <h2>界面预览</h2>
+    <div class="sec-sub">七大功能页全可交互 · 深色 / 浅色双主题自由切换</div>
+    <div class="divider"></div>
+    <div class="preview">
+      <iframe src="assets/ui-preview.html" title="App 界面预览" loading="lazy"></iframe>
+      <div class="cap">全功能可交互预览：仪表 / 壁纸 / HUD / 中控 / 自动化 / 方控 / 权限 七页 —— 均可点击体验</div>
+    </div>
+  </section>
+
   <section id="features">
     <h2>功能一览</h2>
-    <div class="sec-sub">六大核心功能 + 四重安全保障</div>
+    <div class="sec-sub">九大核心功能 + 四重安全保障</div>
     <div class="divider"></div>
     <div class="features">
       <div class="feature">
@@ -148,40 +192,45 @@
         <div class="d">原车 / 半遮挡 / 透明 / 自定义遮挡自由切换。自定义遮挡提供 18 项独立参数（左右边缘、弧度、羽化、浓度），滑杆实时预览，深浅色模式各自记忆。</div>
       </div>
       <div class="feature">
-        <div class="fi" style="background:rgba(232,184,74,0.15)">🎛</div>
-        <div class="t">卡片自由管理</div>
-        <div class="d">音乐卡片、导航卡片可分别独立隐藏，互不影响。隐藏后投屏导航视野最大化、空闲仪表更纯净；音乐播放、HUD、音量、告警均不受影响。</div>
+        <div class="fi" style="background:rgba(232,184,74,0.15)">🖼</div>
+        <div class="t">仪表壁纸自定义</div>
+        <div class="d">深色 / 浅色模式独立设置。相册直接选图，按仪表比例裁切后无损写入，不压缩画质、细节零损失；默认图案与自定义内容毫秒级往返。</div>
       </div>
       <div class="feature">
-        <div class="fi" style="background:rgba(120,190,160,0.15)">🖼</div>
-        <div class="t">自定义壁纸 · 原图直出</div>
-        <div class="d">深色 / 浅色模式独立设置壁纸。相册直接选图，按仪表比例裁切后无损写入，不压缩画质、细节零损失，所见即所得。</div>
+        <div class="fi" style="background:rgba(120,190,160,0.15)">📊</div>
+        <div class="t">HUD 布局编辑器</div>
+        <div class="d">独立 1920×720 显示层：红绿灯、车道指引、导航信息、媒体、油量续航等组件自由拖放布局，每个组件都能调加粗、颜色、对齐、宽度和偏移。</div>
       </div>
       <div class="feature">
-        <div class="fi" style="background:rgba(160,120,200,0.15)">⚡</div>
-        <div class="t">毫秒级即时切换</div>
-        <div class="d">六组壁纸编号一键切换，无需重启仪表，毫秒级生效。默认图案与自定义内容随时往返。</div>
+        <div class="fi" style="background:rgba(160,120,200,0.15)">🖥</div>
+        <div class="t">中控屏管理</div>
+        <div class="d">副驾屏壁纸本地导入（静态图 / 动态视频，即换即生效）；副驾屏显示状态可锁定，车机深浅色可跟随光线 / 大灯自动切换，状态栏按应用隐藏。</div>
       </div>
       <div class="feature">
-        <div class="fi" style="background:rgba(200,110,100,0.15)">↩️</div>
-        <div class="t">一键恢复原车</div>
-        <div class="d">所有修改一键还原：壁纸、遮罩、卡片全部恢复出厂状态，OTA 升级前必用。</div>
+        <div class="fi" style="background:rgba(200,110,100,0.15)">⚡</div>
+        <div class="t">应用自动化</div>
+        <div class="d">启动车辆后按顺序自动打开常用应用：可设主屏 / 副屏、启动延迟、音乐自动播放，启动完还能自动回桌面，上车即就绪。</div>
       </div>
       <div class="feature">
-        <div class="fi" style="background:rgba(90,160,210,0.15)">✓</div>
+        <div class="fi" style="background:rgba(90,160,210,0.15)">🎛</div>
+        <div class="t">方向盘按键自定义</div>
+        <div class="d">方控按键功能自由映射，媒体控制、应用切换随心配置，开车手不离盘完成常用操作。</div>
+      </div>
+      <div class="feature">
+        <div class="fi" style="background:rgba(70,200,140,0.15)">🔧</div>
+        <div class="t">权限与 ADB 管理</div>
+        <div class="d">车机无线调试一键常开、断连自愈，权限状态一目了然，深度玩家免折腾。</div>
+      </div>
+      <div class="feature">
+        <div class="fi" style="background:rgba(232,140,74,0.15)">🚀</div>
+        <div class="t">毫秒级即时生效</div>
+        <div class="d">壁纸、遮罩、HUD 布局改动即时生效，无需重启仪表，改完立刻看效果；所有修改随时一键恢复原车，OTA 升级前必用。</div>
+      </div>
+      <div class="feature">
+        <div class="fi" style="background:rgba(140,160,90,0.15)">✓</div>
         <div class="t">激活码永久有效</div>
         <div class="d">激活码与车架号绑定，一台车一枚：卸载重装、升级换版输同一个激活码即可，无需重新获取。车型智能校验，仅 24-25 款星越L 可用。</div>
       </div>
-    </div>
-  </section>
-
-  <section id="preview">
-    <h2>界面预览</h2>
-    <div class="sec-sub">深色 / 浅色双主题 · 三种主题模式自由切换（深色 / 浅色 / 跟随系统）</div>
-    <div class="divider"></div>
-    <div class="preview">
-      <iframe src="assets/ui-preview.html" title="App 界面预览" loading="lazy"></iframe>
-      <div class="cap">主界面可交互预览：双卡片开关 / 遮罩选项 / 自定义遮挡 18 参数实时渲染 —— 均可点击体验</div>
     </div>
   </section>
 
@@ -215,18 +264,54 @@
     <div class="divider"></div>
     <div class="disclaimer-box">
       <h3>⚠ 请务必知悉</h3>
-      <p>本软件为非官方仪表自定义工具，会修改车辆仪表系统的原厂文件。尽管内置备份与回滚机制，仍存在因文件修改导致仪表显示异常（包括黑屏、花屏、显示错乱）的可能性；修改原厂文件可能导致车辆失去厂家保修；请在 OTA 升级前务必先恢复原车。</p>
+      <p>本软件为非官方车机自定义工具箱，会修改车辆仪表/车机系统的原厂文件与部分系统设置。尽管内置备份与回滚机制，仍存在因文件修改导致仪表或车机屏幕显示异常（包括黑屏、花屏、显示错乱）的可能性；修改原厂文件可能导致车辆失去厂家保修；请在 OTA 升级前务必先恢复原车。</p>
       <p>使用者点击软件内"同意并继续"即视为已阅读、理解并接受全部风险条款。驾驶时请勿操作本软件。</p>
       <p style="margin-top:16px">👉 <a href="disclaimer.html"><b>点击查看完整免责声明与使用协议</b></a></p>
     </div>
   </section>
 
   <footer>
-    <div>24-25星越L自定义仪表 · ClusterMask</div>
+    <div>星越L工具箱</div>
     <div>仅供个人学习研究使用 · 请遵守<a href="disclaimer.html">免责声明与使用协议</a></div>
     <div>© 2025 · 适用车型：24-25 款星越L</div>
   </footer>
 
 </div>
+<script>
+/* 深浅色：默认浅色+localStorage 记忆；切换同步预览 iframe（预览内按钮可独立切） */
+var siteLight = (localStorage.getItem('site_theme') || 'light') !== 'dark';
+function applySiteTheme(){
+  document.body.classList.toggle('light', siteLight);
+  try {
+    var w = document.querySelector('.preview iframe').contentWindow;
+    if (w && w.toggleTheme && w.document && w.document.body) {
+      if (w.document.body.classList.contains('light') !== siteLight) w.toggleTheme();
+    }
+  } catch(e){}
+}
+function toggleSiteTheme(){
+  siteLight = !siteLight;
+  localStorage.setItem('site_theme', siteLight ? 'light' : 'dark');
+  applySiteTheme();
+}
+document.body.classList.toggle('light', siteLight);
+window.addEventListener('load', applySiteTheme);
+</script>
+<script>
+/* 预览 iframe 高度对齐内容（同源动态取实高；窗口缩放/页签切换后重调，写死值兜底） */
+(function(){
+  var pv = document.querySelector('.preview iframe');
+  if (!pv) return;
+  window.fitPreview = function(){   /* 挂全局：iframe 内内容尺寸变化时预览页会回调（ResizeObserver→parent.fitPreview） */
+    try {
+      var h = pv.contentDocument.documentElement.scrollHeight;
+      if (h > 100) pv.style.height = (h + 2) + 'px';   /* +2=iframe 上下边框 */
+    } catch(e){}
+  }
+  pv.addEventListener('load', function(){ fitPreview(); applySiteTheme(); });   /* iframe 懒加载完成：对齐高度+同步主题（防止错位累积） */
+  window.addEventListener('resize', fitPreview);
+  setTimeout(fitPreview, 300);   /* loading=lazy 延迟加载兜底 */
+})();
+</script>
 </body>
 </html>

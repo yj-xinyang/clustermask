@@ -3,13 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>赞助方式 · 24-25星越L自定义仪表</title>
+<title>赞助方式 · 星越L工具箱</title>
 <link rel="icon" href="assets/favicon.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg1:#0f1419; --bg2:#121826; --tx:#dfe7f0; --tx2:#8aa3b8; --tx3:#5c7a94;
+    --line:#1e2a3c; --panel:#131b2a; --panelLine:#22304a;
+    --navBg:rgba(15,20,25,0.85); --bodyTx:#b8c6d4;
+    --ghostBg:#1a2334; --ghostLine:#26344a;
+    --qrShadow:rgba(0,0,0,0.45);
+  }
+  body.light {
+    --bg1:#f2f6fb; --bg2:#e9eef5; --tx:#1a2430; --tx2:#5c7a94; --tx3:#8aa3b8;
+    --line:#d9e3ee; --panel:#ffffff; --panelLine:#d9e3ee;
+    --navBg:rgba(255,255,255,0.88); --bodyTx:#3d4f63;
+    --ghostBg:#eef3f9; --ghostLine:#c9d8e6;
+    --qrShadow:rgba(0,0,0,0.15);
+  }
   body {
-    background: linear-gradient(180deg, #0f1419 0%, #121826 100%);
-    color: #dfe7f0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--tx); font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
     min-height: 100vh;
   }
   a { color: #46a0c8; text-decoration: none; }
@@ -17,43 +31,44 @@
 
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(15,20,25,0.85); backdrop-filter: blur(10px);
-    border-bottom: 1px solid #1e2a3c;
+    background: var(--navBg); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
   nav .inner { max-width: 1060px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; }
   nav img { width: 34px; height: 34px; border-radius: 9px; }
   nav .name { font-size: 15px; font-weight: bold; margin-left: 11px; }
   nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 13.5px; }
-  nav .links a { color: #8aa3b8; }
+  nav .links a { color: var(--tx2); }
   nav .links a:hover { color: #46a0c8; }
+  nav .themeBtn { width:32px; height:32px; border-radius:9px; background:var(--ghostBg); border:1px solid var(--ghostLine); display:flex; align-items:center; justify-content:center; font-size:18px; cursor:pointer; margin-left:18px; }
 
   .hero { text-align: center; padding: 56px 0 34px; }
   .hero h1 { font-size: 30px; letter-spacing: 1px; }
-  .hero .sub { font-size: 14.5px; color: #8aa3b8; margin-top: 12px; line-height: 1.8; }
+  .hero .sub { font-size: 14.5px; color: var(--tx2); margin-top: 12px; line-height: 1.8; }
   .divider { width: 56px; height: 3px; background: linear-gradient(90deg, #2d6a8f, #46a0c8); margin: 18px auto 0; border-radius: 2px; }
 
   .cards {
     max-width: 720px; margin: 34px auto 0;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;
   }
   .card {
     padding: 26px 22px;
-    background: #131b2a; border: 1px solid #22304a; border-radius: 18px;
+    background: var(--panel); border: 1px solid var(--panelLine); border-radius: 18px;
     text-align: center;
   }
-  .card-t { font-size: 15px; font-weight: bold; color: #dfe7f0; margin-top: 14px; }
+  .card-t { font-size: 15px; font-weight: bold; color: var(--tx); margin-top: 14px; }
   @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
   .card img.qr {
     width: 300px; max-width: 100%; border-radius: 14px;
     background: #ffffff; padding: 12px;
-    box-shadow: 0 10px 34px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 34px var(--qrShadow);
   }
-  .card .qr-tip { font-size: 12.5px; color: #5c7a94; margin-top: 12px; }
+  .card .qr-tip { font-size: 12.5px; color: var(--tx3); margin-top: 12px; }
 
   .steps { max-width: 620px; margin: 34px auto 0; }
   .step {
     display: flex; align-items: flex-start; gap: 14px;
-    background: #131b2a; border: 1px solid #22304a; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--panelLine); border-radius: 14px;
     padding: 16px 18px; margin-top: 12px;
   }
   .step .no {
@@ -62,17 +77,18 @@
     font-weight: bold; font-size: 15px;
     display: flex; align-items: center; justify-content: center;
   }
-  .step .tx { font-size: 14px; color: #b9c9d8; line-height: 1.75; }
-  .step .tx b { color: #dfe7f0; }
+  .step .tx { font-size: 14px; color: var(--bodyTx); line-height: 1.75; }
+  .step .tx b { color: var(--tx); }
 
   .thanks {
     max-width: 620px; margin: 30px auto 0; padding: 20px 22px;
     background: rgba(70,200,140,0.07); border: 1px solid rgba(70,200,140,0.25);
-    border-radius: 14px; font-size: 13.5px; color: #9fb8cc; line-height: 2;
+    border-radius: 14px; font-size: 13.5px; color: var(--tx2); line-height: 2;
   }
+  body.light .thanks { background: rgba(70,200,140,0.12); }
   .thanks b { color: #46c88c; }
 
-  .foot { text-align: center; padding: 46px 0 40px; font-size: 12.5px; color: #5c7a94; }
+  .foot { text-align: center; padding: 46px 0 40px; font-size: 12.5px; color: var(--tx3); }
 </style>
 </head>
 <body>
@@ -80,11 +96,12 @@
 <nav>
   <div class="inner">
     <img src="assets/app-icon.png" alt="icon">
-    <div class="name">ClusterMask</div>
+    <div class="name">星越L工具箱</div>
     <div class="links">
       <a href="index.html">首页</a>
       <a href="disclaimer.html">免责声明</a>
     </div>
+    <div class="themeBtn" onclick="toggleSubTheme()" title="深浅色切换（与主页同步记忆）">🌓</div>
   </div>
 </nav>
 
@@ -92,7 +109,7 @@
 
   <div class="hero">
     <h1>赞助方式</h1>
-    <div class="sub">这款仪表自定义工具由个人利用业余时间开发、调试与持续维护。<br>赞助 <b style="color:#46c88c;font-size:17px;">29 元</b> 即可获得永久激活码——一台车一枚，激活后永久有效，后续更新免费。</div>
+    <div class="sub">这款车机自定义工具箱由个人利用业余时间开发、调试与持续维护。<br>赞助 <b style="color:#46c88c;font-size:17px;">49 元</b> 即可获得永久激活码——一台车一枚，激活后永久有效，后续更新免费。</div>
     <div class="divider"></div>
   </div>
 
@@ -100,19 +117,24 @@
     <div class="card">
       <img class="qr" src="assets/sponsor-qr.png" alt="赞助收款码">
       <div class="card-t">赞助收款码</div>
-      <div class="qr-tip">扫码赞助 <b style="color:#46c88c;">29 元</b> · 微信/支付宝</div>
+      <div class="qr-tip">扫码赞助 <b style="color:#46c88c;">49 元</b> · 微信/支付宝</div>
     </div>
     <div class="card">
       <img class="qr" src="assets/group-qr.jpg" alt="进群二维码">
       <div class="card-t">进群二维码</div>
       <div class="qr-tip">扫码进群 · 联系作者获取激活码</div>
     </div>
+    <div class="card">
+      <img class="qr" src="assets/wechat-qr.png" alt="微信二维码">
+      <div class="card-t">微信二维码</div>
+      <div class="qr-tip">扫码加微信 · 备注来意更快通过</div>
+    </div>
   </div>
 
   <div class="steps">
     <div class="step">
       <div class="no">1</div>
-      <div class="tx"><b>扫码赞助</b> —— 使用微信/支付宝扫描赞助收款码，赞助金额 <b>29 元</b>（备注车架号或群昵称更方便核对）。</div>
+      <div class="tx"><b>扫码赞助</b> —— 使用微信/支付宝扫描赞助收款码，赞助金额 <b>49 元</b>（备注车架号或群昵称更方便核对）。</div>
     </div>
     <div class="step">
       <div class="no">2</div>
@@ -125,7 +147,7 @@
   </div>
 
   <div class="thanks">
-    💚 <b>感谢支持</b>——29 元 = 一杯咖啡的钱，换一块随心定制的仪表。软件持续更新、持续打磨，激活后永久有效、更新免费 🙏
+    💚 <b>感谢支持</b>——49 元 = 一顿饭的钱，换一块随心定制的仪表。软件持续更新、持续打磨，激活后永久有效、更新免费 🙏
   </div>
 
   <div class="foot">
@@ -134,5 +156,14 @@
   </div>
 
 </div>
+<script>
+/* 深浅色：跟随主页 localStorage（site_theme，默认浅色） */
+document.body.classList.toggle('light', (localStorage.getItem('site_theme') || 'light') !== 'dark');
+function toggleSubTheme(){
+  var toLight = (localStorage.getItem('site_theme') || 'light') === 'dark';
+  localStorage.setItem('site_theme', toLight ? 'light' : 'dark');
+  document.body.classList.toggle('light', toLight);
+}
+</script>
 </body>
 </html>
