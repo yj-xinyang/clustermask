@@ -322,13 +322,19 @@
   .cmBtns .mbtn { font-weight:normal; }
   .cmBtns .mbtn.main { font-weight:bold; }
 
-  /* 日志 */
-  .log { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px; font-family:Consolas,monospace; font-size:15px; color:var(--tx2); line-height:1.55; min-height:110px; white-space:pre-wrap; }
-  .log .l-ok { color:var(--ok); }
-  .log .l-warn { color:var(--accent); }
-
   /* Toast 演示 */
   #toast { position:absolute; left:50%; bottom:48px; transform:translateX(-50%); background:rgba(40,50,70,.95); color:#e8eef7; padding:10px 22px; border-radius:22px; font-size:15px; opacity:0; transition:opacity .25s; pointer-events:none; border:1px solid var(--line2); }
+  /* 关键提示 toastCritical 三态（App 端同款语义：部署中=橙/完成=绿/失败=红，长驻留 4.2s） */
+  #toast.tc { padding:12px 24px; font-size:16px; max-width:72%; }
+  #toast.tc-warn { border-color:#e0a04f; background:rgba(122,82,22,.95); }
+  #toast.tc-ok { border-color:#46c88c; background:rgba(21,84,52,.95); }
+  #toast.tc-err { border-color:#d06a5a; background:rgba(112,42,32,.95); }
+  /* 中控页·360挡位演示行（挡位模拟+失败开关，仅设计稿演示用，App 端无此行） */
+  .simSeg { display:inline-block; cursor:pointer; padding:2px 10px; border-radius:10px; border:1px solid var(--line2); background:var(--panel2); font-size:12px; color:var(--tx3); user-select:none; }
+  .simSeg.sel { border-color:#e0a04f; color:var(--tx); font-weight:bold; }
+  .simSeg#simFail.sel { border-color:#d06a5a; color:#d06a5a; }
+
+  /* 未保存修改确认弹窗（App AlertDialog 风格：切离「仪表」页且有暂存修改时弹出） */
   #toast.show { opacity:1; }
 
   /* 未保存修改确认弹窗（App AlertDialog 风格：切离「仪表」页且有暂存修改时弹出） */
@@ -389,7 +395,18 @@
   .naSwitches .naIt.on .tgl::after { left:23px; background:#fff; }
   /* 中控页·状态栏隐藏（总开关+按应用列表，总开关关=列表置灰） */
   .naList { margin-top:4px; }
+  .naList .swrow { padding-left:14px; }
+  .naList .swrow + .swrow { border-top:1px solid var(--line2); }
+  .naList .swrow .lab .t { font-size:15px; font-weight:normal; }
+  .naList .tgl { transform:scale(.85); transform-origin:right center; }
   .naList.off { opacity:.4; }
+  /* 中控页·地图增强四功能（2026-12-17 两两并排 2×2：飞屏仪表/深浅色三档/HUD 推送拦截/手机导航路线拦截） */
+  .meGrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .meGrid .swrow { padding:9px 5px; }
+  .meGrid .lab .t { font-size:17px; }
+  .meGrid .lab .s { font-size:14px; }
+  .meGrid .dnSegs .seg.dn { font-size:14px; padding:8px 14px; }
+  .meGrid .psdSegs .seg.psd { font-size:14px; padding:8px 14px; }
   .sbGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .sbCell { position:relative; text-align:center; padding:12px 6px 8px; border:1px solid var(--line2); border-radius:8px; background:var(--panel2); }
   .sbCell .ic { font-size:26px; }
@@ -469,83 +486,7 @@
   .wpBadge.none { border-color:var(--line2); color:var(--tx3); }
   .wpPreview { width:100%; aspect-ratio:8/3; border-radius:8px; border:1px solid var(--line); position:relative; display:flex; align-items:center; justify-content:center; font-size:40px; overflow:hidden; margin-top:12px; }
   .wpPreview .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
-  /* ===== 手机适配（<760px）：壳改内容自适应高（16:9 在窄屏只剩 ~200px 高没法看），内容全展开随外层页面滚动 ===== */
-  @media (max-width: 760px) {
-    .phone { padding:8px; }
-    .app { aspect-ratio:auto; }
-    .toprow { flex-wrap: wrap; }
-
-    /* 字号整体下调：窄屏换空间 */
-    .title { font-size:15px; }
-    .conn { font-size:12px; }
-    .mbtn { font-size:14px; padding:8px 0; }
-    .ph .ico { font-size:30px; }
-    .ph .t { font-size:14.5px; }
-    .ph .s { font-size:12px; }
-    .hudBar .t { font-size:14px; }
-    .hudBar .s { font-size:11.5px; }
-    .swrow .lab .t { font-size:14px; }
-    .swrow .lab .s { font-size:11.5px; }
-    .sect { font-size:13.5px; }
-    .sysrow .t { font-size:14px; }
-    .sysrow .s { font-size:11.5px; }
-    .sysrow .v { font-size:13px; }
-    .scard .k { font-size:12px; }
-    .scard .v { font-size:14px; }
-    .dyncell .k { font-size:11px; }
-    .dyncell .v { font-size:14px; }
-    .hint { font-size:11.5px; }
-    .slot .lab, .slot .st { font-size:12px; }
-    .slotInfo { font-size:12px; }
-    .sbtn { font-size:11.5px; }
-    .hbtn { font-size:12px; }
-    .seg { font-size:11.5px; }
-    .asHead { font-size:11px; }
-    .psdSegs .seg.psd, .dnSegs .seg.dn { font-size:12px; padding:7px 10px; }
-    .naSwitches .naIt { font-size:12px; }
-    .opt { font-size:13.5px; }
-    .opt .sub { font-size:11.5px; }
-    .sidebtn { font-size:13px; }
-    .qbtn { font-size:13.5px; }
-    .modalCard .mTitle { font-size:15.5px; }
-    .modalCard .mText { font-size:12.5px; }
-    .asSummary { font-size:11.5px; }
-    .asInfo .t { font-size:13px; }
-    .asInfo .s { font-size:11px; }
-    .pickCell .nm { font-size:12px; }
-    .pickCell .pk { font-size:10.5px; }
-
-    /* 行式设置项：标题占整行防逐字竖排，按钮/开关换行 */
-    .hudBar, .swrow { flex-wrap: wrap; }
-    .hudBar > div:first-child { flex:1 1 100%; }
-    .hudBar .spacer { display:none; }
-    .swrow .lab { flex:1 1 100%; }
-    .swrow .tgl { margin-left:auto; }
-    .sect { flex-wrap: wrap; }
-    .sect > span:first-child { flex:1 1 100%; }
-    .asSwitches { flex-direction:column; }
-    .asSwitches .swrow { flex:none; }
-    #page1 > div:first-child { flex-direction:column; }   /* HUD 页双开关并排卡改竖排 */
-
-    /* 自动化列表：固定列宽窄屏放不下→容器横向滚动看全列 */
-    #asList { overflow-x:auto; }
-    .asHead, .asrow { min-width:500px; }
-
-    /* MODE 键行：击型+下拉+失败重启放第一行（宽度收紧到 ~267px），应用槽（flex:1 也放不下）换行占整行 */
-    .fkRow { flex-wrap: wrap; }
-    .fkRow .fkApp { flex: 1 1 100%; }
-    .fkLab { width:36px; font-size:13px; }
-    .fkSel { width:104px; height:40px; }
-    .fkRelaunch { font-size:12px; }
-    .fkRelaunch .tgl { transform:scale(.8); }
-
-    .pageBtns { position:static; }
-    .tab { padding:8px 0 6px; font-size:12px; letter-spacing:0; }
-    .tab .ico { font-size:14px; margin-right:2px; }
-    .modalWrap { position:fixed; }   /* 壳变高后 absolute 锚壳内会把弹窗落在内容中部，改贴视口 */
-    #toast { position:fixed; bottom:24px; }
-    .modalCard { max-width:calc(100% - 32px) !important; box-sizing:border-box; }   /* 只钳不缩：宽屏 320/360/400 原值不动，窄屏兜住 inline width 不溢出 */
-  }
+  
 </style>
 </head>
 <body class="light">
@@ -571,7 +512,7 @@
       <div class="tab sel" id="tab0" onclick="switchTab(0)"><span class="ico">🛠</span>仪表</div>
       <div class="tab" id="tab7" onclick="switchTab(7)"><span class="ico">🖼</span>壁纸</div>
       <div class="tab" id="tab1" onclick="switchTab(1)"><span class="ico">📊</span>HUD</div>
-      <div class="tab" id="tab2" onclick="switchTab(2)"><span class="ico">🖥</span>中控</div>
+      <div class="tab" id="tab2" onclick="switchTab(2)"><span class="ico">🖥</span>中控/地图</div>
       <div class="tab" id="tab3" onclick="switchTab(3)"><span class="ico">⚡</span>自动化</div>
       <div class="tab" id="tab4" onclick="switchTab(4)"><span class="ico">🎛</span>方控</div>
       <div class="tab" id="tab6" onclick="switchTab(6)"><span class="ico">⚙️</span>权限</div>
@@ -695,10 +636,6 @@
         </div>
       </div>
 
-      <!-- 日志 -->
-      <div class="sect">日志</div>
-      <div class="log" id="logView">[12:00:01] App 启动，连接车机中…
-[12:00:02] SSH 通道建立 ●</div>
     </div>
 
     <!-- =====「壁纸」页：中控屏/副驾屏壁纸本地导入版 =====
@@ -706,26 +643,24 @@
          静态=PNG 1920×720（深浅自动适配） 动态=H.264 MP4 ≤512MB（不转码原文件直换）；
          主驾屏/副驾屏独立应用可单侧可两侧；与「仪表」页仪表壁纸相互独立 -->
     <div class="page" id="page7">
-      <div class="hudBar" style="margin-top:16px">
-        <div>
-          <div class="t">主屏幕 / 副屏幕壁纸</div>
-          <div class="s">本地导入 · 即换即生效（免重启） · 与「仪表」页仪表壁纸相互独立</div>
-        </div>
-        <div class="spacer"></div>
-        <span class="sbtn" onclick="wpRestoreAsk(0)">恢复主屏幕壁纸</span>
-        <span class="sbtn" onclick="wpRestoreAsk(1)" style="margin-left:8px">恢复副屏幕壁纸</span>
-      </div>
-
-      <!-- 当前生效（主/副屏幕并排两块） -->
-      <div class="panel" style="margin-top:12px">
+      <!-- 当前生效（主/副屏幕并排两块；恢复按钮并入各屏卡内） -->
+      <div class="panel" style="margin-top:16px">
         <div style="font-size:17px;font-weight:bold;color:var(--tx)">当前生效</div>
         <div style="display:flex;gap:14px;margin-top:10px">
           <div style="flex:1">
-            <div style="font-size:15px;font-weight:bold;color:var(--tx)">🖥 主屏幕</div>
+            <div style="display:flex;align-items:center">
+              <div style="font-size:15px;font-weight:bold;color:var(--tx)">🖥 主屏幕</div>
+              <div style="flex:1"></div>
+              <span class="sbtn" onclick="wpRestoreAsk(0)">恢复主屏幕壁纸</span>
+            </div>
             <div id="wpNowCsd" style="font-size:14px;color:var(--tx2);margin-top:4px">原车壁纸</div>
           </div>
           <div style="flex:1">
-            <div style="font-size:15px;font-weight:bold;color:var(--tx)">📺 副屏幕</div>
+            <div style="display:flex;align-items:center">
+              <div style="font-size:15px;font-weight:bold;color:var(--tx)">📺 副屏幕</div>
+              <div style="flex:1"></div>
+              <span class="sbtn" onclick="wpRestoreAsk(1)">恢复副屏幕壁纸</span>
+            </div>
             <div id="wpNowPsd" style="font-size:14px;color:var(--tx2);margin-top:4px">原车壁纸</div>
           </div>
         </div>
@@ -842,40 +777,125 @@
 
         
 
+        
+
       </div>
     </div>
 
     <!-- =====「中控」页：副驾屏显示（行式设置项+右侧三态按钮） ===== -->
     <div class="page" id="page2">
-      <div class="hudBar" style="margin-top:16px">
-        <div>
-          <div class="t">副驾驶屏幕显示状态</div>
-          <div class="s" id="psdDesc">跟随整车电源策略 · 不干预副驾屏开关</div>
+      <!-- 副驾屏显示状态+车机深浅色 / P→D 360+亮屏自动开网络：两两并排 -->
+      <div class="meGrid">
+        <div class="panel">
+          <div class="swrow">
+            <div class="lab">
+              <div class="t">副驾驶屏幕显示状态</div>
+              <div class="s" id="psdDesc">跟随整车电源策略 · 不干预副驾屏开关</div>
+            </div>
+            <div class="psdSegs">
+              <span class="seg psd sel" id="psdSeg0" onclick="setPsdMode(0)">默认</span><span class="seg psd" id="psdSeg1" onclick="setPsdMode(1)">常闭</span><span class="seg psd" id="psdSeg2" onclick="setPsdMode(2)">常亮</span>
+            </div>
+          </div>
         </div>
-        <div class="spacer"></div>
-        <div class="psdSegs">
-          <span class="seg psd sel" id="psdSeg0" onclick="setPsdMode(0)">默认</span><span class="seg psd" id="psdSeg1" onclick="setPsdMode(1)">常闭</span><span class="seg psd" id="psdSeg2" onclick="setPsdMode(2)">常亮</span>
+        <div class="panel">
+          <div class="swrow">
+            <div class="lab">
+              <div class="t">车机深色/浅色模式自动切换</div>
+              <div class="s" id="dnDesc">原车默认设置</div>
+            </div>
+            <div class="dnSegs">
+              <span class="seg dn sel" id="dnSeg0" onclick="setDnMode(0)">默认</span><span class="seg dn" id="dnSeg1" onclick="setDnMode(1)">跟随光线</span><span class="seg dn" id="dnSeg2" onclick="setDnMode(2)">跟随大灯</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 车机深色/浅色模式自动切换（三自动档：原车默认/跟随光线/跟随大灯） -->
-      <div class="hudBar" style="margin-top:12px">
-        <div>
-          <div class="t">车机深色/浅色模式自动切换</div>
-          <div class="s" id="dnDesc">跟随车机系统自身的显示模式策略 · 不干预深浅色</div>
+      <div class="meGrid">
+        <div class="panel">
+          <div class="swrow">
+            <div class="lab">
+              <div class="t">P档切换D档自动打开360全景</div>
+              <div class="s" id="pd360Desc">切入D档后自动拉起360全景影像</div>
+            </div>
+            <div class="tgl" id="pd360Tgl" onclick="tgPd360()" style="cursor:pointer"></div>
+          </div>
         </div>
-        <div class="spacer"></div>
-        <div class="dnSegs">
-          <span class="seg dn sel" id="dnSeg0" onclick="setDnMode(0)">原车默认</span><span class="seg dn" id="dnSeg1" onclick="setDnMode(1)">跟随光线</span><span class="seg dn" id="dnSeg2" onclick="setDnMode(2)">跟随大灯</span>
+        <!-- 360全景关闭速度挡位（五档：30=默认30km/h超速自动关闭 / 40/50/60 / 0=不限制；切换档位=重启360全景进程生效，全景画面闪断数秒） -->
+        <div class="panel">
+          <div class="swrow">
+            <div class="lab">
+              <div class="t">调整360全景影像关闭的速度挡位</div>
+              <div class="s" id="avmSpdDesc">超过30km/h自动关闭360全景</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--tx3);flex-wrap:wrap">
+                <span>演示</span>
+                <span class="simSeg sel" id="simGearP" onclick="setSimGear('P')">P档</span>
+                <span class="simSeg" id="simGearN" onclick="setSimGear('N')">N</span>
+                <span class="simSeg" id="simGearD" onclick="setSimGear('D')">D</span>
+                <span class="simSeg" id="simFail" onclick="tgSimFail()">模拟部署失败</span>
+              </div>
+            </div>
+            <select class="fkSel" id="avmSpdSel" onchange="setAvmSpd(this.value)" style="width:150px">
+              <option value="30" selected>默认 30km/h</option>
+              <option value="40">40km/h</option>
+              <option value="50">50km/h</option>
+              <option value="60">60km/h</option>
+              <option value="0">不限制</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <!-- 亮屏自动打开原生WiFi/热点/蓝牙（设置项标题保留，右侧原总开关位=三个子开关组，无总开关默认全关） -->
+      <!-- 地图增强四功能（两两并排 2×2）
+           ①地图深/浅色三档：0=默认跟随系统昼夜 1=固定深色 2=固定浅色
+           ②车道级引导地图飞屏仪表：三指飞屏后仪表显示车道级引导地图
+           ③原车地图导航信息不推送HUD：拦截原车地图推送到 HUD/仪表的导航信息
+           ④手机开始导航时路线不同步原车地图：不将路线推送给原车地图 -->
+      <div class="meGrid">
+        <div class="panel">
+          <div class="swrow on" id="meLane" onclick="tgMeLane()">
+            <div class="lab">
+              <div class="t">车道级引导地图飞屏仪表</div>
+              <div class="s">三指飞屏后仪表显示车道级引导地图</div>
+            </div>
+            <div class="tgl"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="swrow">
+            <div class="lab">
+              <div class="t">地图深/浅色模式独立切换</div>
+              <div class="s" id="meDnDesc">跟随车机系统昼夜状态 · 不干预地图深浅色</div>
+            </div>
+            <div class="dnSegs">
+              <span class="seg dn sel" id="meDnSeg0" onclick="setMeDnMode(0)">默认</span><span class="seg dn" id="meDnSeg1" onclick="setMeDnMode(1)">深色</span><span class="seg dn" id="meDnSeg2" onclick="setMeDnMode(2)">浅色</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="swrow" id="meHud" onclick="tgMeHud()">
+            <div class="lab">
+              <div class="t">原车地图导航信息不推送HUD</div>
+              <div class="s">拦截原车地图推送到 HUD/仪表的导航信息</div>
+            </div>
+            <div class="tgl"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="swrow" id="meLink" onclick="tgMeLink()">
+            <div class="lab">
+              <div class="t">手机开始导航时路线不同步原车地图</div>
+              <div class="s">手机开始导航时不将路线推送给原车地图</div>
+            </div>
+            <div class="tgl"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="panel" style="margin-top:12px">
         <div class="swrow">
           <div class="lab">
             <div class="t">亮屏自动打开原生WiFi/原生热点/蓝牙</div>
-            <div class="s">自动打开WiFi/热点/蓝牙，方便用户连接CarPlay</div>
+            <div class="s">自动打开WiFi/热点/蓝牙</div>
           </div>
           <div class="naSwitches">
             <span class="naIt" id="naRow0" onclick="tgNaItem(0)">WiFi<div class="tgl"></div></span>
@@ -970,7 +990,7 @@
         </div>
       </div>
     </div>
-    <!-- 色盘弹窗（点组件属性面板「文字颜色」弹出；顶部=当前选中组件样式预览（画布 mock 文本居中，实时跟随色卡点选与加粗态），HSV 色卡点选取色，「默认色」一键回 #FFFFFF，确定后画布组件即时换色演示；取消/✕/点空白关闭不改值） -->
+    <!-- 色盘弹窗（点组件属性面板「文字颜色」弹出；顶部=当前选中组件样式预览（画布 mock 文本居中，实时跟随色卡点选与加粗态；油量续航预览=当前显示内容文本），HSV 色卡点选取色，「默认色」一键回 #FFFFFF，确定后画布组件即时换色演示；取消/✕/点空白关闭不改值） -->
     <div class="modalWrap" id="clrPickModal" onclick="if(event.target===this)closeClrPick()">
       <div class="modalCard" style="width:320px">
         <span class="cmpPopX" onclick="closeClrPick()">✕ 关闭</span>
@@ -979,8 +999,8 @@
         <div class="clrCard" id="clrCard" onclick="pickClr(event)"></div>
         <div class="clrDef" onclick="useDefaultClr()">默认色</div>
         <div class="mBtns">
-          <span class="sbtn" style="flex:1;text-align:center;padding:9px 0" onclick="closeClrPick()">取消</span>
           <span class="sbtn hl" style="flex:1;text-align:center;padding:9px 0" onclick="applyClr()">确定</span>
+          <span class="sbtn" style="flex:1;text-align:center;padding:9px 0" onclick="closeClrPick()">取消</span>
         </div>
       </div>
     </div>
@@ -991,7 +1011,7 @@
         <span class="cmpPopX" onclick="closeCmpPop()">✕ 关闭</span>
         <div class="mTitle" id="cmpPopTitle">基础信息</div>
         <div id="cmpPopList" style="margin-top:8px">
-          <div class="cmpPopGrp">
+          <div class="cmpPopGrp two">
             <div class="cmpRow" data-t="time" onclick="cmpItem(this)"><span class="n">时间</span><div class="tgl"></div></div>
             <div class="cmpRow" data-t="gear" onclick="cmpItem(this)"><span class="n">挡位</span><div class="tgl"></div></div>
             <div class="cmpRow" data-t="turn_signal" onclick="cmpItem(this)"><span class="n">转向灯</span><div class="tgl"></div></div>
@@ -1002,7 +1022,7 @@
             <div class="cmpRow" data-t="hud_rpm" onclick="cmpItem(this)"><span class="n">转速</span><div class="tgl"></div></div>
             <div class="cmpRow" data-t="hud_park_brake" onclick="cmpItem(this)"><span class="n">手刹</span><div class="tgl"></div></div>
           </div>
-          <div class="cmpPopGrp">
+          <div class="cmpPopGrp two">
             <div class="cmpRow" data-t="navi_vector_map" onclick="cmpItem(this)"><span class="n">HUD小地图</span><div class="tgl"></div></div>
             <div class="cmpRow" data-t="junction_card" onclick="cmpItem(this)"><span class="n">路口放大图</span><div class="tgl"></div></div>
             <div class="cmpRow" data-t="traffic_light" onclick="cmpItem(this)"><span class="n">红绿灯</span><div class="tgl"></div></div>
@@ -1272,11 +1292,11 @@
   </div>
 </div>
 
-<!-- 恢复原车壁纸确认（按屏恢复：该屏静态+动态一起还原，另一屏不受影响；备份回拷或自建文件删除+广播刷新） -->
+<!-- 恢复原车壁纸确认（按屏按当前类型恢复：该屏当前用静态只还原静态文件，当前用动态只还原动态文件，原车态提示无需恢复；备份回拷或自建文件删除+广播刷新） -->
 <div class="modalWrap" id="wpRestoreModal">
   <div class="modalCard">
     <div class="mTitle" id="wpRestoreTitle">恢复主屏幕原车壁纸</div>
-    <div class="mText" id="wpRestoreText">将还原主屏幕替换前的原车壁纸文件（静态+动态一起），恢复后该屏显示原车静态壁纸。</div>
+    <div class="mText" id="wpRestoreText">当前主屏幕使用的是静态壁纸，将只还原该屏替换前的原车静态壁纸文件，恢复后主屏幕显示原车静态壁纸。</div>
     <div class="mBtns">
       <div class="mbtn primary" onclick="wpRestore()">恢复</div>
       <div class="mbtn" onclick="wpCloseRestore()">取消</div>
@@ -1295,6 +1315,7 @@
     </div>
   </div>
 </div>
+
 <div id="toast"></div>
   </div>
 
@@ -1518,7 +1539,7 @@ function testLaunch(){
 }
 renderAsList();
 
-/* ===== 中控页·状态栏隐藏（总开关+按应用列表，设计稿演示：默认开+三条示例） ===== */
+/* ===== 中控页·状态栏隐藏（总开关+按应用列表，设计稿演示：默认开+高德一条） ===== */
 let sbEnabled=true, sbPickMode=false;
 let sbRows=['com.autonavi.amapauto','com.kugou.android.auto','com.netease.cloudmusic.iot'];
 function sbByName(p){ return APP_POOL.find(a=>a.p===p); }
@@ -1564,13 +1585,12 @@ function openSbPicker(){
   $('pickerModal').classList.add('show');
 }
 renderSbList();
-
 /* ===== 中控页·副驾屏显示三态单选（0=默认 1=常闭 2=常亮，描述随选择联动） ===== */
 let psdMode=0;
 const PSD_DESC=[
   '跟随整车电源策略 · 不干预副驾屏开关',
-  '副驾屏始终保持关闭 · 被系统或手动打开时自动关闭',
-  '副驾屏始终保持点亮 · 周期防熄屏 + 被关闭时自动重新打开 · ⚠ 长期点亮有烧屏风险',
+  '副驾屏始终保持关闭',
+  '副驾驶息屏时自动打开',
 ];
 const PSD_TOAST=[
   '副驾屏恢复默认 · 不再干预',
@@ -1586,13 +1606,64 @@ function setPsdMode(m){
   log('[PSD] mode='+m+' '+['默认','常闭','常亮'][m]);
 }
 
+/* ===== 中控页·P档切D档自动打开360全景（二态开关默认关；切入D档自动拉起360全景影像，5秒内不重复拉起） ===== */
+let pd360On=false;
+function tgPd360(){
+  pd360On=!pd360On;
+  $('pd360Tgl').classList.toggle('on',pd360On);
+  toast(pd360On?'P档切换D档自动打开360全景已开启':'P档切换D档自动打开360全景已关闭');
+  log('[Pd360] enabled='+pd360On);
+}
+
+/* ===== 中控页·360全景关闭速度挡位全流程演示（与 App 真实提示链 1:1：
+     P档闸（非P=提示+下拉回弹）→部署中 toastCritical 橙（别动车）→2s 后完成 toastCritical 绿 / 失败 toastCritical 红（演示开关，App 端自动回滚下拉回弹）
+     演示行=模拟车辆挡位 P/N/D + 模拟部署失败开关，仅设计稿演示用，App 端挡位来自车信号 ===== */
+let curAvmLevel=30, simGear='P', simFail=false, avmBusy=false;
+function tcToast(msg,type){
+  const t=$('toast'); t.textContent=msg;
+  t.className='show tc tc-'+type;
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.classList.remove('show'); t.className='';},4200);
+}
+function setSimGear(g){
+  simGear=g;
+  ['P','N','D'].forEach(x=>$('simGear'+x).classList.toggle('sel',x===g));
+}
+function tgSimFail(){
+  simFail=!simFail;
+  $('simFail').classList.toggle('sel',simFail);
+}
+function setAvmSpd(v){
+  v=parseInt(v);
+  if(avmBusy) return;
+  if(simGear!=='P'){
+    toast('车辆未在 P 档 · 请挂 P 档后再修改360全景限速挡位');
+    $('avmSpdSel').value=curAvmLevel;
+    return;
+  }
+  if(v===curAvmLevel) return;
+  avmBusy=true;
+  $('avmSpdSel').disabled=true;
+  tcToast('360全景限速挡位切换为'+(v===0?'不限制':v+'km/h')+' · 部署中，全程约需 1 分钟，期间请勿启动车辆或打开360全景，完成后会提示','warn');
+  setTimeout(()=>{
+    $('avmSpdSel').disabled=false; avmBusy=false;
+    if(simFail){
+      tcToast('360全景挡位切换失败：部署校验失败，已自动回滚（车机文件未动）','err');
+      $('avmSpdSel').value=curAvmLevel;
+    } else {
+      curAvmLevel=v;
+      $('avmSpdDesc').textContent = v===0?'已解除超速自动关闭360全景':'超过'+v+'km/h自动关闭360全景';
+      tcToast('360全景限速挡位修改完成 · 当前挡位'+(v===0?'不限制':v+'km/h')+' · 全景进程已就绪，可正常打开360全景','ok');
+    }
+  },2000);
+}
+
 /* ===== 中控页·车机显示模式三态单选（0=原车默认 1=跟随光线 2=跟随大灯，描述随选择联动）
  ===== */
 let dnMode = 0;
 const DN_DESC=[
-  '跟随车机系统自身的显示模式策略 · 不干预深浅色',
-  '根据环境光线强度自动切换深浅色 · 天黑切深色、天亮切浅色',
-  '根据大灯开关自动切换深浅色 · 开灯切深色、关灯切浅色',
+  '原车默认设置',
+  '根据环境光线强度自动切换深浅色',
+  '根据大灯开关自动切换深浅色',
 ];
 const DN_TOAST=[
   '显示模式恢复原车默认 · 不再干预',
@@ -1606,6 +1677,46 @@ function setDnMode(m){
   $('dnDesc').textContent=DN_DESC[m];
   toast(DN_TOAST[m]);
   log('[DN] mode='+m+' '+['原车默认','跟随光线','跟随大灯'][m]);
+}
+
+/* ===== 中控页·地图增强四功能（两两并排 2×2）
+   档位映射备忘（payload 对齐）：深浅色 0=默认(跟随系统昼夜) 1=深色 2=浅色；三开关默认全关（卡1 演示态开） ===== */
+let meLaneOn=true, meDnMode=0, meHudOn=false, meLinkOn=false;
+const ME_DN_DESC=[
+  '跟随车机系统昼夜状态 · 不干预地图深浅色',
+  '地图固定深色模式 · 系统切浅色不跟变',
+  '地图固定浅色模式 · 系统切深色不跟变',
+];
+const ME_DN_TOAST=[
+  '地图深浅色恢复跟随系统',
+  '地图已固定深色模式',
+  '地图已固定浅色模式',
+];
+function tgMeLane(){
+  meLaneOn=!meLaneOn;
+  $('meLane').classList.toggle('on',meLaneOn);
+  toast(meLaneOn?'车道级引导地图飞屏仪表已开启':'车道级引导地图飞屏仪表已关闭');
+  log('[ME] lane='+meLaneOn);
+}
+function setMeDnMode(m){
+  if(meDnMode===m) return;
+  meDnMode=m;
+  for(let i=0;i<3;i++){ const el=$('meDnSeg'+i); if(el) el.classList.toggle('sel',i===m); }
+  $('meDnDesc').textContent=ME_DN_DESC[m];
+  toast(ME_DN_TOAST[m]);
+  log('[ME] dn='+m+' '+['默认','深色','浅色'][m]);
+}
+function tgMeHud(){
+  meHudOn=!meHudOn;
+  $('meHud').classList.toggle('on',meHudOn);
+  toast(meHudOn?'原车地图导航信息不再推送HUD':'原车地图导航信息恢复推送HUD');
+  log('[ME] hudBlock='+meHudOn);
+}
+function tgMeLink(){
+  meLinkOn=!meLinkOn;
+  $('meLink').classList.toggle('on',meLinkOn);
+  toast(meLinkOn?'手机导航路线已不再同步原车地图':'手机导航路线恢复同步原车地图');
+  log('[ME] linkBlock='+meLinkOn);
 }
 
 /* ===== 中控页·亮屏自动打开原生WiFi/热点/蓝牙
@@ -2758,10 +2869,7 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
 }
 function log(msg,cls){
-  const el=$('logView');
-  const t=new Date(); const ts=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+':'+String(t.getSeconds()).padStart(2,'0');
-  el.appendChild(document.createTextNode('\n['+ts+'] '+msg));
-  if(cls){ /* 简化：演示不分行着色 */ }
+  /* 日志框已移除（2026-12-17）：App 端功能日志统一走 DebugLogger 文件落盘，演示不再显示 */
 }
 
 /* =====「壁纸」页（假数据演示）：本地导入版（静态 Item{名称/尺寸/大小} 动态 Item{名称/时长/大小}；座位徽标=当前使用状态）
@@ -2824,19 +2932,25 @@ function wpDel(){
   WP_DATA[it.type].splice(it.idx,1);
   wpCloseDel(); wpCloseSheet(); renderWpGrid(); renderWpNow(); toast('已删除（模拟）');
 }
-let wpRestoreSeat=0;   /* 按屏恢复暂存：0=主屏幕 1=副屏幕 */
+let wpRestoreSeat={seat:0, type:0};   /* 按屏按类型恢复暂存：seat=0 主屏幕/1 副屏幕，type=0 静态/1 动态 */
 function wpRestoreAsk(seat){
-  wpRestoreSeat=seat;
+  wpRestoreSeat={seat:seat, type:0};
   const s=seat===0?'主屏幕':'副屏幕';
+  const cur = seat===0 ? wpSeat.csd : wpSeat.psd;   /* 该屏当前在用项（null=原车壁纸） */
+  if(!cur){ toast(s+'当前为原车壁纸，无需恢复'); return; }
+  const kind = cur.type ? '动态' : '静态';
+  wpRestoreSeat.type = cur.type;
   $('wpRestoreTitle').textContent='恢复'+s+'原车壁纸';
-  $('wpRestoreText').textContent='将还原'+s+'替换前的原车壁纸文件（静态+动态一起），恢复后该屏显示原车静态壁纸。';
+  $('wpRestoreText').textContent='当前'+s+'使用的是'+kind+'壁纸，将只还原该屏替换前的原车'+kind+'壁纸文件，恢复后'+s+'显示原车'+kind+'壁纸。';
   $('wpRestoreModal').classList.add('show');
 }
 function wpCloseRestore(){ $('wpRestoreModal').classList.remove('show'); }
-function wpRestore(){   /* 按屏：该屏静态+动态座位一起清 */
-  if(wpRestoreSeat===0) wpSeat.csd=null; else wpSeat.psd=null;
+function wpRestore(){   /* 按屏按当前类型：只清该屏当前在用类型的座位（静态恢复只清静态，动态只清动态） */
+  const seat = wpRestoreSeat.seat, t = wpRestoreSeat.type;
+  const ref = seat===0 ? wpSeat.csd : wpSeat.psd;
+  if(ref && ref.type===t){ if(seat===0) wpSeat.csd=null; else wpSeat.psd=null; }
   wpCloseRestore(); renderWpGrid(); renderWpNow();
-  toast('已恢复'+(wpRestoreSeat===0?'主屏幕':'副屏幕')+'原车静态壁纸（模拟）');
+  toast('已恢复'+(seat===0?'主屏幕':'副屏幕')+'原车'+(t?'动态':'静态')+'壁纸（模拟）');
 }
 function wpImport(){ toast('演示页 · 实机 App 端调系统文件选择器（图 ≤16MB / H.264 MP4 ≤512MB）'); }
 function renderWpNow(){
@@ -2847,17 +2961,6 @@ function renderWpNow(){
 window.addEventListener('load',()=>{ setSide('light'); selMask(0,false); dirty=false; renderHudInit(); setWpType(0); });
 document.addEventListener('click',()=>{ const d=$('fuelDrop'); if(d) d.classList.remove('show'); });   /* 显示内容多选下拉：点组件外任意处收起 */
 document.addEventListener('click',()=>{ const d=$('unitDrop'); if(d) d.classList.remove('show'); const a=$('alignDrop'); if(a) a.classList.remove('show'); });   /* 下拉：点组件外任意处收起（单位+对齐） */
-
-/* iframe 嵌在官网主页里：内容尺寸一变（页签切换/弹窗开合/手机字号响应式重排）就通知父页重对齐预览高度，防 iframe 底色大片露出 */
-try {
-  if (window.parent && window.parent !== window) {
-    var _pT=null;
-    new ResizeObserver(function(){
-      if (_pT) return;
-      _pT=setTimeout(function(){ _pT=null; if (window.parent.fitPreview) window.parent.fitPreview(); }, 80);   /* 80ms 节流 */
-    }).observe(document.documentElement);
-  }
-} catch(e){}
 </script>
 </body>
 </html>
