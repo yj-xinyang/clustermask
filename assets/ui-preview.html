@@ -487,11 +487,6 @@
   .wpPreview { width:100%; aspect-ratio:8/3; border-radius:8px; border:1px solid var(--line); position:relative; display:flex; align-items:center; justify-content:center; font-size:40px; overflow:hidden; margin-top:12px; }
   .wpPreview .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
   
-  /* ===== 手机横屏预览（≤1100px）：壳固定设计宽 1060 等比缩放=完整横屏界面所见即所得（横持手机≈实机大屏），桌面宽容器自适应布局不变 ===== */
-  @media (max-width: 1100px) {
-    .phone { padding:8px; overflow:hidden; aspect-ratio:1920/1080; }   /* 容器自身 16:9：壳等比缩放后视觉高恒等容器 content 高，高度零 JS */
-    .app { width:1060px; max-width:none; margin:0 auto; }
-  }
 </style>
 </head>
 <body class="light">
@@ -2966,25 +2961,6 @@ function renderWpNow(){
 window.addEventListener('load',()=>{ setSide('light'); selMask(0,false); dirty=false; renderHudInit(); setWpType(0); });
 document.addEventListener('click',()=>{ const d=$('fuelDrop'); if(d) d.classList.remove('show'); });   /* 显示内容多选下拉：点组件外任意处收起 */
 document.addEventListener('click',()=>{ const d=$('unitDrop'); if(d) d.classList.remove('show'); const a=$('alignDrop'); if(a) a.classList.remove('show'); });   /* 下拉：点组件外任意处收起（单位+对齐） */
-/* ===== 手机横屏预览：壳固定 1060 设计宽等比缩放（竖屏=完整横屏界面缩小可交互，横持≈实机大屏；>1100px 桌面不缩放） ===== */
-(function(){
-  var app=document.querySelector('.app'), phone=document.querySelector('.phone');
-  function notifyParent(){ try { if(window.parent && window.parent.fitPreview) window.parent.fitPreview(); } catch(e){} }
-  function scaleApp(){
-    if(!window.matchMedia('(max-width: 1100px)').matches || !app || !phone){
-      app.style.transform=''; phone.style.height=''; phone.style.overflow='';
-      notifyParent(); return;
-    }
-    var sc=(phone.clientWidth-16)/1060;
-    if(sc>1) sc=1;
-    app.style.transform='scale('+sc+')';
-    app.style.transformOrigin='top left';
-    notifyParent();
-  }
-  window.addEventListener('resize', scaleApp);
-  window.addEventListener('load', scaleApp);
-  scaleApp();
-})();
 </script>
 </body>
 </html>

@@ -86,9 +86,14 @@
   /* UI 预览 */
   .preview { margin-top: 36px; }
   .preview img { width: 100%; border-radius: 18px; border: 1px solid var(--panelLine); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+  .preview .pvClip {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--panelLine); border-radius: 18px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5); background: var(--iframeBg);
+  }
   .preview iframe {
-    width: 100%; height: 620px; border: 1px solid var(--panelLine); border-radius: 18px;
-    box-shadow: 0 16px 48px rgba(0,0,0,0.5); background: var(--iframeBg); display: block;
+    width: 100%; height: 620px; border: none;
+    background: var(--iframeBg); display: block;
   }
   .preview .cap { text-align: center; font-size: 12.5px; color: var(--tx3); margin-top: 12px; }
 
@@ -176,7 +181,9 @@
     <div class="sec-sub">七大功能页全可交互 · 深色 / 浅色双主题自由切换</div>
     <div class="divider"></div>
     <div class="preview">
-      <iframe src="assets/ui-preview.html" title="App 界面预览" loading="lazy"></iframe>
+      <div class="pvClip">
+        <iframe src="assets/ui-preview.html" title="App 界面预览" loading="lazy"></iframe>
+      </div>
       <div class="cap">全功能可交互预览：仪表 / 壁纸 / HUD / 中控 / 自动化 / 方控 / 权限 七页 —— 均可点击体验</div>
     </div>
   </section>
@@ -308,17 +315,38 @@ document.body.classList.toggle('light', siteLight);
 window.addEventListener('load', applySiteTheme);
 </script>
 <script>
-/* 预览 iframe 高度对齐内容（同源动态取实高；窗口缩放/页签切换后重调，写死值兜底） */
+/* 预览适配：容器 <1060px（手机）= iframe 固定 1060 设计宽整体等比缩放（完整横屏界面所见即所得，
+   缩放做在父页，不依赖 iframe 内 media query——iframe 内部恒为桌面版布局）；≥1060px 桌面=壳随容器宽、高度随内容 */
 (function(){
   var pv = document.querySelector('.preview iframe');
   if (!pv) return;
-  window.fitPreview = function(){   /* 挂全局：iframe 内内容尺寸变化时预览页会回调（ResizeObserver→parent.fitPreview） */
+  var clip = pv.parentElement;   /* .pvClip */
+  var DESIGN_W = 1060;
+  window.fitPreview = function(){   /* 挂全局：iframe 内内容尺寸变化时预览页会回调 */
     try {
-      var h = pv.contentDocument.documentElement.scrollHeight;
-      if (h > 100) pv.style.height = (h + 2) + 'px';   /* +2=iframe 上下边框 */
+      var doc = pv.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      var w = clip.clientWidth;
+      if (w < DESIGN_W) {   /* 手机：整块等比缩放 */
+        var sc = w / DESIGN_W;
+        pv.style.width = DESIGN_W + 'px';
+        pv.style.height = '620px';
+        var h = doc.documentElement.scrollHeight;
+        if (h > 100) pv.style.height = h + 'px';
+        var vh = pv.clientHeight;   /* 缩放前布局高 */
+        pv.style.transform = 'scale(' + sc + ')';
+        pv.style.transformOrigin = 'top left';
+        clip.style.height = Math.round(vh * sc) + 'px';
+      } else {              /* 桌面：壳随容器宽，高度随内容 */
+        pv.style.width = '100%';
+        pv.style.transform = '';
+        clip.style.height = '';
+        var h2 = doc.documentElement.scrollHeight;
+        if (h2 > 100) pv.style.height = (h2 + 2) + 'px';
+      }
     } catch(e){}
   }
-  pv.addEventListener('load', function(){ fitPreview(); applySiteTheme(); });   /* iframe 懒加载完成：对齐高度+同步主题（防止错位累积） */
+  pv.addEventListener('load', function(){ fitPreview(); applySiteTheme(); });   /* iframe 懒加载完成：对齐高度+同步主题 */
   window.addEventListener('resize', fitPreview);
   setTimeout(fitPreview, 300);   /* loading=lazy 延迟加载兜底 */
 })();
